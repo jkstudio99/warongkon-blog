@@ -1,0 +1,309 @@
+---
+import FormattedDate from "@src/components/FormattedDate.astro";
+import PostCover from "@src/components/blog/PostCover.astro";
+import { slugify } from "@src/utils";
+import {
+	BLOG_TOPIC_LINKS,
+	getPostBeat,
+	getReadingTimeMinutes,
+	type BlogPost,
+} from "@src/utils/blog";
+import FramerButton from "./FramerButton.astro";
+
+interface Props {
+	posts: BlogPost[];
+	totalCount?: number;
+}
+
+const { posts, totalCount } = Astro.props;
+
+const leadPost = posts[0];
+const railPosts = posts.slice(1, 5);
+const secondaryPosts = posts.slice(5, 8);
+const leadBeat = leadPost ? getPostBeat(leadPost) : null;
+const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
+---
+
+<section aria-label="Latest tech articles" class="w-full border-y border-[#c6c6c6] bg-[#f4f3ee]">
+	<div
+		data-gsap-reveal
+		class="mx-auto max-w-[1440px] border-x border-[#c6c6c6] bg-[#faf9f5]"
+	>
+		<!-- Editorial Masthead Header -->
+		<div class="flex flex-col gap-6 border-b border-[#c6c6c6] px-5 py-12 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12 xl:px-16 xl:py-16">
+			<div class="max-w-[740px]">
+				<div class="flex flex-wrap items-center gap-3">
+					<p class="framer-eyebrow !text-[#9d4400]">Tech Blog &amp; Engineering Notes</p>
+					{
+						typeof totalCount === "number" && (
+							<span class="border border-[#c6c6c6] bg-[#f4f3ee] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#454747]">
+								{totalCount.toLocaleString("en-US")} Articles
+							</span>
+						)
+					}
+				</div>
+				<h2 class="framer-h2 mt-3 tracking-[-0.015em] text-[#1a1c1c]">
+					บทความเทคโนโลยีล่าสุด <span class="font-normal text-[#5d5f5f]">(Latest Articles)</span>
+				</h2>
+				<p class="mt-3 font-thai text-[15px] leading-[1.7] text-[#454747] sm:text-[16px]">
+					เจาะลึกข่าวสาร AI ระดับโลก, ฮาร์ดแวร์และโครงสร้างพื้นฐาน, Software Engineering และเทรนด์เทคโนโลยีไทย–อาเซียน โดย Warongkon Fukthongyoo
+				</p>
+			</div>
+
+			<div class="shrink-0">
+				<FramerButton href="/posts/" variant="dark">
+					All Articles
+				</FramerButton>
+			</div>
+		</div>
+
+		<!-- Topic Desk Bar -->
+		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c6c6c6] bg-[#f4f3ee] px-5 py-3.5 sm:px-8 lg:px-12 xl:px-16">
+			<div class="flex flex-wrap items-center gap-2">
+				<span class="mr-1 font-mono text-[11px] font-semibold uppercase tracking-[1.6px] text-[#5d5f5f]">
+					Topics
+				</span>
+				{
+					BLOG_TOPIC_LINKS.map((topic) => (
+						<a
+							href={topic.href}
+							class="border border-[#c6c6c6] bg-[#faf9f5] px-3 py-1 font-mono text-[11.5px] font-medium text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
+						>
+							{topic.label}
+						</a>
+					))
+				}
+			</div>
+			<a
+				href="/posts/"
+				class="hidden font-mono text-[11.5px] font-semibold uppercase tracking-[1.4px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11] md:inline-flex md:items-center md:gap-1"
+			>
+				<span>Explore Newsroom</span>
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
+		<!-- NewsFlash Asymmetric Lead + Right Story Rail -->
+		{
+			leadPost && leadBeat && (
+				<div class="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#c6c6c6]">
+					<!-- Lead Featured Story (7 cols) -->
+					<article class="group flex flex-col justify-between p-5 sm:p-8 lg:col-span-7 lg:p-10 xl:p-12">
+						<div>
+							<a
+								href={`/${leadPost.slug}/`}
+								class="block overflow-hidden border border-[#e2e2e2]"
+								tabindex="-1"
+								aria-hidden="true"
+							>
+								<PostCover
+									coverImage={leadPost.data.coverImage}
+									alt={leadPost.data.title}
+									width={840}
+									sizes="(max-width: 1024px) 100vw, 58vw"
+									class="aspect-[16/10] w-full"
+									fallbackLabel={leadBeat.label}
+								/>
+							</a>
+
+							<div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[11.5px]">
+								<a
+									href={leadBeat.href}
+									class="border border-[#ea6c11]/35 bg-[#ea6c11]/10 px-2.5 py-0.5 font-semibold uppercase tracking-[1.4px] text-[#9d4400] no-underline transition-colors hover:border-[#ea6c11] hover:bg-[#ea6c11]/15"
+								>
+									{leadBeat.label}
+								</a>
+								<span class="text-[#5d5f5f]">
+									<FormattedDate date={leadPost.data.pubDate} />
+								</span>
+								<span class="text-[#c6c6c6]" aria-hidden="true">&middot;</span>
+								<span class="text-[#5d5f5f]">อ่านประมาณ {leadReadingMinutes} นาที</span>
+							</div>
+
+							<h3 class="mt-4 font-thai text-[23px] font-bold leading-[1.36] tracking-normal text-[#1a1c1c] sm:text-[27px] xl:text-[30px]">
+								<a
+									href={`/${leadPost.slug}/`}
+									class="text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
+								>
+									{leadPost.data.title}
+								</a>
+							</h3>
+
+							{leadPost.data.description && (
+								<p class="mt-3.5 line-clamp-3 font-thai text-[15px] leading-[1.75] text-[#40403e] sm:text-[15.5px]">
+									{leadPost.data.description}
+								</p>
+							)}
+						</div>
+
+						<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#e2e2e2] pt-5">
+							<div class="flex flex-wrap gap-1.5">
+								{(leadPost.data.tags || []).slice(0, 3).map((tag: string) => (
+									<a
+										href={`/tags/${slugify(tag)}/`}
+										class="border border-[#e2e2e2] bg-[#f4f3ee] px-2.5 py-1 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#9d4400]"
+									>
+										{tag}
+									</a>
+								))}
+							</div>
+
+							<a
+								href={`/${leadPost.slug}/`}
+								class="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold uppercase tracking-[1.4px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
+							>
+								<span>อ่านบทความเต็ม</span>
+								<span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+							</a>
+						</div>
+					</article>
+
+					<!-- Right Stacked Top Stories Rail (5 cols) -->
+					<div class="flex flex-col border-t border-[#c6c6c6] lg:col-span-5 lg:border-t-0">
+						<div class="flex items-center justify-between border-b border-[#e2e2e2] bg-[#f4f3ee]/70 px-5 py-3.5 sm:px-8">
+							<span class="font-mono text-[11px] font-bold uppercase tracking-[1.8px] text-[#1a1c1c]">
+								Latest Dispatches
+							</span>
+							<a
+								href="/posts/"
+								class="font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11]"
+							>
+								View all ↗
+							</a>
+						</div>
+
+						<div class="flex flex-1 flex-col divide-y divide-[#e2e2e2]">
+							{railPosts.map((post) => {
+								const beat = getPostBeat(post);
+								const readMins = getReadingTimeMinutes(post.body);
+								return (
+									<article class="group flex flex-1 items-start justify-between gap-4 px-5 py-5 transition-colors duration-200 hover:bg-[#f4f3ee]/60 sm:px-8">
+										<div class="min-w-0 flex-1">
+											<div class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px]">
+												<a
+													href={beat.href}
+													class="font-semibold uppercase tracking-[1.3px] text-[#c45600] no-underline hover:text-[#9d4400]"
+												>
+													{beat.label}
+												</a>
+												<span class="text-[#c6c6c6]" aria-hidden="true">/</span>
+												<span class="text-[#5d5f5f]">
+													<FormattedDate date={post.data.pubDate} />
+												</span>
+												<span class="hidden text-[#c6c6c6] sm:inline" aria-hidden="true">&middot;</span>
+												<span class="hidden text-[#5d5f5f] sm:inline">{readMins} นาที</span>
+											</div>
+
+											<h3 class="mt-2 font-thai text-[16px] font-bold leading-[1.45] tracking-normal text-[#1a1c1c] sm:text-[17px]">
+												<a
+													href={`/${post.slug}/`}
+													class="line-clamp-2 text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
+												>
+													{post.data.title}
+												</a>
+											</h3>
+
+											{post.data.description && (
+												<p class="mt-1.5 line-clamp-1 font-thai text-[13.5px] leading-[1.6] text-[#5d5f5f]">
+													{post.data.description}
+												</p>
+											)}
+										</div>
+
+										<a
+											href={`/${post.slug}/`}
+											class="mt-0.5 block h-[74px] w-[98px] shrink-0 overflow-hidden border border-[#e2e2e2] sm:h-[82px] sm:w-[112px]"
+											tabindex="-1"
+											aria-hidden="true"
+										>
+											<PostCover
+												coverImage={post.data.coverImage}
+												alt={post.data.title}
+												width={480}
+												class="h-full w-full"
+												fallbackLabel={beat.label}
+											/>
+										</a>
+									</article>
+								);
+							})}
+						</div>
+					</div>
+				</div>
+			)
+		}
+
+		<!-- Bottom 3-Column Editorial Strip -->
+		{
+			secondaryPosts.length > 0 && (
+				<div class="grid grid-cols-1 divide-y divide-[#c6c6c6] border-t border-[#c6c6c6] md:grid-cols-3 md:divide-x md:divide-y-0">
+					{secondaryPosts.map((post) => {
+						const beat = getPostBeat(post);
+						const readMins = getReadingTimeMinutes(post.body);
+						return (
+							<article class="group flex flex-col justify-between p-5 transition-colors duration-200 hover:bg-[#f4f3ee]/50 sm:p-7">
+								<div>
+									<a
+										href={`/${post.slug}/`}
+										class="block overflow-hidden border border-[#e2e2e2]"
+										tabindex="-1"
+										aria-hidden="true"
+									>
+										<PostCover
+											coverImage={post.data.coverImage}
+											alt={post.data.title}
+											width={480}
+											class="aspect-[16/9] w-full"
+											fallbackLabel={beat.label}
+										/>
+									</a>
+
+									<div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px]">
+										<a
+											href={beat.href}
+											class="font-semibold uppercase tracking-[1.3px] text-[#c45600] no-underline hover:text-[#9d4400]"
+										>
+											{beat.label}
+										</a>
+										<span class="text-[#c6c6c6]" aria-hidden="true">/</span>
+										<span class="text-[#5d5f5f]">
+											<FormattedDate date={post.data.pubDate} />
+										</span>
+										<span class="text-[#c6c6c6]" aria-hidden="true">&middot;</span>
+										<span class="text-[#5d5f5f]">{readMins} นาที</span>
+									</div>
+
+									<h3 class="mt-2.5 font-thai text-[17px] font-bold leading-[1.42] tracking-normal text-[#1a1c1c]">
+										<a
+											href={`/${post.slug}/`}
+											class="line-clamp-2 text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
+										>
+											{post.data.title}
+										</a>
+									</h3>
+
+									{post.data.description && (
+										<p class="mt-2 line-clamp-2 font-thai text-[13.5px] leading-[1.65] text-[#5d5f5f]">
+											{post.data.description}
+										</p>
+									)}
+								</div>
+
+								<div class="mt-4 flex items-center justify-between border-t border-[#e2e2e2] pt-3 font-mono text-[11px]">
+									<span class="text-[#5d5f5f]">{beat.thaiLabel}</span>
+									<a
+										href={`/${post.slug}/`}
+										class="font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
+										aria-label={`อ่านบทความ ${post.data.title}`}
+									>
+										Read ↗
+									</a>
+								</div>
+							</article>
+						);
+					})}
+				</div>
+			)
+		}
+	</div>
+</section>

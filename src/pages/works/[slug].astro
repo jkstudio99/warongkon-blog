@@ -1,0 +1,23 @@
+---
+import BaseLayout from '@src/layouts/BaseLayout.astro';
+import DropstockPlaceholder from '@src/components/portfolio/DropstockPlaceholder.astro';
+import { ALL_WORKS, type WorkEntry } from '@src/data/works';
+export function getStaticPaths() { return ALL_WORKS.map(work => ({ params: { slug: work.slug }, props: { work } })); }
+interface Props { work: WorkEntry }
+const { work } = Astro.props;
+const title = 'DropStock – Full-Stack Inventory Management Platform';
+const description = 'An intuitive full-stack web application built with Angular 18, Angular Material UI, and .NET 8 (50+ API endpoints) to track stock levels, manage products, orders, and streamline business operations.';
+const origin = 'https://warongkon.dev';
+const url = `${origin}/works/${work.slug}/`;
+const schema = [
+  { '@type': 'CreativeWork', '@id': `${url}#work`, url, name: title, description },
+  { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+    { '@type': 'ListItem', position: 2, name: 'Works', item: `${origin}/works/` },
+    { '@type': 'ListItem', position: 3, name: title, item: url },
+  ] },
+];
+---
+<BaseLayout title={`${title} | Warongkon`} description={description} noindex={true} schema={schema}>
+  <DropstockPlaceholder />
+</BaseLayout>

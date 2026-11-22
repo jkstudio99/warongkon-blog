@@ -1,0 +1,406 @@
+[
+  {
+    "heading": "Project Overview",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "An intuitive full-stack web application built with Angular 18, Angular Material UI, and .NET 8 (50+ API endpoints) to track stock levels, manage products, orders, and streamline business operations."
+      }
+    ]
+  },
+  {
+    "heading": "Problem Statement",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "MunchRun's app had a 54% cart abandonment rate and a declining 3.1-star App Store rating. Users were dropping off primarily during the customization and checkout flow due to confusing UI patterns and a lack of real-time feedback."
+      },
+      {
+        "tag": "li",
+        "text": "62% of drop-offs occurred during the item customization step"
+      },
+      {
+        "tag": "li",
+        "text": "Users spent an average of 6.8 minutes placing a single order"
+      },
+      {
+        "tag": "li",
+        "text": "45% of support tickets were related to order tracking confusion"
+      },
+      {
+        "tag": "li",
+        "text": "Repeat order rate had declined from 61% to 44% over 8 months"
+      },
+      {
+        "tag": "li",
+        "text": "New user retention at day-7 was at a low 22%"
+      }
+    ]
+  },
+  {
+    "heading": "Research & Discovery",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "I ran a 3-week discovery phase combining in-app analytics, user interviews, and a competitive audit of 6 major delivery platforms."
+      },
+      {
+        "tag": "p",
+        "text": "18"
+      },
+      {
+        "tag": "p",
+        "text": "User Interviews"
+      },
+      {
+        "tag": "p",
+        "text": "3200"
+      },
+      {
+        "tag": "p",
+        "text": "Session Recordings Analyzed"
+      },
+      {
+        "tag": "p",
+        "text": "6"
+      },
+      {
+        "tag": "p",
+        "text": "Competitor Audits"
+      },
+      {
+        "tag": "p",
+        "text": "Key Findings"
+      },
+      {
+        "tag": "li",
+        "text": "74% of users found the customization screen overwhelming and unclear"
+      },
+      {
+        "tag": "li",
+        "text": "Users expected real-time delivery tracking but received only static ETAs"
+      },
+      {
+        "tag": "li",
+        "text": "Repeat customers wanted a faster reorder path but couldn't find one"
+      },
+      {
+        "tag": "li",
+        "text": "The restaurant discovery page lacked meaningful filtering, frustrating new users"
+      },
+      {
+        "tag": "img",
+        "src": "ir1lwmIKrImSpOBo1cySxK460g.webp",
+        "alt": "User persona"
+      },
+      {
+        "tag": "img",
+        "src": "SCd5LfClm0J4iC2hpPpwZc1qyI.png",
+        "alt": ""
+      }
+    ]
+  },
+  {
+    "heading": "Ideation",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "I ran a 2-day design sprint with the product and engineering team. Using how-might-we questions, affinity mapping, and storyboarding, we generated 90+ concepts and narrowed them down to 2 strong directions."
+      },
+      {
+        "tag": "p",
+        "text": "We chose \"QuickFlow\" - a concept built around reducing decision fatigue by surfacing smart defaults, saved preferences, and a one-tap reorder system at every touchpoint."
+      },
+      {
+        "tag": "img",
+        "src": "nihMqlJawo2IppWPY1Q8j3E5tvI.webp",
+        "alt": "Sprint plan"
+      }
+    ]
+  },
+  {
+    "heading": "User Flow",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "I mapped three primary journeys: new user discovery, repeat order, and live order tracking. The main goal was cutting the average order time from 6.8 minutes to under 3 minutes."
+      },
+      {
+        "tag": "li",
+        "text": "Discovery to cart - personalized feed with smart filters and restaurant cards showing live wait times"
+      },
+      {
+        "tag": "li",
+        "text": "Customization to checkout - single-screen item builder with inline upsells and saved preferences"
+      },
+      {
+        "tag": "li",
+        "text": "Post-order tracking - live map view with push notifications and estimated arrival countdown"
+      },
+      {
+        "tag": "img",
+        "src": "ykGRKKcsItnXOTkZ0cT7kBVpg.webp",
+        "alt": "user flow"
+      }
+    ]
+  },
+  {
+    "heading": "Wireframing",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "I designed wireframes for 22 key screens, moving from rough sketches to mid-fidelity layouts across 3 iterations. Each round was tested with 6 participants via hallway usability sessions."
+      },
+      {
+        "tag": "p",
+        "text": "The final wireframes achieved an 88% task completion rate, compared to 51% on the original app."
+      },
+      {
+        "tag": "img",
+        "src": "fEJ2BHrPkKIGFM8BTaFMY3MIU.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "O7RywLXdbJE443NLtvFEEUKPuKw.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "UWyc7tP2mLH8YCrsfVVQAlHpSM.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "KSB9BxUUUHHnjZOJz98qnW0p7c.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "Jxnc3r7MXX5zEk3bM6ihmKsObyo.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "nBuS0As16rQH3uT8so0jd0UC5Y.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "fEJ2BHrPkKIGFM8BTaFMY3MIU.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "O7RywLXdbJE443NLtvFEEUKPuKw.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "KSB9BxUUUHHnjZOJz98qnW0p7c.png",
+        "alt": ""
+      },
+      {
+        "tag": "img",
+        "src": "Jxnc3r7MXX5zEk3bM6ihmKsObyo.png",
+        "alt": ""
+      },
+      {
+        "tag": "h6",
+        "text": "The final wireframes achieved an 88% task completion rate, compared to 51% on the original app."
+      }
+    ]
+  },
+  {
+    "heading": "Visual Design",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "The visual direction needed to feel energetic and appetizing while remaining fast and functional. I developed a warm, high-contrast design system using a saffron and charcoal palette with rounded components to keep the tone friendly and approachable."
+      },
+      {
+        "tag": "img",
+        "src": "IWAYIVar8t4e4Yc1usGFPN0vyc.webp",
+        "alt": "Color Palette"
+      },
+      {
+        "tag": "img",
+        "src": "SIO6RwKx0o6uh6CCTe4bwjkkQ4.webp",
+        "alt": "Typography"
+      }
+    ]
+  },
+  {
+    "heading": "Prototyping & Testing",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "I built a high-fidelity prototype in Figma and ran 4 rounds of moderated and unmoderated testing with 28 participants using Useberry for remote sessions."
+      },
+      {
+        "tag": "p",
+        "text": "28 Test Participants 4 Testing Rounds 91% Task Success Rate"
+      },
+      {
+        "tag": "p",
+        "text": "\"Ordering feels so much faster now. I didn't have to think at all - it just guided me through.\""
+      }
+    ]
+  },
+  {
+    "heading": "Iterations & Refinements",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Iteration 1: Collapsed the 4-step customization flow into a single bottom sheet. Result: 28% reduction in time-on-screen during item selection."
+      },
+      {
+        "tag": "p",
+        "text": "Iteration 2: Added a persistent \"Reorder\" shortcut on the home screen for returning users. Result: 40% increase in repeat order rate during beta testing."
+      },
+      {
+        "tag": "img",
+        "src": "MUhYiIFGfv0ArvvXjTiJMAWc.webp",
+        "alt": "Mobile Mockup"
+      },
+      {
+        "tag": "img",
+        "src": "A4jkod8BJbjjFS91HVaI2fPMu9k.webp",
+        "alt": "Mobile Mockup"
+      }
+    ]
+  },
+  {
+    "heading": "Final Design",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "The final design, \"QuickFlow,\" delivers a fast, frictionless ordering experience with a strong visual identity. Key features include:"
+      },
+      {
+        "tag": "li",
+        "text": "One-tap reorder with saved preferences and last delivery address"
+      },
+      {
+        "tag": "li",
+        "text": "Smart restaurant discovery with real-time wait time indicators"
+      },
+      {
+        "tag": "li",
+        "text": "Single-screen item customization with inline add-ons"
+      },
+      {
+        "tag": "li",
+        "text": "Live order tracking with animated map and delivery updates"
+      },
+      {
+        "tag": "li",
+        "text": "Personalized home feed based on order history and time of day"
+      },
+      {
+        "tag": "li",
+        "text": "Full accessibility compliance with WCAG AA contrast and touch target standards"
+      },
+      {
+        "tag": "img",
+        "src": "Zno2gHBsw9diY9nI55FKpVxWgQ.webp",
+        "alt": "Mobile Mockup"
+      },
+      {
+        "tag": "img",
+        "src": "eCZXeLqfVnx3CvJJBo6M10dVcM.webp",
+        "alt": "Mobile Mockup"
+      },
+      {
+        "tag": "img",
+        "src": "MUhYiIFGfv0ArvvXjTiJMAWc.webp",
+        "alt": "Mobile Mockup"
+      },
+      {
+        "tag": "img",
+        "src": "Gs5sUb4Tk2r0my0youG9eOb4H8.webp",
+        "alt": "Mobile Mockup"
+      },
+      {
+        "tag": "img",
+        "src": "oM7wAdFGyd0zanyNTgNsFWKNk8.webp",
+        "alt": "Mobile Mockup"
+      }
+    ]
+  },
+  {
+    "heading": "Impact",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "54%"
+      },
+      {
+        "tag": "p",
+        "text": "Reduction in cart abandonment"
+      },
+      {
+        "tag": "p",
+        "text": "4.6"
+      },
+      {
+        "tag": "p",
+        "text": "App Rating"
+      },
+      {
+        "tag": "p",
+        "text": "40%"
+      },
+      {
+        "tag": "p",
+        "text": "Increased Order"
+      },
+      {
+        "tag": "h4",
+        "text": "This update completely changed how I use the app. I placed my usual order in under 2 minutes."
+      }
+    ]
+  },
+  {
+    "heading": "Lessons Learned",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "In food apps, speed and confidence matter more than visual richness"
+      },
+      {
+        "tag": "li",
+        "text": "Reorder flows are underinvested in most delivery apps despite being the highest-frequency use case"
+      },
+      {
+        "tag": "li",
+        "text": "Motion and micro-interactions significantly improve perceived performance"
+      },
+      {
+        "tag": "li",
+        "text": "Testing with real restaurant menus (not dummy content) exposed critical edge cases early"
+      }
+    ]
+  },
+  {
+    "heading": "Next Steps",
+    "blocks": [
+      {
+        "tag": "p",
+        "text": "Introduce AI-powered meal suggestions based on time of day and past orders"
+      },
+      {
+        "tag": "li",
+        "text": "Build a group ordering feature for office and social use cases"
+      },
+      {
+        "tag": "li",
+        "text": "Expand the design system into a shared component library with the engineering team"
+      },
+      {
+        "tag": "li",
+        "text": "Run a 90-day retention study to measure long-term behavioral impact"
+      }
+    ]
+  }
+]

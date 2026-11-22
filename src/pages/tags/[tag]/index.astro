@@ -1,14 +1,14 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { getCollection } from 'astro:content';
-import BaseLayout from '@src/layouts/BaseLayout.astro';
-import { slugify, unslugify } from '@src/utils';
-import PostsByYear from '@src/components/PostsByYear.astro';
+import type { CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
+import BaseLayout from "@src/layouts/BaseLayout.astro";
+import { slugify, unslugify } from "@src/utils";
+import PostsByYear from "@src/components/PostsByYear.astro";
 
-type BlogPost = CollectionEntry<'blog'>;
+type BlogPost = CollectionEntry<"blog">;
 
 export const getStaticPaths = async () => {
-	const allPosts: BlogPost[] = (await getCollection('blog')).sort(
+	const allPosts: BlogPost[] = (await getCollection("blog")).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 
@@ -52,8 +52,8 @@ export const getStaticPaths = async () => {
 			params: { tag: tagSlug },
 			props: {
 				tagLabel: bestLabel,
-				taggedPosts: data.posts
-			}
+				taggedPosts: data.posts,
+			},
 		};
 	});
 };
@@ -64,85 +64,65 @@ interface Props {
 }
 
 const { tag } = Astro.params;
-const { tagLabel = unslugify(tag || ''), taggedPosts = [] } = Astro.props;
+const { tagLabel = unslugify(tag || ""), taggedPosts = [] } = Astro.props;
 
 const title = `รวมบทความเกี่ยวกับ ${tagLabel} (${taggedPosts.length} บทความ) | Warongkon Blog`;
 const description = `สำรวจบทความ ข่าวสาร และเทคนิคเชิงลึกเกี่ยวกับ ${tagLabel} จำนวน ${taggedPosts.length} บทความ บน Warongkon Blog โดย วรงค์กรณ์ ฟักทองอยู่ (Warongkon Fukthongyoo)`;
 const isThinTag = taggedPosts.length < 2;
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/tags/${tag}/`;
 
 const collectionSchema = {
-	'@type': 'CollectionPage',
-	'@id': `${canonicalUrl}#collection`,
+	"@type": "CollectionPage",
+	"@id": `${canonicalUrl}#collection`,
 	url: canonicalUrl,
 	name: title,
 	description,
-	isPartOf: { '@id': 'https://warongkon-blog.vercel.app/#website' },
-	inLanguage: 'th-TH',
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
+	inLanguage: "th-TH",
 	mainEntity: {
-		'@type': 'ItemList',
+		"@type": "ItemList",
 		itemListElement: taggedPosts.slice(0, 20).map((post, idx) => ({
-			'@type': 'ListItem',
+			"@type": "ListItem",
 			position: idx + 1,
 			url: `${siteOrigin}/${post.slug}/`,
-			name: post.data.title
-		}))
-	}
+			name: post.data.title,
+		})),
+	},
 };
 
 const breadcrumbSchema = {
-	'@type': 'BreadcrumbList',
-	'@id': `${canonicalUrl}#breadcrumb`,
+	"@type": "BreadcrumbList",
+	"@id": `${canonicalUrl}#breadcrumb`,
 	itemListElement: [
-		{
-			'@type': 'ListItem',
-			position: 1,
-			name: 'Home',
-			item: `${siteOrigin}/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 2,
-			name: 'Tags',
-			item: `${siteOrigin}/tags/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 3,
-			name: tagLabel,
-			item: canonicalUrl
-		}
-	]
+		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "Tags", item: `${siteOrigin}/tags/` },
+		{ "@type": "ListItem", position: 3, name: tagLabel, item: canonicalUrl },
+	],
 };
 ---
 
 <BaseLayout title={title} description={description} noindex={isThinTag} schema={[collectionSchema, breadcrumbSchema]}>
-	<div class='container'>
-		<nav aria-label='Breadcrumb' class='mb-6 text-sm text-zinc-500 dark:text-zinc-400'>
-			<ol class='flex flex-wrap items-center gap-2'>
-				<li>
-					<a href='/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Home</a>
-				</li>
-				<li aria-hidden='true'>/</li>
-				<li>
-					<a href='/tags/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Tags</a>
-				</li>
-				<li aria-hidden='true'>/</li>
-				<li class='font-medium text-zinc-800 dark:text-zinc-200' aria-current='page'>
-					{tagLabel}
-				</li>
+	<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-20 sm:px-6 md:px-10 xl:px-16">
+		<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
+			<ol class="flex flex-wrap items-center gap-2">
+				<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
+				<li aria-hidden="true">/</li>
+				<li><a href="/tags/" class="no-underline hover:text-[#1a1c1c]">Tags</a></li>
+				<li aria-hidden="true">/</li>
+				<li class="font-medium text-[#1a1c1c]" aria-current="page">{tagLabel}</li>
 			</ol>
 		</nav>
-		<div class='mb-10'>
-			<h1 class='mb-3 text-4xl font-bold leading-tight'>
+
+		<div class="mb-10 max-w-[880px]">
+			<p class="framer-eyebrow">Tag Archive</p>
+			<h1 class="framer-h1 mt-3 text-[34px] sm:text-[42px] font-thai font-bold text-[#1a1c1c]">
 				รวมบทความเกี่ยวกับ {tagLabel} ({taggedPosts.length} บทความ)
 			</h1>
-			<p class='text-[1.12rem] leading-8 text-zinc-700 dark:text-zinc-300'>
-				{description}
-			</p>
+			<p class="mt-3 text-[16px] leading-[1.7] text-[#454747] font-thai">{description}</p>
 		</div>
+
 		<PostsByYear posts={taggedPosts} />
 	</div>
 </BaseLayout>

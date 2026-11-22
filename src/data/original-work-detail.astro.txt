@@ -1,0 +1,462 @@
+---
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "@src/layouts/BaseLayout.astro";
+import FramerButton from "@src/components/portfolio/FramerButton.astro";
+import ContactSection from "@src/components/portfolio/ContactSection.astro";
+import { ALL_WORKS, type WorkEntry } from "@src/data/works";
+
+export async function getStaticPaths() {
+	return ALL_WORKS.map((work) => ({
+		params: { slug: work.slug },
+		props: { work },
+	}));
+}
+
+interface Props {
+	work: WorkEntry;
+}
+
+const { work } = Astro.props;
+const currentIndex = ALL_WORKS.findIndex((w) => w.slug === work.slug);
+const prevWork = currentIndex > 0 ? ALL_WORKS[currentIndex - 1] : null;
+const nextWork = currentIndex < ALL_WORKS.length - 1 ? ALL_WORKS[currentIndex + 1] : null;
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
+const canonicalUrl = `${siteOrigin}/works/${work.slug}/`;
+const title = `${work.title} | Warongkon Portfolio`;
+const description = work.summary;
+
+const ogOptimized = await getImage({
+	src: work.coverImage,
+	format: "png",
+	width: 1200,
+});
+
+const creativeWorkSchema = {
+	"@type": "CreativeWork",
+	"@id": `${canonicalUrl}#work`,
+	url: canonicalUrl,
+	name: work.title,
+	description,
+	image: [new URL(ogOptimized.src, siteOrigin).toString()],
+	creator: { "@id": "https://warongkon.dev/#person" },
+	dateCreated: work.year,
+	genre: work.category,
+	inLanguage: "en",
+};
+
+const breadcrumbSchema = {
+	"@type": "BreadcrumbList",
+	"@id": `${canonicalUrl}#breadcrumb`,
+	itemListElement: [
+		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "Works", item: `${siteOrigin}/works/` },
+		{ "@type": "ListItem", position: 3, name: work.title, item: canonicalUrl },
+	],
+};
+
+const caseToc = [
+	{ id: "overview", label: "01. Project Overview" },
+	{ id: "problem", label: "02. Problem Statement" },
+	{ id: "research", label: "03. User Research" },
+	{ id: "ideation", label: "04. Ideation & Concepting" },
+	{ id: "user-flow", label: "05. User Flow & IA" },
+	{ id: "wireframing", label: "06. Wireframing" },
+	{ id: "visual-design", label: "07. Visual Design System" },
+	{ id: "prototyping", label: "08. Prototyping & Testing" },
+	{ id: "final-design", label: "09. Final Design" },
+	{ id: "impact", label: "10. Impact & Results" },
+	{ id: "lessons", label: "11. Lessons & Next Steps" },
+];
+---
+
+<BaseLayout
+	title={title}
+	description={description}
+	image={ogOptimized.src}
+	imageAlt={work.title}
+	schema={[creativeWorkSchema, breadcrumbSchema]}
+>
+	<div class="w-full bg-[#faf9f5]">
+		<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-14 sm:px-6 md:px-10 xl:px-16">
+			<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
+				<ol class="flex flex-wrap items-center gap-2">
+					<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
+					<li aria-hidden="true">/</li>
+					<li><a href="/works/" class="no-underline hover:text-[#1a1c1c]">Works</a></li>
+					<li aria-hidden="true">/</li>
+					<li class="font-medium text-[#1a1c1c]" aria-current="page">{work.title}</li>
+				</ol>
+			</nav>
+
+			{
+				work.kind === "case-study" ? (
+					<article>
+						<!-- Hero Header -->
+						<header class="max-w-[920px]">
+							<div class="flex flex-wrap items-center gap-2">
+								<span class="rounded-full bg-[#efeee6] px-3 py-1 text-xs font-medium text-[#454747]">
+									{work.category}
+								</span>
+								<span class="rounded-full bg-[#efeee6] px-3 py-1 font-mono text-xs text-[#454747]">
+									{work.year}
+								</span>
+							</div>
+							<h1 class="framer-h1 mt-4 text-[#1a1c1c]">{work.title}</h1>
+							<p class="mt-4 text-[18px] leading-[1.65] text-[#454747]">{work.summary}</p>
+
+							{work.liveUrl && (
+								<div class="mt-6">
+									<FramerButton href={work.liveUrl} variant="dark" target="_blank" rel="noopener noreferrer">
+										{work.liveLabel ?? "Visit Live Site"}
+									</FramerButton>
+								</div>
+							)}
+						</header>
+
+						<!-- Metadata Grid -->
+						<div class="mt-10 grid grid-cols-2 gap-5 rounded-2xl border border-[#c6c6c6] bg-[#f4f3ee] p-6 lg:grid-cols-4">
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Role</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.role}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Duration</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.duration}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Tools</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.tools}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Team</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.team}</p>
+							</div>
+							{work.liveUrl && (
+								<div class="col-span-2 sm:col-span-4 border-t border-[#d8d7cf] pt-4 flex flex-wrap items-center justify-between gap-3">
+									<div>
+										<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Production URL</p>
+										<a href={work.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#ea6c11] underline underline-offset-4 hover:text-[#1a1c1c]">
+											<span>{work.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+											<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M 8.5 8.5 L 8.5 0 L 0 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.75 6.75)" /><path d="M 10.25 0 L 0 10.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.75 7)" /></svg>
+										</a>
+									</div>
+								</div>
+							)}
+						</div>
+
+						<!-- Hero Showcase Image -->
+						<div class="mt-8 overflow-hidden rounded-2xl border border-[#e2e2e2]" style={`background-color: ${work.cardBg}`}>
+							<Image
+								src={work.coverImage}
+								alt={work.coverAlt}
+								width={1320}
+								height={740}
+								quality={92}
+								loading="eager"
+								class="max-h-[600px] w-full object-cover object-top"
+							/>
+						</div>
+
+						<!-- Main Case Study Body + Sticky TOC -->
+						<div class="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
+							<aside class="hidden lg:block lg:col-span-3" aria-label="Case study sections">
+								<nav class="sticky top-24 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+									<p class="font-mono text-[11px] font-semibold uppercase tracking-[2px] text-[#5d5f5f]">
+										Contents
+									</p>
+									<ul class="mt-4 space-y-2.5 text-[13px]">
+										{caseToc.map((entry) => (
+											<li>
+												<a
+													href={`#${entry.id}`}
+													class="block text-[#454747] no-underline transition-colors hover:text-[#ea6c11]"
+												>
+													{entry.label}
+												</a>
+											</li>
+										))}
+									</ul>
+								</nav>
+							</aside>
+
+							<div class="lg:col-span-9 space-y-14">
+								<section id="overview">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">01. Project Overview</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.overview}</p>
+								</section>
+
+								<section id="problem" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">02. Problem Statement</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.problemStatement}</p>
+									<ul class="mt-5 space-y-2.5">
+										{work.problemBullets.map((b) => (
+											<li class="flex items-start gap-3 text-[15px] text-[#454747]">
+												<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ea6c11]" aria-hidden="true" />
+												<span>{b}</span>
+											</li>
+										))}
+									</ul>
+								</section>
+
+								<section id="research" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">03. User Research &amp; Discovery</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.researchIntro}</p>
+									<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+										{work.researchStats.map((stat) => (
+											<div class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+												<div class="font-serif text-[34px] font-medium text-[#ea6c11]">{stat.value}</div>
+												<div class="mt-1 text-[13px] font-medium text-[#454747]">{stat.label}</div>
+											</div>
+										))}
+									</div>
+									<h3 class="mt-8 font-serif text-[20px] font-medium text-[#1a1c1c]">Key Findings</h3>
+									<ul class="mt-3 space-y-2">
+										{work.keyFindings.map((finding) => (
+											<li class="flex items-start gap-3 text-[15px] text-[#454747]">
+												<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1a1c1c]" aria-hidden="true" />
+												<span>{finding}</span>
+											</li>
+										))}
+									</ul>
+								</section>
+
+								<section id="ideation" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">04. Ideation &amp; Concepting</h2>
+									<div class="mt-4 space-y-3 text-[16px] leading-[1.75] text-[#454747]">
+										{work.ideation.map((para) => <p>{para}</p>)}
+									</div>
+								</section>
+
+								<section id="user-flow" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">05. User Flow &amp; Information Architecture</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.userFlowIntro}</p>
+									<ol class="mt-5 space-y-3">
+										{work.userFlowSteps.map((step, i) => (
+											<li class="flex items-start gap-3 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 text-[15px] text-[#1a1c1c]">
+												<span class="font-mono text-xs font-bold text-[#ea6c11]">0{i + 1}</span>
+												<span>{step}</span>
+											</li>
+										))}
+									</ol>
+								</section>
+
+								<section id="wireframing" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">06. Wireframing</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.wireframingIntro}</p>
+									<div class="mt-5 rounded-xl border border-[#ea6c11]/30 bg-[#ea6c11]/10 p-5 text-[15px] font-medium text-[#1a1c1c]">
+										{work.wireframingCallout}
+									</div>
+								</section>
+
+								<section id="visual-design" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">07. Visual Design &amp; UI System</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.visualDesignIntro}</p>
+									<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+										<div class="overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-3">
+											<p class="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#5d5f5f]">Color System</p>
+											<Image src={work.paletteImage} alt={`${work.shortTitle} color palette`} width={640} height={420} class="w-full rounded-lg object-cover" />
+										</div>
+										<div class="overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-3">
+											<p class="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#5d5f5f]">Typography System</p>
+											<Image src={work.typographyImage} alt={`${work.shortTitle} typography system`} width={640} height={420} class="w-full rounded-lg object-cover" />
+										</div>
+									</div>
+									{work.uiScreens.length > 0 && (
+										<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+											{work.uiScreens.map((screen, i) => (
+												<div class="overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-2">
+													<Image src={screen} alt={`${work.shortTitle} UI screen ${i + 1}`} width={720} height={480} class="w-full rounded-lg object-cover" />
+												</div>
+											))}
+										</div>
+									)}
+								</section>
+
+								<section id="prototyping" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">08. Prototyping &amp; Testing</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.prototypingIntro}</p>
+									<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+										{work.prototypingStats.map((stat) => (
+											<div class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+												<div class="font-serif text-[32px] font-medium text-[#1a1c1c]">{stat.value}</div>
+												<div class="mt-1 text-[13px] text-[#5d5f5f]">{stat.label}</div>
+											</div>
+										))}
+									</div>
+									<div class="mt-6 space-y-4">
+										{work.iterations.map((it) => (
+											<div class="rounded-xl border border-[#e2e2e2] bg-[#faf9f5] p-5">
+												<h3 class="font-serif text-[18px] font-medium text-[#1a1c1c]">{it.title}</h3>
+												<p class="mt-1.5 text-[14px] leading-[1.6] text-[#5d5f5f]">{it.detail}</p>
+											</div>
+										))}
+									</div>
+								</section>
+
+								<section id="final-design" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">09. Final Design</h2>
+									<p class="mt-4 text-[16px] leading-[1.75] text-[#454747]">{work.finalDesignIntro}</p>
+									<ul class="mt-4 space-y-2">
+										{work.finalFeatures.map((feat) => (
+											<li class="flex items-start gap-3 text-[15px] text-[#454747]">
+												<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00a825]" aria-hidden="true" />
+												<span>{feat}</span>
+											</li>
+										))}
+									</ul>
+									<div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+										{work.showcaseMockups.map((mock, i) => (
+											<div class="overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-2">
+												<Image src={mock} alt={`${work.shortTitle} final design showcase ${i + 1}`} width={720} height={500} class="w-full rounded-lg object-cover" />
+											</div>
+										))}
+									</div>
+								</section>
+
+								<section id="impact" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">10. Impact &amp; Results</h2>
+									<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+										{work.impactStats.map((stat) => (
+											<div class="rounded-xl border border-[#ea6c11]/30 bg-[#ea6c11]/10 p-5">
+												<div class="font-serif text-[34px] font-medium text-[#ea6c11]">{stat.value}</div>
+												<div class="mt-1 text-[13px] font-medium text-[#1a1c1c]">{stat.label}</div>
+											</div>
+										))}
+									</div>
+									<p class="mt-5 text-[16px] leading-[1.75] text-[#454747]">{work.impactSummary}</p>
+									<blockquote class="mt-5 rounded-xl border-l-4 border-[#ea6c11] bg-[#f4f3ee] p-5 font-serif text-[17px] italic text-[#1a1c1c]">
+										&ldquo;{work.testimonialQuote}&rdquo;
+									</blockquote>
+								</section>
+
+								<section id="lessons" class="border-t border-[#e2e2e2] pt-10">
+									<h2 class="framer-h2 text-[28px] text-[#1a1c1c]">11. Lessons Learned &amp; Next Steps</h2>
+									<div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+										<div class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-6">
+											<h3 class="font-serif text-[18px] font-medium text-[#1a1c1c]">Lessons Learned</h3>
+											<ul class="mt-3 space-y-2 text-[14px] text-[#454747]">
+												{work.lessonsLearned.map((item) => <li>• {item}</li>)}
+											</ul>
+										</div>
+										<div class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-6">
+											<h3 class="font-serif text-[18px] font-medium text-[#1a1c1c]">Next Steps</h3>
+											<ul class="mt-3 space-y-2 text-[14px] text-[#454747]">
+												{work.nextSteps.map((item) => <li>• {item}</li>)}
+											</ul>
+										</div>
+									</div>
+								</section>
+							</div>
+						</div>
+					</article>
+				) : (
+					<article>
+						<header class="max-w-[860px]">
+							<div class="flex flex-wrap items-center gap-2">
+								<span class="rounded-full bg-[#efeee6] px-3 py-1 text-xs font-medium text-[#454747]">
+									{work.category}
+								</span>
+								<span class="rounded-full bg-[#efeee6] px-3 py-1 font-mono text-xs text-[#454747]">
+									{work.year}
+								</span>
+							</div>
+							<h1 class="framer-h1 mt-4 text-[#1a1c1c]">{work.title}</h1>
+							<p class="mt-4 text-[18px] leading-[1.65] text-[#454747]">{work.summary}</p>
+						</header>
+
+						<div class="mt-10 grid grid-cols-2 gap-5 rounded-2xl border border-[#c6c6c6] bg-[#f4f3ee] p-6 sm:grid-cols-4">
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Client</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.client}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Category</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.category}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Year</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.year}</p>
+							</div>
+							<div>
+								<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Tools</p>
+								<p class="mt-1.5 text-[14px] font-medium text-[#1a1c1c]">{work.tools}</p>
+							</div>
+						</div>
+
+						<div class="mt-8 overflow-hidden rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee]">
+							<Image src={work.coverImage} alt={work.thumbnailAlt} width={1320} height={740} loading="eager" class="max-h-[560px] w-full object-cover" />
+						</div>
+
+						<div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+							<section class="rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-6">
+								<h2 class="font-serif text-[20px] font-medium text-[#1a1c1c]">The Brief</h2>
+								<p class="mt-3 text-[15px] leading-[1.7] text-[#454747]">{work.brief}</p>
+							</section>
+							<section class="rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-6">
+								<h2 class="font-serif text-[20px] font-medium text-[#1a1c1c]">Approach</h2>
+								<p class="mt-3 text-[15px] leading-[1.7] text-[#454747]">{work.approach}</p>
+							</section>
+							<section class="rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-6">
+								<h2 class="font-serif text-[20px] font-medium text-[#1a1c1c]">Outcome</h2>
+								<p class="mt-3 text-[15px] leading-[1.7] text-[#454747]">{work.outcome}</p>
+							</section>
+						</div>
+
+						<blockquote class="mt-10 rounded-2xl border-l-4 border-[#ea6c11] bg-[#f4f3ee] p-7">
+							<p class="font-serif text-[20px] italic text-[#1a1c1c]">&ldquo;{work.quote}&rdquo;</p>
+							<footer class="mt-3 font-mono text-xs uppercase tracking-wider text-[#5d5f5f]">— {work.quoteAuthor}</footer>
+						</blockquote>
+
+						<section aria-label="Gallery" class="mt-12">
+							<h2 class="framer-h2 text-[26px] text-[#1a1c1c]">Visual Gallery</h2>
+							<div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+								{work.gallery.map((img, i) => (
+									<div class="overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-2">
+										<Image src={img} alt={`${work.title} gallery item ${i + 1}`} width={720} height={540} class="w-full rounded-lg object-cover" />
+									</div>
+								))}
+							</div>
+						</section>
+					</article>
+				)
+			}
+
+			<!-- Next / Prev Works Nav -->
+			<nav aria-label="Other works" class="mt-16 grid grid-cols-1 gap-4 border-t border-[#c6c6c6] pt-8 sm:grid-cols-2">
+				{
+					prevWork ? (
+						<a
+							href={`/works/${prevWork.slug}/`}
+							class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5 no-underline transition-colors hover:border-[#1a1c1c]"
+						>
+							<span class="font-mono text-[11px] uppercase tracking-wider text-[#5d5f5f]">← Previous Work</span>
+							<span class="mt-1 block font-serif text-[18px] font-medium text-[#1a1c1c]">{prevWork.title}</span>
+						</a>
+					) : (
+						<a
+							href="/works/"
+							class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5 no-underline transition-colors hover:border-[#1a1c1c]"
+						>
+							<span class="font-mono text-[11px] uppercase tracking-wider text-[#5d5f5f]">← Portfolio</span>
+							<span class="mt-1 block font-serif text-[18px] font-medium text-[#1a1c1c]">Back to All Works</span>
+						</a>
+					)
+				}
+				{
+					nextWork && (
+						<a
+							href={`/works/${nextWork.slug}/`}
+							class="rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5 text-right no-underline transition-colors hover:border-[#1a1c1c]"
+						>
+							<span class="font-mono text-[11px] uppercase tracking-wider text-[#5d5f5f]">Next Work →</span>
+							<span class="mt-1 block font-serif text-[18px] font-medium text-[#1a1c1c]">{nextWork.title}</span>
+						</a>
+					)
+				}
+			</nav>
+		</div>
+
+		<ContactSection />
+	</div>
+</BaseLayout>

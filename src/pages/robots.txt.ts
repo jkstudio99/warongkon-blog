@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-	const siteOrigin = (site ? site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+	const siteOrigin = (site ? site.toString() : 'https://warongkon.dev').replace(/\/+$/, '');
 
 	const body = [
 		'# Warongkon Blog — robots.txt',
-		'# https://warongkon-blog.vercel.app/',
+		'# https://warongkon.dev/',
 		'',
 		'User-agent: *',
 		'Allow: /',

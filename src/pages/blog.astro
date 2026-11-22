@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title='Redirecting to Blog Posts | Warongkon Blog'
+	description='Redirecting to /posts/ — Warongkon Tech Blog'
+	noindex={true}
+	robots='noindex, follow'
+>
+	<meta slot='head' http-equiv='refresh' content='0;url=/posts/' />
+	<div class='mx-auto max-w-[640px] px-6 py-24 text-center'>
+		<h1 class='framer-h1 text-[32px] text-[#1a1c1c]'>Redirecting to Blog…</h1>
+		<p class='mt-4 text-[16px] text-[#5d5f5f]'>
+			กำลังพาคุณไปยังหน้าบทความทั้งหมด{' '}
+			<a href='/posts/' class='font-semibold text-[#ea6c11] underline'>
+				คลิกที่นี่หากไม่เปลี่ยนหน้าอัตโนมัติ
+			</a>
+		</p>
+	</div>
+	<script is:inline>
+		window.location.replace('/posts/');
+	</script>
+</BaseLayout>

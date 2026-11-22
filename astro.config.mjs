@@ -1,13 +1,14 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import partytown from '@astrojs/partytown';
+import react from '@astrojs/react';
+import fs from 'node:fs';
+import path from 'node:path';
 import { autoNewTabExternalLinks } from './src/autoNewTabExternalLinks';
 
-const SITE_URL = (process.env.SITE_URL || 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+const SITE_URL = process.env.SITE_URL || 'https://warongkon.dev';
 
 function slugifyTag(input) {
 	if (!input) return '';
@@ -110,24 +111,22 @@ function buildBlogMetadataMap() {
 const { postDatesBySlug, tagCountsBySlug, tagLatestDateBySlug, latestSiteDate } = buildBlogMetadataMap();
 
 export default defineConfig({
-	// ตั้งค่า SITE_URL ได้ผ่าน env; ค่าเริ่มต้นคือ Vercel production URL
 	site: SITE_URL,
 	trailingSlash: 'always',
 	outDir: './dist',
 	integrations: [
+		react(),
 		mdx(),
 		sitemap({
 			filter: (page) => {
 				const url = new URL(page);
 				const pathname = url.pathname;
-				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404')) {
+				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404') || pathname === '/blog/' || (pathname.startsWith('/works/') && pathname !== '/works/')) {
 					return false;
 				}
-				// Exclude deep paginated post archive pages (/posts/2/ .. /posts/57/)
 				if (/^\/posts\/\d+\/?$/.test(pathname)) {
 					return false;
 				}
-				// Exclude single-post thin tag archive pages (/tags/<tag>/ with < 2 posts)
 				const tagMatch = pathname.match(/^\/tags\/([^/]+)\/?$/);
 				if (tagMatch) {
 					const tagSlug = decodeURIComponent(tagMatch[1]);
@@ -153,6 +152,8 @@ export default defineConfig({
 					pathname === '/posts/' ||
 					pathname === '/about/' ||
 					pathname === '/projects/' ||
+					pathname === '/works/' ||
+					pathname.startsWith('/works/') ||
 					pathname === '/tags/'
 				) {
 					return {
@@ -194,7 +195,7 @@ export default defineConfig({
 			[
 				autoNewTabExternalLinks,
 				{
-					domain: 'warongkon-blog.vercel.app'
+					domain: 'warongkon.dev'
 				}
 			]
 		]

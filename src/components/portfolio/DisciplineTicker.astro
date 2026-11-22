@@ -1,0 +1,19 @@
+---
+import { DISCIPLINE_TICKER_ITEMS } from "@src/data/portfolio";
+---
+<div aria-label="Core disciplines" class="w-full bg-[#faf9f5] border-b border-[#c6c6c6]">
+  <div class="marquee-wrapper mx-auto max-w-[1440px] border-x border-[#c6c6c6] overflow-hidden bg-[#faf9f5]">
+    <div class="animate-marquee">
+      {[0, 1].map((copy) => (
+        <div class="flex items-stretch" aria-hidden={copy === 1 ? "true" : undefined}>
+          {DISCIPLINE_TICKER_ITEMS.map((item) => (
+            <div class="flex shrink-0 items-center gap-4 border-r border-[#c6c6c6] h-[72px] min-[810px]:h-[88px] min-[1200px]:h-[76px] px-5 min-[810px]:px-6">
+              <span class="h-3 w-3 rounded-full bg-[#e32e25]" aria-hidden="true"></span>
+              <span class="font-serif text-[22px] min-[810px]:text-[24px] min-[1200px]:text-[28px] leading-[1.4] tracking-[-0.04em] text-[#1a1c1c]">{item}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,9 +1,7 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
 import '../../styles/global.css';
 import Favicon from '@src/assets/img/favicon.png';
-import AvaImage from '@src/assets/img/ava.jpg';
+import AvaImage from '@src/assets/portfolio/profile2.png';
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_AUTHOR } from '@src/consts';
 
 export interface Props {
@@ -23,7 +21,7 @@ export interface Props {
 	schema?: Record<string, any> | Record<string, any>[];
 }
 
-const siteUrl = Astro.site || new URL('https://warongkon-blog.vercel.app');
+const siteUrl = Astro.site || new URL('https://warongkon.dev');
 const normalizedPathname =
 	Astro.url.pathname === '/' || Astro.url.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(Astro.url.pathname)
 		? Astro.url.pathname
@@ -61,20 +59,20 @@ const authorAvatarUrl = new URL(AvaImage.src, siteUrl).toString();
 
 const websiteEntity = {
 	'@type': 'WebSite',
-	'@id': 'https://warongkon-blog.vercel.app/#website',
-	url: 'https://warongkon-blog.vercel.app/',
+	'@id': 'https://warongkon.dev/#website',
+	url: 'https://warongkon.dev/',
 	name: SITE_TITLE,
 	alternateName: ['warongkon', 'Warongkon Fukthongyoo Blog', 'Warongkon Tech Blog', 'วรงค์กร บล็อก'],
 	description: SITE_DESCRIPTION,
 	inLanguage: 'th-TH',
 	publisher: {
-		'@id': 'https://warongkon-blog.vercel.app/#person'
+		'@id': 'https://warongkon.dev/#person'
 	},
 	potentialAction: {
 		'@type': 'SearchAction',
 		target: {
 			'@type': 'EntryPoint',
-			urlTemplate: 'https://warongkon-blog.vercel.app/posts/?q={search_term_string}'
+			urlTemplate: 'https://warongkon.dev/posts/?q={search_term_string}'
 		},
 		'query-input': 'required name=search_term_string'
 	}
@@ -82,14 +80,34 @@ const websiteEntity = {
 
 const personEntity = {
 	'@type': 'Person',
-	'@id': 'https://warongkon-blog.vercel.app/#person',
+	'@id': 'https://warongkon.dev/#person',
 	name: SITE_AUTHOR.name,
 	alternateName: SITE_AUTHOR.alternateNames || [SITE_AUTHOR.alternateName, 'warongkon', 'วรงค์กร'],
 	additionalName: SITE_AUTHOR.additionalName || 'warongkon',
 	givenName: 'Warongkon',
 	familyName: 'Fukthongyoo',
 	jobTitle: SITE_AUTHOR.jobTitle,
-	description: 'Warongkon Fukthongyoo (warongkon) — Software Developer specializing in C#, ASP.NET Core, TypeScript, Angular, System Design, and AI.',
+	description: 'Warongkon Fukthongyoo — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content.',
+	telephone: SITE_AUTHOR.phone,
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Bangkok',
+		addressCountry: 'TH'
+	},
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Horizon Group (Thailand) co. ltd'
+	},
+	alumniOf: [
+		{
+			'@type': 'CollegeOrUniversity',
+			name: 'Dhurakij Pundit University'
+		},
+		{
+			'@type': 'CollegeOrUniversity',
+			name: 'Mae Fah Luang University'
+		}
+	],
 	email: `mailto:${SITE_AUTHOR.email}`,
 	url: SITE_AUTHOR.url,
 	image: authorAvatarUrl,
@@ -113,8 +131,8 @@ const jsonLdGraph = {
 <link rel='sitemap' href='/sitemap-index.xml' />
 <link rel='alternate' type='application/rss+xml' title={SITE_TITLE} href={new URL('rss.xml', siteUrl)} />
 <meta name='generator' content={Astro.generator} />
-<meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
-<meta name='theme-color' content='#18181b' media='(prefers-color-scheme: dark)' />
+<meta name='theme-color' content='#faf9f5' media='(prefers-color-scheme: light)' />
+<meta name='theme-color' content='#141414' media='(prefers-color-scheme: dark)' />
 
 <!-- Robots & Search Directives -->
 <meta name='robots' content={robotsContent} />
@@ -133,11 +151,13 @@ const jsonLdGraph = {
 <meta name='title' content={title} />
 <meta name='description' content={description} />
 
-<!-- Fonts -->
+<link rel='preload' href='/fonts/portfolio/merriweather-500.woff2' as='font' type='font/woff2' crossorigin />
+<link rel='preload' href='/fonts/portfolio/merriweather-sans-400.woff2' as='font' type='font/woff2' crossorigin />
+<!-- Supplementary editorial and Thai fonts; Framer's primary faces are local. -->
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link
-	href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap'
+	href='https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap'
 	rel='stylesheet'
 />
 

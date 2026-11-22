@@ -27,3 +27,6 @@ __pycache__/
 
 # teamwork agent data
 .agents/
+
+# visual audit captures
+.audit/

@@ -1,0 +1,49 @@
+---
+import { CONTACT_DATA } from "@src/data/portfolio";
+import ContactForm from "@src/components/islands/ContactForm.tsx";
+---
+
+<section id="contact-form" aria-label="Contact" class="w-full border-t border-[#c6c6c6] bg-[#faf9f5]">
+	<div class="mx-auto max-w-[1440px] border-x border-[#c6c6c6] px-5 py-14 min-[810px]:px-8 min-[810px]:py-16 min-[1200px]:px-16 min-[1200px]:py-20">
+		<div data-gsap-reveal class="mx-auto max-w-[1152px] rounded-[12px] bg-[#ea6c11]/10 border border-[#ea6c11]/20 p-6 sm:p-8 lg:p-16">
+			<div class="grid grid-cols-1 gap-8 min-[810px]:grid-cols-12 lg:gap-14">
+				<!-- Form Column (Framer left side) -->
+				<div class="min-[810px]:col-span-6">
+					<ContactForm client:visible recipientEmail={CONTACT_DATA.email} />
+				</div>
+
+				<!-- Copy & Direct Contact Column (Framer right side) -->
+				<div class="min-[810px]:col-span-6 flex flex-col justify-between gap-8">
+					<div>
+						<p class="framer-eyebrow text-[#c45600]">Get in Touch</p>
+						<h2 class="framer-h2 mt-3 text-[#1a1c1c]">
+							{CONTACT_DATA.heading}
+						</h2>
+						<p class="mt-4 text-[15px] min-[1200px]:text-[16px] leading-[1.65] text-[#454747]">
+							{CONTACT_DATA.body}
+						</p>
+					</div>
+
+					<div class="grid grid-cols-1 gap-4 border-t border-[#ea6c11]/20 pt-6 sm:grid-cols-2">
+						<div>
+							<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Email</p>
+							<a
+								href={`mailto:${CONTACT_DATA.email}`}
+								class="mt-1 block text-[15px] font-medium text-[#1a1c1c] no-underline hover:text-[#ea6c11] break-all"
+							>
+								{CONTACT_DATA.email}
+							</a>
+						</div>
+						<div>
+							<p class="font-mono text-[11px] uppercase tracking-[1.5px] text-[#5d5f5f]">Phone &amp; Location</p>
+							<p class="mt-1 text-[15px] font-medium text-[#1a1c1c]">
+								{CONTACT_DATA.phone}
+							</p>
+							<p class="text-[13px] text-[#5d5f5f]">{CONTACT_DATA.location}</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

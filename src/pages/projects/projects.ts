@@ -39,7 +39,7 @@ export const projects: Project[] = [
     name: 'AI-Powered Knowledge & Tech Intelligence Pipeline',
     description:
       'Automated research and editorial pipeline synthesizing global AI breakthroughs, cloud infrastructure trends, and Southeast Asia tech ecosystem insights into structured Thai articles.',
-    demoLink: 'https://warongkon-blog.vercel.app/posts/',
+    demoLink: 'https://warongkon.dev/posts/',
     postLink: '/generative-ai-evolution-2026/',
     demoLinkRel: 'noopener noreferrer',
     tags: ['AI', 'LLM', 'Automation', 'Knowledge Graph']

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SITE_URL = 'https://warongkon-blog.vercel.app';
+const SITE_URL = 'https://warongkon.dev';
 
 /**
  * Decode common HTML entities in extracted text/attributes.
@@ -198,7 +198,9 @@ const RESERVED_DIST_DIRS = new Set([
 	'_astro',
 	'pagefind',
 	'fonts',
-	'backoffice'
+	'backoffice',
+	'works',
+	'blog'
 ]);
 
 /**
@@ -259,8 +261,8 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 		assert.match(robotsTxt, /Disallow:\s*\/backoffice\//i, 'robots.txt must disallow /backoffice/');
 		assert.match(
 			robotsTxt,
-			/Sitemap:\s*https:\/\/warongkon-blog\.vercel\.app\/sitemap-index\.xml/i,
-			'robots.txt must declare Sitemap: https://warongkon-blog.vercel.app/sitemap-index.xml'
+			/Sitemap:\s*https:\/\/warongkon\.dev\/sitemap-index\.xml/i,
+			'robots.txt must declare Sitemap: https://warongkon.dev/sitemap-index.xml'
 		);
 	});
 
@@ -295,8 +297,8 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 		// sitemap-index.xml must reference sitemap-0.xml
 		assert.match(
 			sitemapIndex,
-			/<loc>https:\/\/warongkon-blog\.vercel\.app\/sitemap-0\.xml<\/loc>/,
-			'sitemap-index.xml must point to https://warongkon-blog.vercel.app/sitemap-0.xml'
+			/<loc>https:\/\/warongkon\.dev\/sitemap-0\.xml<\/loc>/,
+			'sitemap-index.xml must point to https://warongkon.dev/sitemap-0.xml'
 		);
 
 		// Check <url> entries and <lastmod> tags in sitemap-0.xml and sitemap.xml
@@ -1010,5 +1012,107 @@ describe('3. Content Hygiene, Semantic HTML5, Internal Linking, Tag Taxonomy & C
 			eagerHighPriorityImg,
 			`dist/index.html hero avatar <img> must have loading="eager" and fetchpriority="high" (found imgs: ${JSON.stringify(imgs.map((i) => i.attrs))})`
 		);
+	});
+});
+
+// ============================================================================
+// 4. Portfolio & Blog V2 Integration Checks (Works, Latest Articles, Zero CDN Hotlinks)
+// ============================================================================
+describe('4. Portfolio & Blog V2 Integration Checks', () => {
+	test('V2-1: /works/ and all 7 /works/[slug]/ portfolio pages exist with complete metadata, JSON-LD, and 0 broken internal links', () => {
+		const workRoutes = [
+			'works/index.html',
+			'works/gofit-app/index.html',
+			'works/dropstock/index.html',
+			'works/umind-app/index.html',
+			'works/desket-ticketwise/index.html',
+			'works/pulse-festival/index.html',
+			'works/liceria-co/index.html',
+			'works/nomad-reel/index.html'
+		];
+
+		for (const relPath of workRoutes) {
+			const html = readDistFile(relPath);
+			const h1s = getH1s(html);
+			assert.equal(h1s.length, 1, `${relPath} must have exactly 1 <h1>`);
+
+			const mainTags = findTags(html, 'main');
+			assert.equal(mainTags.length, 1, `${relPath} must have exactly 1 <main>`);
+			assert.equal(mainTags[0].attrs.id, 'main-content', `${relPath} <main> must have id="main-content"`);
+
+			const headingLevels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((m) => Number(m[1]));
+			for (let i = 1; i < headingLevels.length; i++) {
+				assert.ok(
+					headingLevels[i] <= headingLevels[i - 1] + 1,
+					`${relPath} skips heading level from <h${headingLevels[i - 1]}> to <h${headingLevels[i]}>`
+				);
+			}
+
+			const jsonLd = extractJsonLd(html, relPath);
+			assert.ok(
+				jsonLd.hasType(relPath === 'works/index.html' ? 'CollectionPage' : 'CreativeWork'),
+				`${relPath} JSON-LD must include ${relPath === 'works/index.html' ? 'CollectionPage' : 'CreativeWork'}`
+			);
+			assert.ok(jsonLd.hasType('BreadcrumbList'), `${relPath} JSON-LD must include BreadcrumbList`);
+
+			const anchors = findTags(html, 'a');
+			for (const anchor of anchors) {
+				const rawHref = (anchor.attrs.href || '').trim();
+				if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) continue;
+				const internalHref = rawHref.startsWith(SITE_URL) ? rawHref.slice(SITE_URL.length) || '/' : rawHref;
+				if (!internalHref.startsWith('/') || internalHref.startsWith('//')) continue;
+				const pathname = decodeURIComponent(internalHref.split('#')[0].split('?')[0]);
+				const hasExt = path.posix.extname(pathname) !== '';
+				const targetPath = hasExt ? path.join(DIST_DIR, pathname) : path.join(DIST_DIR, pathname, 'index.html');
+				assert.ok(fs.existsSync(targetPath), `${relPath} has broken link href="${rawHref}"`);
+			}
+		}
+	});
+
+	test('V2-2: dist/index.html links to /works/, featured case studies, /posts/, and /about/, and /blog/ provides redirect fallback', () => {
+		const indexHtml = readDistFile('index.html');
+		const anchors = findTags(indexHtml, 'a').map((a) => a.attrs.href || '');
+
+		assert.ok(anchors.includes('/works/'), 'index.html must link to /works/');
+		assert.ok(anchors.includes('/works/gofit-app/'), 'index.html must link to /works/gofit-app/');
+		assert.ok(anchors.includes('/posts/'), 'index.html must link to /posts/');
+		assert.ok(anchors.includes('/about/'), 'index.html must link to /about/');
+
+		const blogRedirectHtml = readDistFile('blog/index.html');
+		assert.ok(blogRedirectHtml.includes('/posts/'), 'blog/index.html must redirect to /posts/');
+		assert.ok(
+			(getMetaByName(blogRedirectHtml, 'robots') || '').toLowerCase().includes('noindex'),
+			'blog/index.html must have noindex robots meta'
+		);
+	});
+
+	test('V2-3: Core dist/ pages and client bundles contain zero external framerusercontent.com hotlinks', () => {
+		const pagesToCheck = [
+			'index.html',
+			'works/index.html',
+			'works/gofit-app/index.html',
+			'about/index.html',
+			'posts/index.html',
+			'projects/index.html'
+		];
+		for (const relPath of pagesToCheck) {
+			const html = readDistFile(relPath);
+			assert.ok(
+				!html.includes('framerusercontent.com'),
+				`${relPath} must not hotlink framerusercontent.com`
+			);
+		}
+
+		const astroDir = path.join(DIST_DIR, '_astro');
+		if (fs.existsSync(astroDir)) {
+			const jsFiles = fs.readdirSync(astroDir).filter((f) => f.endsWith('.js') || f.endsWith('.css'));
+			for (const f of jsFiles) {
+				const content = fs.readFileSync(path.join(astroDir, f), 'utf8');
+				assert.ok(
+					!content.includes('framerusercontent.com'),
+					`_astro/${f} must not hotlink framerusercontent.com`
+				);
+			}
+		}
 	});
 });

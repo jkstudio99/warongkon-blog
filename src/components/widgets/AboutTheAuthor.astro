@@ -1,14 +1,27 @@
 ---
-import Author from '../Author.astro';
+import Author from "../Author.astro";
 ---
 
-<div class='about-the-author border-b py-5 dark:border-b-zinc-700'>
-	<h3 class='mb-5 text-[1.02rem] font-extrabold uppercase tracking-wide'>About the Author</h3>
-	<Author picSize='md' />
-	<div class='author-desc my-5 text-[1.08rem] leading-8 text-zinc-700 dark:text-zinc-200'>
-		<p class='mb-3'>
-			Warongkon is a Software Developer with 4 years of experience building high-performance, scalable solutions and RESTful APIs.
+<div class="about-the-author border border-[#c6c6c6] bg-[#f4f3ee] p-5">
+	<h2 class="mb-4 font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+		About the Author
+	</h2>
+	<Author picSize="md" />
+	<div class="author-desc mt-4 text-[0.9rem] leading-[1.65] text-[#454747]">
+		<p class="mb-2.5">
+			Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content.
 		</p>
-		<p>He specializes in C#, TypeScript, Angular, and .NET, following Clean Code and SOLID principles to drive impactful software solutions.</p>
+		<p>
+			Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions using Figma, Next.js, WordPress, Shopify, and modern AI workflows.
+		</p>
+	</div>
+	<div class="mt-4 border-t border-[#e2e2e2] pt-3.5">
+		<a
+			href="/about/"
+			class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-[#1a1c1c] no-underline transition-colors hover:text-[#ea6c11]"
+		>
+			<span>Full Profile &amp; Works</span>
+			<span aria-hidden="true">↗</span>
+		</a>
 	</div>
 </div>

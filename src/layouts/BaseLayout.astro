@@ -1,50 +1,49 @@
 ---
-import BaseHead, { type Props as BaseHeadProps } from './components/BaseHead.astro';
-import Header from './components/Header.astro';
-import Footer from './components/Footer.astro';
-import { loadEnv } from 'vite';
+import BaseHead, { type Props as BaseHeadProps } from "./components/BaseHead.astro";
+import Header from "./components/Header.astro";
+import Footer from "./components/Footer.astro";
+import { loadEnv } from "vite";
 
 export type Props = BaseHeadProps;
 
-const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
+const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
 const props = Astro.props;
 ---
 
 <!doctype html>
-<html lang='th'>
+<html lang="th">
 	<head>
 		<BaseHead {...props} />
+		<slot name="head" />
 	</head>
-	<body class='bg-white dark:bg-zinc-900 dark:text-zinc-100 pt-16 sm:pt-0'>
+	<body class="bg-[#faf9f5] text-[#1a1c1c] font-sans antialiased selection:bg-[#ea6c11] selection:text-[#faf9f5]">
 		<a
-			href='#main-content'
-			class='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:px-4 focus:py-2 focus:bg-zinc-900 focus:text-white focus:rounded-lg'
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:px-4 focus:py-2 focus:bg-[#1a1c1c] focus:text-[#faf9f5] focus:rounded-md focus:font-medium"
 		>
 			ข้ามไปยังเนื้อหาหลัก (Skip to content)
 		</a>
 		<Header />
-		<main id='main-content' class='py-8 min-h-[calc(100vh-160px)]'>
+		<main id="main-content" class="min-h-[calc(100vh-160px)] pt-[60px]">
 			<slot />
 		</main>
 		<Footer />
-		<!-- Google tag (gtag.js) -->
 		{
 			GTAG_MEASUREMENT_ID && (
 				<>
 					<script
 						is:inline
-						type='text/partytown'
+						type="text/partytown"
 						async
-						src={'https://www.googletagmanager.com/gtag/js?id=' + GTAG_MEASUREMENT_ID}
+						src={"https://www.googletagmanager.com/gtag/js?id=" + GTAG_MEASUREMENT_ID}
 					/>
-					<script is:inline type='text/partytown' define:vars={{ GTAG_MEASUREMENT_ID }}>
+					<script is:inline type="text/partytown" define:vars={{ GTAG_MEASUREMENT_ID }}>
 						window.dataLayer = window.dataLayer || [];
 						function gtag() {
 							dataLayer.push(arguments);
 						}
-						gtag('js', new Date());
-
-						gtag('config', GTAG_MEASUREMENT_ID);
+						gtag("js", new Date());
+						gtag("config", GTAG_MEASUREMENT_ID);
 					</script>
 				</>
 			)

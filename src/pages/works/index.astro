@@ -1,0 +1,94 @@
+---
+import { getImage } from "astro:assets";
+import BaseLayout from "@src/layouts/BaseLayout.astro";
+import ContactSection from "@src/components/portfolio/ContactSection.astro";
+import WaveGradientHero from "@src/components/islands/WaveGradientHero";
+import WorksGridInteractive, { type WorksGridCardItem } from "@src/components/islands/WorksGridInteractive";
+import { ALL_WORKS, CASE_STUDIES, MULTIDISCIPLINARY_SHOWCASE } from "@src/data/works";
+import waveFallbackImg from "@src/assets/portfolio/noxsEIoC9E7QRrQcSBwa0gHRVU.png";
+
+const title = "Selected Works & Case Studies | Warongkon Fukthongyoo";
+const description =
+  "Explore UX/UI case studies, full-stack web platforms, and multidisciplinary design work by Warongkon Fukthongyoo — including Lunio Taiwan, Lunio Life, Gofit App, DropStock, Umind, Desket & TicketWise, Pulse Festival, Liceria & Co, and Nomad.";
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
+const canonicalUrl = `${siteOrigin}/works/`;
+
+const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
+  getImage({ src: waveFallbackImg, format: "webp", width: 1440, quality: 92 }),
+  Promise.all(
+    CASE_STUDIES.map(async (study): Promise<WorksGridCardItem> => {
+      const opt = await getImage({ src: study.thumbnail, format: "webp", width: 840, quality: 92 });
+      return {
+        slug: study.slug,
+        title: study.title,
+        summary: study.summary,
+        thumbnailSrc: opt.src,
+        thumbnailAlt: study.thumbnailAlt,
+        liveUrl: study.liveUrl,
+        liveLabel: study.liveLabel,
+        ctaLabel: "View Case Study",
+      };
+    })
+  ),
+  Promise.all(
+    MULTIDISCIPLINARY_SHOWCASE.map(async (item): Promise<WorksGridCardItem> => {
+      const opt = await getImage({ src: item.thumbnail, format: "webp", width: 840, quality: 92 });
+      return {
+        slug: item.slug,
+        title: item.title,
+        summary: item.summary,
+        thumbnailSrc: opt.src,
+        thumbnailAlt: item.thumbnailAlt,
+        ctaLabel: "View Project",
+      };
+    })
+  ),
+]);
+
+const collectionSchema = {
+  "@type": "CollectionPage",
+  "@id": `${canonicalUrl}#collection`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { "@id": "https://warongkon.dev/#website" },
+  about: { "@id": "https://warongkon.dev/#person" },
+  inLanguage: "th-TH",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: ALL_WORKS.map((work, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${siteOrigin}/works/${work.slug}/`,
+      name: work.title,
+    })),
+  },
+};
+
+const breadcrumbSchema = {
+  "@type": "BreadcrumbList",
+  "@id": `${canonicalUrl}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+    { "@type": "ListItem", position: 2, name: "Works", item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} schema={[collectionSchema, breadcrumbSchema]}>
+  <div class="bg-[#faf9f5] text-[#1a1c1c]">
+    <WaveGradientHero
+      client:load
+      title="All Case Studies"
+      subtitle="Research to Design"
+      fallbackImageSrc={waveFallbackOpt.src}
+    />
+    <WorksGridInteractive
+      client:visible
+      caseStudies={resolvedStudies}
+      showcaseItems={resolvedShowcase}
+    />
+    <ContactSection />
+  </div>
+</BaseLayout>

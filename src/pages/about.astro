@@ -1,170 +1,87 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Prose from '../components/Prose.astro';
-import { Image } from 'astro:assets';
-import AvaImage from '../assets/img/ava.jpg';
-import { SITE_AUTHOR } from '../consts';
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AvaImage from "../assets/portfolio/profile2.png";
+import { ABOUT_DATA } from "../data/portfolio";
+import ContactSection from "../components/portfolio/ContactSection.astro";
 
-const title = 'Warongkon Fukthongyoo (warongkon) — วรงค์กรณ์ ฟักทองอยู่ | Warongkon Blog';
+const exportedSkills = [
+  { label: "User Interface", skills: ["Conference Booth Design", "Professional Logo Design", "Brand Guidelines", "Icon Design", "Mockup", "Business Card", "Brochure", "Typography", "Well Structured Layout Practice"] },
+  { label: "User Research and Strategy", skills: ["Primary User Research", "Double Diamond Process", "User Personas", "User Journey Map", "User Flow", "Information Architecture", "Competitive Analysis", "User Interviews", "A/B Testing", "Heuristic Evaluation"] },
+  { label: "Branding", skills: ["Professional Logo Design", "Brand guidelines", "Icon Design", "Mockup", "Business card", "Brochure", "Conference Booth Design", "Social media Post", "Illustration", "Story board design", "Packaging Design and Other Merchadise"] },
+];
+const fullTime = ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() !== "cocosymbiosis");
+const freelance = [...ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() === "cocosymbiosis"), ...ABOUT_DATA.freelanceExperience];
+
+const title = "Warongkon Fukthongyoo — Senior Digital Designer | Resume & About";
 const description =
-	'ประวัติและประสบการณ์ของ Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) Software Developer ผู้เชี่ยวชาญด้าน C#, ASP.NET Core, TypeScript, Angular, SQL Server, System Design และ AI';
+	"ประวัติ เรซูเม่ และประสบการณ์การทำงานของ Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) Senior Digital Designer ด้าน UX/UI Design, E-Commerce Web Development (Next.js, WordPress, Shopify) และ AI-Powered Visual Content";
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/about/`;
 
 const profilePageSchema = {
-	'@type': 'ProfilePage',
-	'@id': `${canonicalUrl}#profile`,
+	"@type": "ProfilePage",
+	"@id": `${canonicalUrl}#profile`,
 	url: canonicalUrl,
 	name: title,
 	description,
-	inLanguage: 'th-TH',
-	isPartOf: { '@id': 'https://warongkon-blog.vercel.app/#website' },
-	mainEntity: { '@id': 'https://warongkon-blog.vercel.app/#person' }
+	inLanguage: "th-TH",
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
+	mainEntity: { "@id": "https://warongkon.dev/#person" },
 };
 
 const breadcrumbSchema = {
-	'@type': 'BreadcrumbList',
-	'@id': `${canonicalUrl}#breadcrumb`,
+	"@type": "BreadcrumbList",
+	"@id": `${canonicalUrl}#breadcrumb`,
 	itemListElement: [
-		{
-			'@type': 'ListItem',
-			position: 1,
-			name: 'Home',
-			item: `${siteOrigin}/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 2,
-			name: 'About',
-			item: canonicalUrl
-		}
-	]
+		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "About", item: canonicalUrl },
+	],
 };
 ---
 
-<BaseLayout title={title} description={description} type='profile' schema={[profilePageSchema, breadcrumbSchema]}>
-	<div class='container'>
-		<div>
-			<nav aria-label='Breadcrumb' class='mb-6 text-sm text-zinc-500 dark:text-zinc-400'>
-				<ol class='flex flex-wrap items-center gap-2'>
-					<li>
-						<a href='/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Home</a>
-					</li>
-					<li aria-hidden='true'>/</li>
-					<li class='font-medium text-zinc-800 dark:text-zinc-200' aria-current='page'>About</li>
-				</ol>
-			</nav>
-
-			<article>
-				<!-- Hero Section -->
-				<div class='mb-16 flex flex-col items-start gap-8 md:flex-row md:items-center'>
-					<Image
-						src={AvaImage}
-						alt='Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Software Developer'
-						width={160}
-						height={160}
-						densities={[1, 2]}
-						loading='eager'
-						class='h-36 w-36 shrink-0 rounded-3xl border border-zinc-200 object-cover shadow-lg dark:border-zinc-700 sm:h-40 sm:w-40'
-					/>
-					<div>
-						<h1 class='mb-4 text-4xl font-semibold tracking-tighter sm:text-5xl'>
-							About Me — Warongkon Fukthongyoo (warongkon)
-						</h1>
-						<p class='max-w-4xl text-xl leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-2xl'>
-							Hi, I’m <strong>Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่)</strong> – a passionate{' '}
-							<strong>Software Developer</strong> with over 4 years of experience dedicated to building efficient,
-							scalable, and high-performance software solutions.
-						</p>
-						<div class='mt-5 flex flex-wrap gap-3 text-sm font-semibold'>
-							<a
-								href={SITE_AUTHOR.github}
-								target='_blank'
-								rel='noopener noreferrer'
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
-							>
-								GitHub (@jkstudio99)
-							</a>
-							<a
-								href={SITE_AUTHOR.linkedin}
-								target='_blank'
-								rel='noopener noreferrer'
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
-							>
-								LinkedIn (Warongkon Fukthongyoo)
-							</a>
-							<a
-								href={`mailto:${SITE_AUTHOR.email}`}
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
-							>
-								{SITE_AUTHOR.email}
-							</a>
-						</div>
-					</div>
-				</div>
-
-				<Prose>
-					<div class='grid gap-12 md:grid-cols-2'>
-						<div>
-							<h2 class='!mt-0'>Professional Journey</h2>
-							<p>
-								My journey into professional software development began in 2022. Over the past{' '}
-								<strong>4 years</strong>, I have honed my skills by developing enterprise-grade web applications,
-								RESTful APIs, and distributed architectures.
-							</p>
-							<p>
-								ผมเชี่ยวชาญในการออกแบบและพัฒนาระบบด้วย <strong>C#, ASP.NET Core, TypeScript และ Angular</strong>{' '}
-								โดยยึดหลัก <strong>Clean Architecture, Clean Code และ SOLID Principles</strong>{' '}
-								เพื่อให้ซอฟต์แวร์มีความเสถียร ดูแลรักษาง่าย และรองรับการขยายตัวในระดับองค์กร
-							</p>
-						</div>
-
-						<div>
-							<h2 class='!mt-0'>Skills &amp; Expertise</h2>
-							<ul class='space-y-2 !pl-0 list-none'>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Backend:</strong> C#, ASP.NET Core, .NET, RESTful APIs, Unit Testing</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Frontend:</strong> Angular, TypeScript, Astro, Tailwind CSS, Responsive UI</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Data:</strong> SQL Server, MongoDB, Database Indexing &amp; Query Optimization</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span>
-										<strong>Architecture &amp; AI:</strong> SOLID, Clean Code, System Design, Microservices, AI
-										Engineering
-									</span>
-								</li>
-							</ul>
-						</div>
-					</div>
-
-					<hr class='my-16 border-zinc-200 dark:border-zinc-800' />
-
-					<div class='w-full'>
-						<h2>Vision for 2026</h2>
-						<p>
-							This year, I am focused on deepening my expertise in <strong>System Design</strong> and integrating{' '}
-							<strong>AI-driven workflows &amp; LLM orchestration</strong> to enhance the modern software engineering
-							lifecycle. I believe that resilient software requires a blend of clean architecture and intelligent
-							automation.
-						</p>
-						<p>
-							I firmly believe that &ldquo;learning is a lifelong journey.&rdquo; Warongkon Blog serves as my knowledge
-							hub where I document software engineering patterns, global AI breakthroughs, and Thailand/SEA tech
-							insights. Explore my <a href='/posts/'>latest articles</a> or check out my{' '}
-							<a href='/projects/'>projects portfolio</a>!
-						</p>
-					</div>
-				</Prose>
-			</article>
-		</div>
-	</div>
+<BaseLayout title={title} description={description} type="profile" schema={[profilePageSchema, breadcrumbSchema]}>
+ <div class="about-page">
+  <header class="about-intro">
+   <div class="about-intro-card">
+    <Image src={AvaImage} alt="Warongkon Fukthongyoo" width={560} height={560} quality={95} loading="eager" class="about-portrait" />
+    <div class="about-intro-heading"><h1>This is Warongkon Fukthongyoo.</h1><p>{ABOUT_DATA.role}</p></div>
+   </div>
+   <p class="about-intro-bio">{ABOUT_DATA.bio}</p>
+  </header>
+  <div class="about-sections">
+   <section class="about-section" id="experience">
+    <h2>Work Experience</h2>
+    {[{ title: 'Full-Time', jobs: fullTime }, { title: 'Freelance', jobs: freelance }].map(group => (
+     <div class="about-group"><h3>{group.title}</h3>
+      {group.jobs.map(job => (
+       <details class="about-row"><summary><Image src={job.logo} alt="" width={64} height={64} class="about-logo" /><span class="about-row-main"><strong>{job.company}</strong><span>{job.role}</span></span><span class="about-period">{job.period}</span><span class="about-chevron" aria-hidden="true"></span></summary>
+        <ul>{job.highlights.map(item => <li>{item.label && <strong>{item.label}: </strong>}{item.text}</li>)}</ul>
+       </details>
+      ))}
+     </div>
+    ))}
+   </section>
+   <section class="about-section"><h2>Education</h2>
+    {ABOUT_DATA.education.map(edu => <div class="about-row about-static"><Image src={edu.logo} alt="" width={64} height={64} class="about-logo" /><div class="about-row-main"><strong>{edu.degree}</strong><span>{edu.school}</span></div><span class="about-period">{edu.period}</span></div>)}
+   </section>
+   <section class="about-section"><h2>Certifications &amp; Courses</h2>
+    {ABOUT_DATA.certifications.map(cert => <div class="about-row about-static"><Image src={cert.logo} alt="" width={64} height={64} class="about-logo" /><div class="about-row-main"><strong>{cert.title}</strong><span>{cert.issuer} · {cert.duration}</span></div><a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential ↗</a></div>)}
+   </section>
+   <section class="about-section"><h2>Core Skills</h2>
+    {exportedSkills.map(category => <details class="about-skill"><summary>{category.label}<span class="about-chevron" aria-hidden="true"></span></summary><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></details>)}
+   </section>
+   <section class="about-section"><h2>My Hobbies</h2><div class="about-hobbies">{ABOUT_DATA.hobbies.map(hobby => <div><Image src={hobby.image} alt={hobby.alt} width={240} height={240} /><p>{hobby.label}</p></div>)}</div></section>
+   <details class="about-extra"><summary>More about my background</summary><p>{ABOUT_DATA.location} · <a href="tel:+66993831496">{ABOUT_DATA.phone}</a></p><p>{ABOUT_DATA.languages.map(lang => `${lang.name}: ${lang.level}`).join(' · ')}</p><p>{ABOUT_DATA.thesis.title} — <a href={ABOUT_DATA.thesis.caseStudyHref}>View case study</a> · <a href={ABOUT_DATA.thesis.liveHref} target="_blank" rel="noopener noreferrer">gofitrunnow.com</a></p><p><strong>Design tools:</strong> {ABOUT_DATA.toolsDevelopment.designTools.join(', ')}</p><p><strong>Project management:</strong> {ABOUT_DATA.toolsDevelopment.projectManagementTools.join(', ')}</p><p><strong>Design development:</strong> {ABOUT_DATA.designDevelopment.uxUiVisualDesign.join(', ')}</p><p><strong>AI tools:</strong> {ABOUT_DATA.designDevelopment.aiTools.join(', ')}</p></details>
+  </div>
+  <ContactSection />
+ </div>
 </BaseLayout>
+<style>
+ .about-page{background:#faf9f5;color:#1a1c1c}.about-intro{max-width:1000px;margin:auto;padding:68px 0 64px}.about-intro-card{display:flex;min-height:278px;overflow:hidden;border:1px solid #c6c6c6;background:#f4f3ee}.about-portrait{width:198px;flex:none;object-fit:cover;object-position:center top}.about-intro-heading{align-self:center;padding:24px}.about-intro-heading h1,.about-intro-heading p{font-family:Merriweather,serif;letter-spacing:-.035em;line-height:1.18}.about-intro-heading h1{font-size:clamp(2rem,3.6vw,3rem);color:#111}.about-intro-heading p{margin-top:8px;font-size:clamp(1.55rem,2.7vw,2.25rem);color:#5d5f5f}.about-intro-bio{margin-top:32px;color:#5d5f5f;font-size:18px;line-height:1.5}
+ .about-sections{border-top:1px solid #c6c6c6}.about-section{max-width:1000px;margin:0 auto 64px;padding:64px;border:1px solid #c6c6c6;border-top:0;background:#f4f3ee}.about-section h2{font:400 clamp(30px,3vw,38px)/1.2 Merriweather,serif;letter-spacing:-.03em;margin:0 0 24px}.about-group+.about-group{margin-top:48px}.about-group h3{font:400 24px/1.3 Merriweather,serif;margin:0 0 20px}.about-row{border-bottom:1px solid #dadada}.about-row summary,.about-static{display:flex;align-items:center;gap:20px;padding:20px 0}.about-row summary{cursor:pointer;list-style:none}.about-row summary::-webkit-details-marker,.about-skill summary::-webkit-details-marker{display:none}.about-logo{width:56px;height:56px;object-fit:contain;flex:none}.about-row-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.about-row-main strong{font:400 19px/1.35 Merriweather,serif}.about-row-main span,.about-period{color:#5d5f5f;font-size:15px;line-height:1.5}.about-period{white-space:nowrap}.about-row ul{margin:0 0 20px 76px;padding-left:18px;color:#454747;line-height:1.65}.about-credential{color:#1a1c1c;white-space:nowrap}.about-chevron{width:10px;height:10px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s}.about-row[open] .about-chevron,.about-skill[open] .about-chevron{transform:rotate(225deg)}.about-skill{border-bottom:1px solid #dadada}.about-skill summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:26px 0;font:400 20px/1.4 Merriweather,serif}.about-skill ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px;padding-left:20px;color:#454747}.about-hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.about-hobbies img{width:100%;aspect-ratio:1;object-fit:cover}.about-hobbies p{font:400 18px Merriweather,serif;margin-top:10px;text-transform:capitalize}.about-extra{max-width:1000px;margin:0 auto 64px;padding:24px;border:1px solid #c6c6c6}.about-extra summary{cursor:pointer}.about-extra p{margin-top:12px}
+ @media(max-width:1050px){.about-intro{margin:0 24px}.about-section,.about-extra{margin-left:24px;margin-right:24px}}
+ @media(max-width:640px){.about-intro{margin:0 20px;padding:40px 0 48px}.about-intro-card{flex-direction:column}.about-portrait{width:100%;height:280px;object-position:center 22%}.about-intro-heading{align-self:stretch}.about-intro-bio{font-size:16px}.about-section{margin:0 20px 40px;padding:28px 20px}.about-row summary,.about-static{flex-wrap:wrap;gap:12px}.about-row-main{flex-basis:calc(100% - 80px)}.about-period{margin-left:68px}.about-row ul{margin-left:30px}.about-hobbies{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.about-skill ul{grid-template-columns:1fr}.about-extra{margin:0 20px 40px}}
+ @media(prefers-reduced-motion:reduce){.about-chevron{transition:none}}
+</style>

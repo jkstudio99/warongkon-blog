@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">NVIDIA DSX and Vera Rubin AI factory cover</title>
+  <desc id="desc">A rack-scale AI factory turns power, cooling, networking, and compute into token output per megawatt.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#04160f"/>
+      <stop offset="0.55" stop-color="#083622"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="flow" x1="0" x2="1">
+      <stop stop-color="#84cc16"/>
+      <stop offset="0.55" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="70" y="80" fill="#86efac" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">HARDWARE / INFRASTRUCTURE</text>
+  <text x="70" y="150" fill="#f0fdf4" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800">NVIDIA DSX</text>
+  <text x="70" y="197" fill="#bbf7d0" font-family="Arial, Helvetica, sans-serif" font-size="25">VERA RUBIN AI FACTORY RAMP</text>
+  <g transform="translate(75 242)">
+    <rect width="268" height="264" rx="18" fill="#07111f" stroke="#22c55e" stroke-width="3"/>
+    <text x="30" y="48" fill="#a3e635" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800">POWER</text>
+    <text x="30" y="92" fill="#e2e8f0" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800">MW</text>
+    <path d="M36 130H222M36 168H206M36 206H188" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+    <text x="30" y="246" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="17">DSX MAXLPS</text>
+  </g>
+  <path d="M355 374H503" stroke="url(#flow)" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(505 212)">
+    <rect width="505" height="332" rx="24" fill="#08111f" stroke="#334155" stroke-width="2"/>
+    <text x="36" y="52" fill="#86efac" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800">AI FACTORY STACK</text>
+    <g fill="#0f172a" stroke="#38bdf8" stroke-width="2">
+      <rect x="44" y="82" width="415" height="42" rx="8"/>
+      <rect x="44" y="138" width="415" height="42" rx="8"/>
+      <rect x="44" y="194" width="415" height="42" rx="8"/>
+      <rect x="44" y="250" width="415" height="42" rx="8"/>
+    </g>
+    <text x="76" y="109" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="18">VERA RUBIN PODS</text>
+    <text x="76" y="165" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="18">SPECTRUM-X PHOTONICS</text>
+    <text x="76" y="221" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="18">DSX OS OPERATIONS</text>
+    <text x="76" y="277" fill="#f8fafc" font-family="Arial, Helvetica, sans-serif" font-size="18">SIMULATION + GRID SIGNALS</text>
+  </g>
+  <g transform="translate(998 290)">
+    <circle cx="44" cy="44" r="44" fill="#84cc16"/>
+    <text x="18" y="52" fill="#052e16" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="900">10x</text>
+    <text x="-4" y="112" fill="#bbf7d0" font-family="Arial, Helvetica, sans-serif" font-size="15">AGENT THROUGHPUT</text>
+  </g>
+  <text x="72" y="558" fill="#f0fdf4" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">TOKENS PER MEGAWATT BECOMES THE METRIC</text>
+  <text x="952" y="558" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="19">June 2, 2026</text>
+</svg>

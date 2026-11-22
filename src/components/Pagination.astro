@@ -5,26 +5,26 @@ interface Props {
 	basePath?: string;
 }
 
-const { currentPage, totalPages, basePath = '/posts' } = Astro.props;
+const { currentPage, totalPages, basePath = "/posts" } = Astro.props;
 
 const getPageHref = (page: number) => (page === 1 ? `${basePath}/` : `${basePath}/${page}/`);
 
-function getVisiblePages(current: number, total: number): (number | 'ellipsis')[] {
+function getVisiblePages(current: number, total: number): (number | "ellipsis")[] {
 	if (total <= 7) {
 		return Array.from({ length: total }, (_, i) => i + 1);
 	}
-	const pages: (number | 'ellipsis')[] = [1];
+	const pages: (number | "ellipsis")[] = [1];
 	const start = Math.max(2, current - 1);
 	const end = Math.min(total - 1, current + 1);
 
 	if (start > 2) {
-		pages.push('ellipsis');
+		pages.push("ellipsis");
 	}
 	for (let p = start; p <= end; p++) {
 		pages.push(p);
 	}
 	if (end < total - 1) {
-		pages.push('ellipsis');
+		pages.push("ellipsis");
 	}
 	pages.push(total);
 	return pages;
@@ -35,39 +35,42 @@ const visiblePages = getVisiblePages(currentPage, totalPages);
 
 {
 	totalPages > 1 && (
-		<nav class='mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between' aria-label='Posts pagination'>
-			<div class='text-[1.05rem] font-semibold text-zinc-600 dark:text-zinc-300'>
+		<nav
+			class="mt-12 flex flex-col gap-4 border-t border-[#c6c6c6] pt-8 sm:flex-row sm:items-center sm:justify-between"
+			aria-label="Posts pagination"
+		>
+			<div class="font-mono text-[13px] font-medium text-[#5d5f5f]">
 				หน้า {currentPage} จาก {totalPages} (Page {currentPage} of {totalPages})
 			</div>
-			<div class='flex flex-wrap items-center gap-2'>
+			<div class="flex flex-wrap items-center gap-1.5">
 				{currentPage > 1 ? (
 					<a
-						class='min-h-11 rounded-lg border border-zinc-300 px-4 py-2 text-[1.05rem] font-bold text-zinc-700 no-underline transition-colors duration-200 hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-300'
+						class="inline-flex min-h-11 items-center border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
 						href={getPageHref(currentPage - 1)}
-						rel='prev'
+						rel="prev"
 					>
-						Previous
+						&larr; Prev
 					</a>
 				) : (
-					<span class='min-h-11 rounded-lg border border-zinc-200 px-4 py-2 text-[1.05rem] font-bold text-zinc-400 dark:border-zinc-800 dark:text-zinc-600'>
-						Previous
+					<span class="inline-flex min-h-11 items-center border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
+						&larr; Prev
 					</span>
 				)}
 				{visiblePages.map((item) =>
-					item === 'ellipsis' ? (
-						<span class='px-2 py-2 text-zinc-500 dark:text-zinc-400' aria-hidden='true'>
+					item === "ellipsis" ? (
+						<span class="px-2 py-2 font-mono text-[#5d5f5f]" aria-hidden="true">
 							&hellip;
 						</span>
 					) : item === currentPage ? (
 						<span
-							class='min-h-11 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2 text-[1.05rem] font-bold text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-							aria-current='page'
+							class="inline-flex min-h-11 min-w-11 items-center justify-center border border-[#1a1c1c] bg-[#1a1c1c] px-3.5 py-2 font-mono text-[13px] font-bold text-[#faf9f5]"
+							aria-current="page"
 						>
 							{item}
 						</span>
 					) : (
 						<a
-							class='min-h-11 rounded-lg border border-zinc-300 px-4 py-2 text-[1.05rem] font-bold text-zinc-700 no-underline transition-colors duration-200 hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-300'
+							class="inline-flex min-h-11 min-w-11 items-center justify-center border border-[#c6c6c6] bg-[#faf9f5] px-3.5 py-2 font-mono text-[13px] font-semibold text-[#454747] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
 							href={getPageHref(item)}
 						>
 							{item}
@@ -76,15 +79,15 @@ const visiblePages = getVisiblePages(currentPage, totalPages);
 				)}
 				{currentPage < totalPages ? (
 					<a
-						class='min-h-11 rounded-lg border border-zinc-300 px-4 py-2 text-[1.05rem] font-bold text-zinc-700 no-underline transition-colors duration-200 hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-300 dark:hover:border-zinc-300'
+						class="inline-flex min-h-11 items-center border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
 						href={getPageHref(currentPage + 1)}
-						rel='next'
+						rel="next"
 					>
-						Next
+						Next &rarr;
 					</a>
 				) : (
-					<span class='min-h-11 rounded-lg border border-zinc-200 px-4 py-2 text-[1.05rem] font-bold text-zinc-400 dark:border-zinc-800 dark:text-zinc-600'>
-						Next
+					<span class="inline-flex min-h-11 items-center border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
+						Next &rarr;
 					</span>
 				)}
 			</div>
