@@ -3,7 +3,12 @@
   "rewrites": [
     {
       "source": "/robots.txt",
-      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "warongkon-blog.vercel.app"
+        }
+      ],
       "destination": "/robots-vercel.txt"
     }
   ],
@@ -22,9 +27,17 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "warongkon-blog.vercel.app"
+        }
+      ],
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
       ]
     },
     {

@@ -12,6 +12,7 @@ const url = `${origin}/works/${work.slug}/`;
 // noindex until the real case study copy is published.
 const title = `${work.title} | Warongkon Fukthongyoo`;
 const description = work.summary;
+const coverAlt = 'coverAlt' in work && work.coverAlt ? work.coverAlt : work.thumbnailAlt;
 const schema = [
   {
     '@type': 'CreativeWork',
@@ -35,6 +36,6 @@ const schema = [
   ] },
 ];
 ---
-<BaseLayout title={title} description={description} image={work.coverImage.src} imageAlt={work.coverAlt} noindex={true} schema={schema}>
+<BaseLayout title={title} description={description} image={work.coverImage.src} imageAlt={coverAlt} noindex={true} schema={schema}>
   <DropstockPlaceholder />
 </BaseLayout>
