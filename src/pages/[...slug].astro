@@ -111,6 +111,16 @@ const hasDistinctUpdatedDate = Boolean(updatedDate && updatedDate.valueOf() !== 
 const hasHeadings = Array.isArray(headings) && headings.some((h: any) => h.depth === 2 || h.depth === 3);
 const beat = getPostBeat(post);
 const isCoverSvg = coverImage?.format === "svg";
+// Keep the hero cover sharp on 2x screens without asking for widths the source cannot fill.
+const coverWidths =
+	coverImage && !isCoverSvg
+		? Array.from(
+				new Set([
+					...[640, 960, 1280, 1720].filter((width) => width < coverImage.width),
+					Math.min(coverImage.width, 1720),
+				])
+			).sort((a, b) => a - b)
+		: undefined;
 const showDek = Boolean(description && description.trim() !== title.trim());
 
 const blogPostingSchema = {
@@ -341,7 +351,8 @@ const breadcrumbSchema = {
 											class="m-0 block w-full object-cover"
 											src={coverImage}
 											alt={title}
-											width={960}
+											width={coverWidths ? undefined : coverImage.width}
+											widths={coverWidths}
 											format="webp"
 											quality={86}
 											sizes="(max-width: 1024px) 100vw, 860px"
@@ -477,7 +488,9 @@ const breadcrumbSchema = {
 													<PostCover
 														coverImage={rel.data.coverImage}
 														alt={rel.data.title}
-														width={480}
+														width={1260}
+														widths={[480, 840, 1260]}
+														sizes="(max-width: 639px) calc(100vw - 80px), 40vw"
 														class="aspect-[16/9] w-full"
 														fallbackLabel={relBeat.label}
 													/>
@@ -615,30 +628,65 @@ const breadcrumbSchema = {
 		const links = document.querySelectorAll("nav.toc ul li a");
 		const copyBtn = document.getElementById("copy-article-link");
 
+		const anchorList = Array.from(anchors);
+		const linkList = Array.from(links);
+		let articleTop = 0;
+		let articleTotal = 1;
+		let anchorTops = [];
+		let activeIndex = -1;
+		let scheduled = false;
+
+		// Measure once per layout change instead of on every scroll frame.
+		function measureReadingUi() {
+			if (articleRoot) {
+				const rect = articleRoot.getBoundingClientRect();
+				articleTop = rect.top + window.scrollY;
+				articleTotal = Math.max(1, articleRoot.offsetHeight - window.innerHeight * 0.6);
+			}
+			anchorTops = anchorList.map((anchor) => {
+				const rect = anchor.getBoundingClientRect();
+				return rect.top + window.scrollY;
+			});
+		}
+
 		function updateReadingUi() {
+			scheduled = false;
 			const scrollTop = window.scrollY;
 			if (progressBar && articleRoot) {
-				const rect = articleRoot.getBoundingClientRect();
-				const total = Math.max(1, articleRoot.offsetHeight - window.innerHeight * 0.6);
-				const progressed = Math.min(Math.max(0, -rect.top), total);
-				progressBar.style.width = `${(progressed / total) * 100}%`;
+				const progressed = Math.min(Math.max(0, scrollTop - articleTop), articleTotal);
+				progressBar.style.width = `${(progressed / articleTotal) * 100}%`;
 			}
 
-			if (anchors.length && links.length) {
-				for (const link of links) {
-					link.classList.add("border-transparent");
-					link.classList.remove("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#f4f3ee]");
-				}
-				for (let i = anchors.length - 1; i >= 0; i--) {
-					if (scrollTop >= anchors[i].offsetTop - 120) {
-						if (links[i]) {
-							links[i].classList.remove("border-transparent");
-							links[i].classList.add("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#f4f3ee]");
-						}
+			if (anchorTops.length && linkList.length) {
+				let current = -1;
+				for (let i = anchorTops.length - 1; i >= 0; i--) {
+					if (scrollTop >= anchorTops[i] - 120) {
+						current = i;
 						break;
 					}
 				}
+				if (current !== activeIndex) {
+					linkList.forEach((link, index) => {
+						const isCurrent = index === current;
+						link.classList.toggle("border-transparent", !isCurrent);
+						link.classList.toggle("border-[#ea6c11]", isCurrent);
+						link.classList.toggle("text-[#ea6c11]", isCurrent);
+						link.classList.toggle("bg-[#f4f3ee]", isCurrent);
+					});
+					activeIndex = current;
+				}
 			}
+		}
+
+		function scheduleReadingUi() {
+			if (scheduled) return;
+			scheduled = true;
+			window.requestAnimationFrame(updateReadingUi);
+		}
+
+		function remeasure() {
+			measureReadingUi();
+			scheduleReadingUi();
 		}
 
 		if (copyBtn) {
@@ -660,8 +708,13 @@ const breadcrumbSchema = {
 			});
 		}
 
-		window.addEventListener("scroll", updateReadingUi, { passive: true });
-		window.addEventListener("hashchange", updateReadingUi);
-		updateReadingUi();
+		window.addEventListener("scroll", scheduleReadingUi, { passive: true });
+		window.addEventListener("resize", remeasure, { passive: true });
+		window.addEventListener("hashchange", remeasure);
+		window.addEventListener("load", remeasure);
+		if (articleRoot && "ResizeObserver" in window) {
+			new ResizeObserver(remeasure).observe(articleRoot);
+		}
+		remeasure();
 	})();
 </script>

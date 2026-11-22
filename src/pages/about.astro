@@ -56,7 +56,7 @@ const breadcrumbSchema = {
     {[{ title: 'Full-Time', jobs: fullTime }, { title: 'Freelance', jobs: freelance }].map(group => (
      <div class="about-group"><h3>{group.title}</h3>
       {group.jobs.map(job => (
-       <details class="about-row"><summary><Image src={job.logo} alt="" width={64} height={64} class="about-logo" /><span class="about-row-main"><strong>{job.company}</strong><span>{job.role}</span></span><span class="about-period">{job.period}</span><span class="about-chevron" aria-hidden="true"></span></summary>
+       <details class="about-row"><summary><Image src={job.logo} alt="" width={128} height={128} class="about-logo" /><span class="about-row-main"><strong>{job.company}</strong><span>{job.role}</span></span><span class="about-period">{job.period}</span><span class="about-chevron" aria-hidden="true"></span></summary>
         <ul>{job.highlights.map(item => <li>{item.label && <strong>{item.label}: </strong>}{item.text}</li>)}</ul>
        </details>
       ))}
@@ -64,10 +64,10 @@ const breadcrumbSchema = {
     ))}
    </section>
    <section class="about-section"><h2>Education</h2>
-    {ABOUT_DATA.education.map(edu => <div class="about-row about-static"><Image src={edu.logo} alt="" width={64} height={64} class="about-logo" /><div class="about-row-main"><strong>{edu.degree}</strong><span>{edu.school}</span></div><span class="about-period">{edu.period}</span></div>)}
+    {ABOUT_DATA.education.map(edu => <div class="about-row about-static"><Image src={edu.logo} alt="" width={128} height={128} class="about-logo" /><div class="about-row-main"><strong>{edu.degree}</strong><span>{edu.school}</span></div><span class="about-period">{edu.period}</span></div>)}
    </section>
    <section class="about-section"><h2>Certifications &amp; Courses</h2>
-    {ABOUT_DATA.certifications.map(cert => <div class="about-row about-static"><Image src={cert.logo} alt="" width={64} height={64} class="about-logo" /><div class="about-row-main"><strong>{cert.title}</strong><span>{cert.issuer} · {cert.duration}</span></div><a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential ↗</a></div>)}
+    {ABOUT_DATA.certifications.map(cert => <div class="about-row about-static"><Image src={cert.logo} alt="" width={128} height={128} class="about-logo" /><div class="about-row-main"><strong>{cert.title}</strong><span>{cert.issuer} · {cert.duration}</span></div><a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential ↗</a></div>)}
    </section>
    <section class="about-section"><h2>Core Skills</h2>
     {exportedSkills.map(category => <details class="about-skill"><summary>{category.label}<span class="about-chevron" aria-hidden="true"></span></summary><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></details>)}

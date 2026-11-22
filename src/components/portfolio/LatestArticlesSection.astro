@@ -99,7 +99,8 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 								<PostCover
 									coverImage={leadPost.data.coverImage}
 									alt={leadPost.data.title}
-									width={840}
+									width={1680}
+									widths={[840, 1280, 1680]}
 									sizes="(max-width: 1024px) 100vw, 58vw"
 									class="aspect-[16/10] w-full"
 									fallbackLabel={leadBeat.label}
@@ -252,7 +253,9 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 										<PostCover
 											coverImage={post.data.coverImage}
 											alt={post.data.title}
-											width={480}
+											width={1260}
+											widths={[480, 840, 1260]}
+											sizes="(max-width: 767px) calc(100vw - 56px), 30vw"
 											class="aspect-[16/9] w-full"
 											fallbackLabel={beat.label}
 										/>

@@ -18,12 +18,14 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
   getImage({ src: waveFallbackImg, format: "webp", width: 1440, quality: 92 }),
   Promise.all(
     CASE_STUDIES.map(async (study): Promise<WorksGridCardItem> => {
-      const opt = await getImage({ src: study.thumbnail, format: "webp", width: 840, quality: 92 });
+      const widths = [640, 960, 1280].filter((width) => width < study.thumbnail.width).concat(Math.min(study.thumbnail.width, 1280));
+      const thumbs = await Promise.all(widths.map((width) => getImage({ src: study.thumbnail, format: "webp", width, quality: 90 })));
       return {
         slug: study.slug,
         title: study.title,
         summary: study.summary,
-        thumbnailSrc: opt.src,
+        thumbnailSrc: thumbs[thumbs.length - 1].src,
+        thumbnailSrcSet: thumbs.map((image, i) => `${image.src} ${widths[i]}w`).join(", "),
         thumbnailAlt: study.thumbnailAlt,
         liveUrl: study.liveUrl,
         liveLabel: study.liveLabel,
@@ -33,12 +35,14 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
   ),
   Promise.all(
     MULTIDISCIPLINARY_SHOWCASE.map(async (item): Promise<WorksGridCardItem> => {
-      const opt = await getImage({ src: item.thumbnail, format: "webp", width: 840, quality: 92 });
+      const widths = [640, 960, 1280].filter((width) => width < item.thumbnail.width).concat(Math.min(item.thumbnail.width, 1280));
+      const thumbs = await Promise.all(widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 90 })));
       return {
         slug: item.slug,
         title: item.title,
         summary: item.summary,
-        thumbnailSrc: opt.src,
+        thumbnailSrc: thumbs[thumbs.length - 1].src,
+        thumbnailSrcSet: thumbs.map((image, i) => `${image.src} ${widths[i]}w`).join(", "),
         thumbnailAlt: item.thumbnailAlt,
         ctaLabel: "View Project",
       };

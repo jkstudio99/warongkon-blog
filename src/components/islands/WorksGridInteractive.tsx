@@ -7,6 +7,7 @@ export interface WorksGridCardItem {
   title: string;
   summary: string;
   thumbnailSrc: string;
+  thumbnailSrcSet?: string;
   thumbnailAlt: string;
   liveUrl?: string;
   liveLabel?: string;
@@ -63,6 +64,8 @@ function WorkShowcaseCard({
           <div className="relative h-full w-full overflow-hidden">
             <img
               src={item.thumbnailSrc}
+              srcSet={item.thumbnailSrcSet}
+              sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1199px) 45vw, 620px"
               alt={item.thumbnailAlt}
               width={760}
               height={466}

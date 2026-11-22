@@ -13,6 +13,7 @@ export interface CountryFlagItem {
 
 interface BentoInteractiveProps {
   portraitSrc: string;
+  portraitSrcSet?: string;
   countryFlags: CountryFlagItem[];
   designProcessSteps: DesignProcessStep[];
 }
@@ -153,7 +154,7 @@ function FramerCursor({
   );
 }
 
-function PortraitSwirlCard({ src }: { src: string }) {
+function PortraitSwirlCard({ src, srcSet }: { src: string; srcSet?: string }) {
   const [swirl, setSwirl] = useState({ x: 50, y: 50, active: false });
 
   return (
@@ -169,6 +170,8 @@ function PortraitSwirlCard({ src }: { src: string }) {
     >
       <img
         src={src}
+        srcSet={srcSet}
+        sizes="(max-width: 809px) 87vw, 400px"
         alt="Warongkon Fukthongyoo — Portrait"
         loading="eager"
         decoding="async"
@@ -215,6 +218,7 @@ function CheckSvg() {
 
 export default function BentoInteractive({
   portraitSrc,
+  portraitSrcSet,
   designProcessSteps,
 }: BentoInteractiveProps) {
   const [activeStepIdx, setActiveStepIdx] = useState(0);
@@ -249,7 +253,7 @@ export default function BentoInteractive({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:h-[793px] lg:grid-cols-6 lg:grid-rows-4">
             {/* 1. Portrait Cell (lg: col-span-2 row-span-3) */}
             <article className="relative h-[380px] overflow-hidden border-b border-[#c6c6c6] bg-white sm:col-span-2 min-[810px]:h-[460px] lg:col-span-2 lg:row-span-3 lg:h-auto lg:min-h-0 lg:border-r">
-              <PortraitSwirlCard src={portraitSrc} />
+              <PortraitSwirlCard src={portraitSrc} srcSet={portraitSrcSet} />
             </article>
 
             {/* 2. Design Thinking & Craft (lg: col-span-2 row-span-1) */}

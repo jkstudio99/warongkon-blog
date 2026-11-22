@@ -152,7 +152,7 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                       <img
                         src={item.thumbnailSrc}
                         srcSet={item.thumbnailSrcSet}
-                        sizes="(max-width: 809px) calc(100vw - 64px), (max-width: 1199px) 39vw, 390px"
+                        sizes="(max-width: 809px) calc(100vw - 64px), (max-width: 1199px) 39vw, 676px"
                         alt={item.thumbnailAlt}
                         width={720}
                         height={540}

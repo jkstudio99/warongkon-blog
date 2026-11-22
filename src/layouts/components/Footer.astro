@@ -1,7 +1,7 @@
 ---
 import { SITE_AUTHOR } from '@src/consts';
 import { FOOTER_DATA, CONTACT_DATA } from '@src/data/portfolio';
-import FooterTextCycle from '@src/components/islands/FooterTextCycle.tsx';
+import FooterTextCycle from './FooterTextCycle.astro';
 import FooterOrb from './FooterOrb.astro';
 
 const today = new Date();
@@ -33,7 +33,7 @@ const discoveryLinks = [
 						<h2 class='font-serif text-[32px] font-medium leading-[1.2] tracking-[-0.04em] text-white min-[810px]:text-[38px] xl:text-[48px]'>
 							<span class='inline-flex flex-wrap items-baseline gap-x-3 sm:gap-x-6'>
 								<span>Let&apos;s</span>
-								<FooterTextCycle client:idle words={FOOTER_DATA.cycleWords} />
+								<FooterTextCycle words={FOOTER_DATA.cycleWords} />
 							</span>
 							<br />
 							<span class='text-[#aaaaaa]'>incredible work together.</span>
