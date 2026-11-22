@@ -70,7 +70,7 @@ const title = `รวมบทความเกี่ยวกับ ${tagLabel
 const description = `สำรวจบทความ ข่าวสาร และเทคนิคเชิงลึกเกี่ยวกับ ${tagLabel} จำนวน ${taggedPosts.length} บทความ บน Warongkon Blog โดย วรงค์กรณ์ ฟักทองอยู่ (Warongkon Fukthongyoo)`;
 const isThinTag = taggedPosts.length < 2;
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/tags/${tag}/`;
 
 const collectionSchema = {
@@ -79,7 +79,7 @@ const collectionSchema = {
 	url: canonicalUrl,
 	name: title,
 	description,
-	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
 	inLanguage: "th-TH",
 	mainEntity: {
 		"@type": "ItemList",

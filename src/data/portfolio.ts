@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import { SITE_AUTHOR } from '@src/consts';
 
-import heroPortrait from '@src/assets/portfolio/hsUj3tjLoB5kJY9gu8fwqLl1gs.png';
+import heroPortrait from '@src/assets/portfolio/profile2.png';
 import pyramidShape from '@src/assets/portfolio/8ULWmjUE8faDWYiI9IfXDP56B7A.webp';
 import cylinderShape from '@src/assets/portfolio/IqIjv1C6nN44glroV3rt14wZJZk.webp';
 
@@ -15,6 +15,19 @@ import miroIcon from '@src/assets/portfolio/pBlWIDgGDrIfdBxQlG8tDZuNT4.svg';
 import aeIcon from '@src/assets/portfolio/QACx3DtPKyAz6I7wirR1Z0rsam8.svg';
 import affinityIcon from '@src/assets/portfolio/NYlAklF2xZ9h9c54Pbot3cIJ2Ts.svg';
 import claudeIcon from '@src/assets/portfolio/sTyWGv6SIznFzEuOiu0XwepMU.svg';
+import expertiseFigmaPng from '@src/assets/portfolio/r5GxuBP8IpUWy4WjI86yaptxLcU.png';
+import expertiseAdobePng from '@src/assets/portfolio/dVnrIURehTAFjUPdVBs4L6KAlZU.png';
+import expertiseClaudePng from '@src/assets/portfolio/Hh2EOAwsAVHuzlIdbF4zmemZLE.png';
+
+import toolAnthropic from '@src/assets/portfolio/tools/anthropic.png';
+import toolCodex from '@src/assets/portfolio/tools/codex.png';
+import toolIllustrator from '@src/assets/portfolio/tools/illustrator.png';
+import toolPhotoshop from '@src/assets/portfolio/tools/photoshop.png';
+import toolAfterEffects from '@src/assets/portfolio/tools/after-effects.png';
+import toolNotion from '@src/assets/portfolio/tools/notion.png';
+import toolHiggsfield from '@src/assets/portfolio/tools/higgsfield.png';
+import toolGrokbot from '@src/assets/portfolio/tools/grokbot.png';
+import toolObsidian from '@src/assets/portfolio/tools/obsidian.png';
 
 // Country Flags
 import flagIndia from '@src/assets/portfolio/YuSyHIuDy5idwEatpEH6iU4OJs.png';
@@ -59,13 +72,14 @@ export const HERO_DATA = {
   headlinePrefix: 'I design',
   headlineSecondLine: 'things that',
   typingWords: [
-    { text: 'Convert', wordColor: '#ea6c11', cursorColor: '#ff8d4a' },
-    { text: 'Work', wordColor: '#1c6ffa', cursorColor: '#598cff' },
-    { text: 'Scale', wordColor: '#00a825', cursorColor: '#31c53c' },
+    { text: 'Convert', wordColor: '#FF6B00', cursorColor: '#FFB37A' },
+    { text: 'Work', wordColor: '#1E6FFF', cursorColor: '#93B4FF' },
+    { text: 'Scale', wordColor: '#22A722', cursorColor: '#7FD97F' },
   ],
-  bio: 'Based in Bangkok, Thailand, with 5+ years of experience in e-commerce, digital products, and full-stack web development—driven by a passion for minimalist, high-impact design.',
+  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
   ctaLabel: 'Download Resume',
-  ctaHref: '/about/#experience',
+  ctaHref: 'https://drive.google.com/file/d/1fI4MnVKv4TBxysHl3JlPcgFuUWw4Ri4y/view?usp=sharing',
+  ctaTarget: '_blank',
   metrics: [
     { value: '5', suffix: '+', label: 'YEARS' },
     { value: '25', suffix: '+', label: 'CLIENTS' },
@@ -74,12 +88,12 @@ export const HERO_DATA = {
 };
 
 export const DISCIPLINE_TICKER_ITEMS = [
-  'Product Strategy',
-  'UI / UX Design',
-  'User Research',
-  'Prototyping',
-  'Typography',
-  'A/B Testing',
+  'UX/UI Design',
+  'Visual Design',
+  'Design System',
+  'Web Development',
+  'Motion Design',
+  'AI Visual Content',
   'Design Thinking',
 ];
 
@@ -100,38 +114,38 @@ export const SERVICES_DATA: {
   items: [
     {
       id: 'uiux',
-      title: 'UI/UX Design',
-      description: 'User research, wireframing, user flows, and high-fidelity minimalist interfaces in Figma',
+      title: 'UX/UI & Visual Design',
+      description: 'UX research, design systems, color theory, typography, wireframing, and interactive prototypes in Figma.',
       iconKey: 'uiux',
     },
     {
       id: 'webdev',
       title: 'Web Development',
-      description: 'Full-stack web applications, Framer websites, WordPress/WooCommerce, React, Angular, .NET',
+      description: 'Responsive e-commerce and web experiences built with Next.js, WordPress, Shopify, and Figma.',
       iconKey: 'webdev',
     },
     {
       id: 'systems',
       title: 'Design Systems',
-      description: 'Scalable design tokens, variables, CI guidelines, and component libraries',
+      description: 'Scalable component libraries, UI guidelines, brand guidelines, and consistent design management.',
       iconKey: 'systems',
     },
     {
       id: 'mobile',
-      title: 'Mobile App Design',
-      description: 'iOS & Android app experiences focused on usability and engagement',
+      title: 'Branding & Identity Design',
+      description: 'Brand identity, packaging, product labels, and localized visual systems tailored to regional audiences.',
       iconKey: 'mobile',
     },
     {
       id: 'brand',
-      title: 'Brand & E-Commerce Design',
-      description: 'Campaign visuals, social media, and conversion-focused e-commerce assets',
+      title: 'AI & 3D Product Visuals',
+      description: 'AI-powered 3D-style product visualization, promotional videos, and conversion-focused e-commerce visuals.',
       iconKey: 'brand',
     },
     {
       id: 'motion',
-      title: 'Motion & Prototyping',
-      description: 'Interactive prototypes, micro-interactions, and motion graphics',
+      title: 'Motion & Campaign Graphics',
+      description: 'Creative campaign visuals, product animations, motion graphics, and digital marketing assets across web and social media.',
       iconKey: 'motion',
     },
   ],
@@ -142,35 +156,20 @@ export const EXPERTISE_DATA = {
   headingLine1: "I'm highly skilled in",
   headingLine2: 'the tools that matter.',
   gridIcons: [
-    { name: 'Figma', src: figmaIcon },
-    { name: 'Framer', src: framerIcon },
-    { name: 'Adobe Illustrator', src: aiIcon },
-    { name: 'Adobe Photoshop', src: psIcon },
-    { name: 'Notion', src: notionIcon },
-    { name: 'Miro', src: miroIcon },
-    { name: 'Adobe After Effects', src: aeIcon },
-    { name: 'Affinity Designer', src: affinityIcon },
-    { name: 'Claude', src: claudeIcon },
+    { name: 'Anthropic', src: toolAnthropic },
+    { name: 'OpenAI Codex', src: toolCodex },
+    { name: 'Adobe Illustrator', src: toolIllustrator },
+    { name: 'Adobe Photoshop', src: toolPhotoshop },
+    { name: 'Adobe After Effects', src: toolAfterEffects },
+    { name: 'Notion', src: toolNotion },
+    { name: 'Higgsfield', src: toolHiggsfield },
+    { name: 'Grokbot', src: toolGrokbot },
+    { name: 'Obsidian', src: toolObsidian },
   ],
   cards: [
-    {
-      title: 'Figma',
-      description: 'UI/UX design, research, wireframing, prototypes, variables, and component libraries.',
-      iconSrc: figmaIcon,
-      iconAlt: 'Figma',
-    },
-    {
-      title: 'Adobe Creative Suite',
-      description: 'Branding, campaign visuals, e-commerce assets, and motion graphics.',
-      iconSrc: aiIcon,
-      iconAlt: 'Adobe Creative Suite',
-    },
-    {
-      title: 'Framer',
-      description: 'Framer websites; WordPress / Shopify; React / Angular / .NET; Notion / ClickUp / Jira.',
-      iconSrc: framerIcon,
-      iconAlt: 'Framer',
-    },
+    { title: 'Figma', description: 'UX/UI Design, Design Systems, Auto Layout, Variables, Interactive Prototyping, and Developer Handoff.', iconSrc: expertiseFigmaPng, iconAlt: 'Figma' },
+    { title: 'Claude', description: 'Agentic Coding, AI Agent Development, Workflow Automation, MCP Integrations, and Full-Stack Development.', iconSrc: expertiseClaudePng, iconAlt: 'Claude' },
+    { title: 'Adobe Creative Suite', description: 'Brand Identity, Art Direction, Performance Marketing Creatives, Motion Graphics, and Video Production.', iconSrc: expertiseAdobePng, iconAlt: 'Adobe Creative Suite' },
   ],
 };
 
@@ -190,14 +189,14 @@ export const BENTO_DATA = {
   craftsmanshipBy: 'Warongkon',
   experienceEyebrow: 'EXPERIENCE',
   experienceYears: '5',
-  experienceTitle: 'Crafting Digital Products',
-  experienceBody: 'Designing user-centered web and mobile experiences across SaaS and consumer platforms.',
+  experienceTitle: 'E-Commerce & Digital Design',
+  experienceBody: '5+ years crafting UX/UI, responsive e-commerce websites, and AI-powered visual content.',
   collaborationEyebrow: 'COLLABORATION',
   collaborationTitle: 'Cross-functional Workflow',
-  collaborationBody: 'Working closely with product and engineering teams.',
+  collaborationBody: 'Aligning marketing, design, and web development teams across Bangkok and regional markets.',
   projectsCount: '20',
   projectsTitle: 'Projects Shipped',
-  projectsBody: 'Delivered across startups & growing teams.',
+  projectsBody: 'Delivered across e-commerce brands, fintech localization, and digital products.',
   languagesEyebrow: 'LANGUAGES',
   languages: ['THAILAND', 'ENGLISH'],
   countryFlags: [
@@ -211,23 +210,23 @@ export const BENTO_DATA = {
   designProcessSteps: [
     {
       step: 'Discover',
-      summary: 'Stakeholder interviews, analytics audit, and user research to uncover real bottlenecks.',
+      summary: 'Stakeholder interviews, market localization insights, and UX research to uncover conversion opportunities.',
     },
     {
       step: 'Define',
-      summary: 'Synthesizing personas, user journeys, and information architecture around measurable goals.',
+      summary: 'Synthesizing personas, brand guidelines, user journeys, and information architecture around clear business goals.',
     },
     {
       step: 'Design',
-      summary: 'Iterative wireframes, design systems, and responsive full-stack interfaces built cleanly.',
+      summary: 'Crafting Figma design systems, AI-powered 3D product visuals, motion graphics, and responsive web interfaces.',
     },
     {
       step: 'Validate',
-      summary: 'Usability testing, A/B experiments, and engineering QA to verify clarity and speed.',
+      summary: 'Usability checks, conversion optimization, and cross-functional review to verify clarity and visual consistency.',
     },
     {
       step: 'Deliver',
-      summary: 'Production launch, design token handoff, performance tuning, and post-launch analytics.',
+      summary: 'Shipping responsive Next.js, WordPress, and Shopify experiences alongside ready-to-launch campaign assets.',
     },
   ],
 };
@@ -247,7 +246,7 @@ export const TESTIMONIALS_DATA: {
 } = {
   eyebrow: 'Testimonials',
   heading: 'Design That Delivers - Globally',
-  subheading: 'From early-stage startups to scaling SaaS teams, real impact across continents.',
+  subheading: 'From early-stage startups to scaling e-commerce and regional brand teams.',
   items: [
     {
       name: 'Ahmed Al Mansoori',
@@ -284,35 +283,35 @@ export const FAQ_DATA: {
 } = {
   headingLine1: 'Frequently',
   headingLine2: 'Asked Questions',
-  subheading: 'Working together on design, development, and digital products.',
+  subheading: 'Working together on UX/UI design, web development, and AI-powered visual content.',
   items: [
     {
       question: 'What services do you offer?',
-      answer: 'I offer UI/UX design, web development, design systems, mobile app design, brand and e-commerce design, and motion prototyping.',
+      answer: 'I offer UX/UI design, responsive e-commerce web development, design systems, branding & identity design, motion graphics, and AI-powered 3D product visualization.',
     },
     {
-      question: 'Which technologies do you use?',
-      answer: 'I work with Figma, Framer, Adobe Creative Suite, WordPress, Shopify, React, Angular, and .NET.',
+      question: 'Which tools and technologies do you use?',
+      answer: 'I work with Figma, Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Canva, CapCut, Next.js, WordPress, Shopify, Notion, ClickUp, Obsidian, YouTrack, Miro, and AI tools including ClaudeCode, Codex, ChatGPT, Higgsfield, and Flow.',
     },
     {
       question: 'What kinds of projects do you work on?',
-      answer: 'My work spans e-commerce, digital products, mobile experiences, and full-stack web applications.',
+      answer: 'My work spans e-commerce websites (Next.js, WordPress, Shopify), UX/UI design systems, regional brand localization, campaign & motion graphics, and AI-powered 3D product visuals.',
     },
     {
       question: 'Where are you based?',
-      answer: 'I’m based in Bangkok, Thailand.',
+      answer: 'I’m based in Bangkok, Thailand, and speak Thai (Native) and English (Conversation working).',
     },
     {
       question: 'Are you available for work?',
-      answer: 'I’m available for freelance projects and full-time opportunities.',
+      answer: 'I’m open to discussing freelance projects, design consulting, and digital product collaborations.',
     },
     {
       question: 'How can we get started?',
       answer: 'Email warongkon.gen@gmail.com with your project goals, scope, and timeline.',
     },
     {
-      question: 'Can you handle design and development?',
-      answer: 'Yes. I combine minimalist UX/UI design with full-stack web development.',
+      question: 'Can you handle both design and web development?',
+      answer: 'Yes. I bridge UX/UI and visual design in Figma with responsive frontend development in Next.js, WordPress, and Shopify.',
     },
     {
       question: 'How can I contact you?',
@@ -323,10 +322,10 @@ export const FAQ_DATA: {
 
 export const CONTACT_DATA = {
   heading: 'Ready to Elevate Your Product Experience ?',
-  body: "Whether you're launching a new product or refining an existing digital product, I'm here to help. Share the details about your project and I'll get back to you to work something out.",
+  body: "Whether you're launching an e-commerce store, refining a digital product, or building AI-powered visual campaigns, I'm here to help. Share your project details and I'll get back to you.",
   email: SITE_AUTHOR.email,
-  phone: '(+66) 99 383 1496',
-  location: 'Bangkok, Thailand',
+  phone: SITE_AUTHOR.phone,
+  location: SITE_AUTHOR.location,
 };
 
 export const FOOTER_DATA = {
@@ -361,62 +360,172 @@ export const FOOTER_DATA = {
   ],
 };
 
+export interface ExperienceHighlight {
+  label?: string;
+  text: string;
+}
+
+export interface ExperienceItem {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  logo: ImageMetadata;
+  highlights: ExperienceHighlight[];
+}
+
 export const ABOUT_DATA = {
   greeting: 'Hello!',
   headline: 'This is Warongkon Fukthongyoo.',
-  role: 'Senior Digital Designer & Software Developer',
-  bio: 'Based in Bangkok, Thailand, with 5+ years of experience in e-commerce, digital products, and full-stack web development—driven by a passion for minimalist, high-impact design.',
+  role: 'Senior Digital Designer',
+  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
+  phone: SITE_AUTHOR.phone,
+  location: SITE_AUTHOR.location,
+  keySkills: ['#UXUIDesign', '#VisualDesign', '#ProjectManagement', '#DesignThinking'],
+  languages: [
+    { name: 'Thailand', level: 'Native' },
+    { name: 'English', level: 'Conversation working' },
+  ],
+  thesis: {
+    title: 'THE DEVELOPMENT OF A WEB APPLICATION TO PROMOTE RUNNING USING GAMIFICATION PRINCIPLES',
+    caseStudyHref: '/works/gofit-app/',
+    liveHref: 'https://gofitrunnow.com',
+  },
   fullTimeExperience: [
     {
-      company: 'Horizon Group (Thailand) Co., Ltd.',
+      company: 'Horizon Group (Thailand) co. ltd',
       role: 'Senior Graphic Designer',
       period: 'Mar 2026 – Present',
+      location: 'Bangkok, Thailand',
       logo: logoHorizon,
+      highlights: [
+        {
+          label: 'UX/UI & Web Design',
+          text: 'Designed responsive e-commerce experiences and UI components for lunio.com.tw and luniolife.com.tw, focusing on usability and conversion optimization.',
+        },
+        {
+          label: 'Frontend Development',
+          text: 'Developed and enhanced e-commerce websites using Next.js, WordPress, and Figma, ensuring responsive layouts and seamless user experiences.',
+        },
+        {
+          label: 'AI & 3D Product Visualization',
+          text: 'Created AI-powered 3D-style product visuals and promotional videos for Lunio Boots, Calf Massager, and Neck Massager.',
+        },
+        {
+          label: 'Visual & Motion Graphics',
+          text: 'Produced creative campaign visuals, product animations, motion graphics, and digital marketing assets for Lunio Life across web and social media.',
+        },
+      ],
+    },
+    {
+      company: 'cocosymbiosis',
+      role: 'Senior Graphic Designer & Web Developer (1 year contract)',
+      period: 'Nov 2024 – Nov 2025',
+      location: 'Bangkok, Thailand',
+      logo: logoCoco,
+      highlights: [
+        {
+          text: 'Developed and maintained a Shopify-based e-commerce website, ensuring responsive design, SEO optimization, and seamless user experience.',
+        },
+        {
+          text: 'Designed branding materials, product labels, and packaging using Adobe Creative Suite and Figma to strengthen brand identity.',
+        },
+        {
+          text: 'Collaborated with cross-functional teams to align marketing, design, and web development for cohesive visual storytelling.',
+        },
+      ],
     },
     {
       company: 'Big C Digital',
       role: 'Senior Digital Designer',
       period: 'Aug 2022 – Oct 2024',
+      location: 'Bangkok, Thailand',
       logo: logoBigC,
+      highlights: [
+        {
+          text: 'Develop and implement creative strategies and brand guidelines for Big C Call Chat Shop.',
+        },
+        {
+          text: 'Design motion graphics and create presentations to effectively communicate ideas to senior management.',
+        },
+        {
+          text: 'Develop UI design guidelines in Figma to enhance user interface and optimize design performance.',
+        },
+      ],
     },
     {
       company: 'JD CENTRAL',
       role: 'Graphic Designer',
       period: 'Nov 2020 – Aug 2022',
+      location: 'Bangkok, Thailand',
       logo: logoJd,
+      highlights: [
+        {
+          text: 'Design marketing and sales materials: Internal ads, online ads, print ads, presentations, and more.',
+        },
+        {
+          text: 'Collaborate with the team: Provide design templates that adhere to brand guidelines.',
+        },
+        {
+          text: 'Manage the entire design process: From layout and design to proofreading, supervision, and implementation.',
+        },
+      ],
     },
     {
-      company: 'Moomall',
+      company: 'moomall',
       role: 'Graphic Designer',
       period: 'Apr 2020 – Nov 2020',
+      location: 'Bangkok, Thailand',
       logo: logoMoomall,
+      highlights: [
+        {
+          text: 'Design and create a range of graphics, including banners, websites, motion graphics, and landing pages.',
+        },
+        {
+          text: 'Develop brand elements such as packaging, logos, and visual content.',
+        },
+        {
+          text: 'Collaborate on content creation to align with branding and marketing strategies.',
+        },
+      ],
     },
-  ],
+  ] as ExperienceItem[],
   freelanceExperience: [
     {
-      company: 'Cocosymbiosis',
-      role: 'Senior UX/UI Designer & Web Developer',
-      period: 'Nov 2024 – Nov 2025',
-      logo: logoCoco,
-    },
-    {
-      company: 'Exness',
-      role: 'Senior Digital Designer, Freelance',
+      company: 'Exness (VG) Ltd.',
+      role: 'Senior Visual Designer',
       period: 'May 2024 – Dec 2024',
+      location: 'Bangkok, Thailand',
       logo: logoExness,
+      highlights: [
+        {
+          label: 'Thai Market Localization',
+          text: 'Developed localized visual strategies and high-quality design assets specifically for the Thai market, enhancing brand resonance and credibility within the local trading community.',
+        },
+        {
+          label: 'Localized Engagement & Motion',
+          text: 'Created high-impact graphics and motion content tailored to Thai consumer behavior, significantly boosting engagement and conversion rates on regional social media platforms.',
+        },
+        {
+          label: 'Regional Brand Adaptation',
+          text: 'Adapted global brand guidelines for the Thai context, ensuring cultural relevance and visual consistency across all domestic marketing initiatives and localized product features.',
+        },
+      ],
     },
-  ],
+  ] as ExperienceItem[],
   education: [
     {
-      degree: 'M.Sc. in Web Engineering and Mobile Application Development',
+      degree: 'Master of Science Program in Web Engineering and Mobile Application Development',
       school: 'Dhurakij Pundit University',
-      period: '2023 – 2025',
+      period: 'Aug 2023 – Jul 2025',
+      location: 'Bangkok',
       logo: logoDpu,
     },
     {
-      degree: 'B.Sc. in Information Technology',
+      degree: 'Bachelor of Science, Information Technology',
       school: 'Mae Fah Luang University',
-      period: '2015 – 2019',
+      period: 'Aug 2015 – Sep 2019',
+      location: 'Chiang Rai',
       logo: logoMfu,
     },
   ],
@@ -443,53 +552,99 @@ export const ABOUT_DATA = {
       logo: figmaIcon,
     },
   ],
+  toolsDevelopment: {
+    designTools: [
+      'Figma',
+      'Canva',
+      'Capcut',
+      'Wordpress',
+      'Adobe After Effects',
+      'Adobe Illustrator',
+      'Adobe Photoshop',
+      'Adobe Premiere Pro',
+    ],
+    projectManagementTools: [
+      'Notion',
+      'Clickup',
+      'Obsidian',
+      'Youtrack',
+      'Miro',
+    ],
+  },
+  designDevelopment: {
+    uxUiVisualDesign: [
+      'UX Research',
+      'Design System',
+      'Color Theory',
+      'Visual Design',
+      'Prototype',
+      'Branding & Identity Design',
+      'Typography',
+      'Motion Design',
+      'Design Management',
+    ],
+    aiTools: [
+      'ClaudeCode',
+      'Codex',
+      'Grokbot',
+      'Opencode',
+      'ChatGPT',
+      'Higgsfield',
+      'Flow',
+    ],
+  },
   coreSkillCategories: [
     {
-      id: 'ui',
-      label: 'User Interface',
+      id: 'uxui',
+      label: 'UX/UI and Visual Design',
       skills: [
-        'Conference Booth Design',
-        'Professional Logo Design',
-        'Brand Guidelines',
-        'Icon Design',
-        'Mockup',
-        'Business Card',
-        'Brochure',
+        'UX Research',
+        'Design System',
+        'Color Theory',
+        'Visual Design',
+        'Prototype',
+        'Branding & Identity Design',
         'Typography',
-        'Well Structured Layout Practice',
+        'Motion Design',
+        'Design Management',
       ],
     },
     {
-      id: 'research',
-      label: 'User Research and Strategy',
+      id: 'design-tools',
+      label: 'Design Tools',
       skills: [
-        'Primary User Research',
-        'Double Diamond Process',
-        'User Personas',
-        'User Journey Map',
-        'User Flow',
-        'Information Architecture',
-        'Competitive Analysis',
-        'User Interviews',
-        'A/B Testing',
-        'Heuristic Evaluation',
+        'Figma',
+        'Canva',
+        'Capcut',
+        'Wordpress',
+        'Adobe After Effects',
+        'Adobe Illustrator',
+        'Adobe Photoshop',
+        'Adobe Premiere Pro',
       ],
     },
     {
-      id: 'branding',
-      label: 'Branding',
+      id: 'pm-tools',
+      label: 'Project Management Tools',
       skills: [
-        'Professional Logo Design',
-        'Brand guidelines',
-        'Icon Design',
-        'Mockup',
-        'Business card',
-        'Brochure',
-        'Conference Booth Design',
-        'Social media Post',
-        'Illustration',
-        'Story board design',
-        'Packaging Design and Other Merchadise',
+        'Notion',
+        'Clickup',
+        'Obsidian',
+        'Youtrack',
+        'Miro',
+      ],
+    },
+    {
+      id: 'ai',
+      label: 'AI',
+      skills: [
+        'ClaudeCode',
+        'Codex',
+        'Grokbot',
+        'Opencode',
+        'ChatGPT',
+        'Higgsfield',
+        'Flow',
       ],
     },
   ],

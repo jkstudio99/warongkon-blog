@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Anthropic confidential S-1 IPO cover</title>
+  <desc id="desc">A frontier AI company moves from private funding toward public market scrutiny through a confidential S-1 filing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#160f0a"/>
+      <stop offset="0.55" stop-color="#2b1d14"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop stop-color="#f97316"/>
+      <stop offset="0.55" stop-color="#f5c16c"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="72" y="82" fill="#fdba74" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">GLOBAL / AI</text>
+  <text x="72" y="150" fill="#fff7ed" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="800">ANTHROPIC S-1</text>
+  <text x="72" y="197" fill="#fed7aa" font-family="Arial, Helvetica, sans-serif" font-size="25">CONFIDENTIAL IPO FILING TO THE SEC</text>
+  <g transform="translate(78 250)">
+    <rect width="342" height="224" rx="18" fill="#1b130f" stroke="#f97316" stroke-width="3"/>
+    <text x="30" y="54" fill="#fff7ed" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="800">FORM S-1</text>
+    <path d="M32 88H296M32 126H252M32 164H212" stroke="#fed7aa" stroke-width="9" stroke-linecap="round"/>
+    <text x="30" y="208" fill="#fdba74" font-family="Arial, Helvetica, sans-serif" font-size="18">SEC REVIEW CLOCK STARTS</text>
+  </g>
+  <g transform="translate(505 232)">
+    <rect width="570" height="265" rx="24" fill="#0b1324" stroke="#334155" stroke-width="2"/>
+    <path d="M64 196C128 126 188 146 252 92C330 26 404 68 500 44" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#f97316">
+      <circle cx="64" cy="196" r="10"/>
+      <circle cx="252" cy="92" r="10"/>
+      <circle cx="500" cy="44" r="10"/>
+    </g>
+    <g fill="none" stroke="#60a5fa" stroke-width="3">
+      <rect x="70" y="122" width="118" height="58" rx="10"/>
+      <rect x="226" y="66" width="118" height="58" rx="10"/>
+      <rect x="382" y="31" width="118" height="58" rx="10"/>
+    </g>
+    <text x="70" y="223" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="18">PRIVATE AI CAPITAL MEETS PUBLIC MARKET DISCLOSURE</text>
+  </g>
+  <text x="72" y="556" fill="#fff7ed" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">THE NEXT AI TEST IS FINANCIAL TRANSPARENCY</text>
+  <text x="952" y="556" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="19">June 2, 2026</text>
+</svg>

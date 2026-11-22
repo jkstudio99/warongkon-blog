@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">PlayStation State of Play June 2 cover</title>
+  <desc id="desc">A PlayStation showcase broadcast centers Marvel's Wolverine and more than sixty minutes of PS5 game news.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#020617"/>
+      <stop offset="0.5" stop-color="#103b75"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" x2="1">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <text x="72" y="82" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">GAMES / CONSUMER</text>
+  <text x="72" y="150" fill="#eff6ff" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="800">STATE OF PLAY</text>
+  <text x="72" y="197" fill="#bfdbfe" font-family="Arial, Helvetica, sans-serif" font-size="25">JUNE 2 PLAYSTATION SHOWCASE</text>
+  <g transform="translate(96 256)">
+    <rect width="448" height="256" rx="24" fill="#08111f" stroke="#60a5fa" stroke-width="3"/>
+    <rect x="32" y="34" width="384" height="180" rx="16" fill="url(#screen)" opacity="0.95"/>
+    <path d="M118 84L192 62L268 122L340 84" fill="none" stroke="#eff6ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M166 162L215 118L252 164" fill="none" stroke="#020617" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="122" y="238" fill="#dbeafe" font-family="Arial, Helvetica, sans-serif" font-size="18">60+ MINUTES OF PS5 NEWS</text>
+  </g>
+  <g transform="translate(650 238)">
+    <rect width="360" height="292" rx="24" fill="#07111f" stroke="#334155" stroke-width="2"/>
+    <text x="36" y="54" fill="#93c5fd" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800">HEADLINER</text>
+    <text x="36" y="112" fill="#eff6ff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="900">WOLVERINE</text>
+    <path d="M82 154L52 234M158 146L136 238M234 154L254 232" stroke="#e5e7eb" stroke-width="9" stroke-linecap="round"/>
+    <path d="M64 210H278" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+    <text x="36" y="270" fill="#bfdbfe" font-family="Arial, Helvetica, sans-serif" font-size="18">PS5 LAUNCH: SEP 15, 2026</text>
+  </g>
+  <text x="72" y="558" fill="#eff6ff" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">A SHOWCASE BUILT AROUND GAMEPLAY CONFIDENCE</text>
+  <text x="952" y="558" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="19">June 2, 2026</text>
+</svg>

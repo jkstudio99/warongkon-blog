@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">OpenAI Daybreak for Frontline Defenders cover</title>
+  <desc id="desc">An abstract cyber defense operations room with shield, grid, and infrastructure nodes.</desc>
+  <rect width="1280" height="720" fill="#0b1220"/>
+  <rect x="72" y="74" width="1136" height="572" rx="28" fill="#111827" stroke="#38bdf8" stroke-width="3"/>
+  <path d="M176 526h928" stroke="#334155" stroke-width="4"/>
+  <path d="M248 454h152l56-88 80 128 72-236 96 268 72-144h256" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M640 144l172 66v104c0 118-69 200-172 254-103-54-172-136-172-254V210l172-66z" fill="#0f766e" stroke="#a7f3d0" stroke-width="7"/>
+  <path d="M576 332l42 42 90-112" fill="none" stroke="#ecfeff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="248" cy="236" r="38" fill="#f97316"/>
+  <circle cx="1040" cy="236" r="38" fill="#f97316"/>
+  <circle cx="248" cy="526" r="24" fill="#f97316"/>
+  <circle cx="1040" cy="526" r="24" fill="#f97316"/>
+  <path d="M286 236h154M840 236h162M272 526h220M788 526h228" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+  <text x="104" y="134" fill="#e5f6ff" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700">Daybreak for Frontline Defenders</text>
+  <text x="104" y="604" fill="#bae6fd" font-family="Arial, Helvetica, sans-serif" font-size="28">frontier cyber AI for essential services</text>
+</svg>

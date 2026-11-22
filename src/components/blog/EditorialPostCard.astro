@@ -1,0 +1,109 @@
+---
+import FormattedDate from "@src/components/FormattedDate.astro";
+import PostCover from "./PostCover.astro";
+import { slugify } from "@src/utils";
+import { getPostBeat, getReadingTimeMinutes, type BlogPost } from "@src/utils/blog";
+
+interface Props {
+	post: BlogPost;
+	headingLevel?: "h3" | "h4";
+	showTags?: boolean;
+	showExcerpt?: boolean;
+	class?: string;
+}
+
+const {
+	post,
+	headingLevel = "h3",
+	showTags = true,
+	showExcerpt = true,
+	class: className = "",
+} = Astro.props;
+
+const beat = getPostBeat(post);
+const readingMinutes = getReadingTimeMinutes(post.body);
+const HeadingTag = headingLevel;
+---
+
+<article
+	data-blog-card
+	data-search-text={`${post.data.title} ${post.data.description || ""} ${(post.data.tags || []).join(" ")} ${beat.label}`.toLowerCase()}
+	class:list={[
+		"group flex h-full flex-col justify-between border border-[#e2e2e2] bg-[#faf9f5] transition-colors duration-200 hover:border-[#c6c6c6]",
+		className,
+	]}
+>
+	<div>
+		<a href={`/${post.slug}/`} class="block overflow-hidden border-b border-[#e2e2e2]" tabindex="-1" aria-hidden="true">
+			<PostCover
+				coverImage={post.data.coverImage}
+				alt={post.data.title}
+				width={480}
+				class="aspect-[16/10] w-full"
+				fallbackLabel={beat.label}
+			/>
+		</a>
+
+		<div class="p-5 sm:p-6">
+			<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] leading-none">
+				<a
+					href={beat.href}
+					class="font-semibold uppercase tracking-[1.4px] text-[#c45600] no-underline transition-colors hover:text-[#9d4400]"
+				>
+					{beat.label}
+				</a>
+				<span class="text-[#c6c6c6]" aria-hidden="true">/</span>
+				<span class="text-[#5d5f5f]">
+					<FormattedDate date={post.data.pubDate} />
+				</span>
+				<span class="text-[#c6c6c6]" aria-hidden="true">&middot;</span>
+				<span class="text-[#5d5f5f]">{readingMinutes} นาที</span>
+			</div>
+
+			<HeadingTag class="mt-3 font-thai text-[18px] font-bold leading-[1.42] tracking-normal text-[#1a1c1c]">
+				<a
+					href={`/${post.slug}/`}
+					class="text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
+				>
+					{post.data.title}
+				</a>
+			</HeadingTag>
+
+			{
+				showExcerpt && post.data.description && (
+					<p class="mt-2.5 line-clamp-2 font-thai text-[14px] leading-[1.68] text-[#454747]">
+						{post.data.description}
+					</p>
+				)
+			}
+		</div>
+	</div>
+
+	<div class="flex items-center justify-between gap-3 border-t border-[#e2e2e2] px-5 py-3.5 sm:px-6">
+		{
+			showTags && post.data.tags && post.data.tags.length > 0 ? (
+				<div class="flex flex-wrap gap-1.5">
+					{post.data.tags.slice(0, 2).map((tag: string) => (
+						<a
+							href={`/tags/${slugify(tag)}/`}
+							class="rounded-sm border border-[#e2e2e2] bg-[#f4f3ee] px-2 py-0.5 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#c45600]"
+						>
+							{tag}
+						</a>
+					))}
+				</div>
+			) : (
+				<span class="font-mono text-[11px] uppercase tracking-[1.2px] text-[#5d5f5f]">{beat.thaiLabel}</span>
+			)
+		}
+
+		<a
+			href={`/${post.slug}/`}
+			class="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
+			aria-label={`อ่านบทความ ${post.data.title}`}
+		>
+			<span>Read</span>
+			<span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+		</a>
+	</div>
+</article>

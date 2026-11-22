@@ -9,23 +9,22 @@ import ServicesSection from "../components/portfolio/ServicesSection.astro";
 import SelectedWorksShowcase from "../components/islands/SelectedWorksShowcase.tsx";
 import ExpertiseSection from "../components/portfolio/ExpertiseSection.astro";
 import BentoInteractive from "../components/islands/BentoInteractive.tsx";
-import TestimonialsSection from "../components/portfolio/TestimonialsSection.astro";
 import LatestArticlesSection from "../components/portfolio/LatestArticlesSection.astro";
 import FaqAccordion from "../components/islands/FaqAccordion.tsx";
 import ContactSection from "../components/portfolio/ContactSection.astro";
-import { BENTO_DATA, FAQ_DATA } from "../data/portfolio";
-import { CASE_STUDIES } from "../data/works";
+import { BENTO_DATA, FAQ_DATA, PORTFOLIO_ASSETS } from "../data/portfolio";
+import { HOME_SELECTED_WORKS } from "../data/works";
 
 type BlogPost = CollectionEntry<"blog">;
 
 const allPosts = (await getCollection("blog")).sort(
 	(a: BlogPost, b: BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const recentPosts = allPosts.slice(0, 3);
+const recentPosts = allPosts.slice(0, 8);
 
 const selectedWorksCards = await Promise.all(
-	CASE_STUDIES.map(async (item) => {
-		const optimizedThumb = await getImage({ src: item.thumbnail, format: "webp", width: 900 });
+	HOME_SELECTED_WORKS.map(async (item) => {
+		const optimizedThumb = await getImage({ src: item.thumbnail, format: "webp", width: 960, quality: 96 });
 		return {
 			slug: item.slug,
 			shortTitle: item.shortTitle,
@@ -33,6 +32,7 @@ const selectedWorksCards = await Promise.all(
 			summary: item.summary,
 			category: item.category,
 			year: item.year,
+			liveUrl: item.liveUrl,
 			cardBg: item.cardBg,
 			thumbnailSrc: optimizedThumb.src,
 			thumbnailAlt: item.thumbnailAlt,
@@ -40,17 +40,18 @@ const selectedWorksCards = await Promise.all(
 	})
 );
 
-const resolvedFlags = await Promise.all(
-	BENTO_DATA.countryFlags.map(async (flag) => {
+const [optimizedPortrait, ...resolvedFlags] = await Promise.all([
+	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 960, quality: 95 }),
+	...BENTO_DATA.countryFlags.map(async (flag) => {
 		const opt = await getImage({ src: flag.src, format: "webp", width: 72 });
 		return {
 			name: flag.name,
 			src: opt.src,
 		};
-	})
-);
+	}),
+]);
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const homeTitle = `${SITE_TITLE} — ${SITE_TAGLINE}`;
 
 const homeCollectionSchema = {
@@ -59,8 +60,8 @@ const homeCollectionSchema = {
 	url: `${siteOrigin}/`,
 	name: homeTitle,
 	description: SITE_DESCRIPTION,
-	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
-	about: { "@id": "https://warongkon-blog.vercel.app/#person" },
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
+	about: { "@id": "https://warongkon.dev/#person" },
 	inLanguage: "th-TH",
 	mainEntity: {
 		"@type": "ItemList",
@@ -97,11 +98,11 @@ const homeBreadcrumbSchema = {
 	<ExpertiseSection />
 	<BentoInteractive
 		client:visible
+		portraitSrc={optimizedPortrait.src}
 		countryFlags={resolvedFlags}
 		designProcessSteps={BENTO_DATA.designProcessSteps}
 	/>
-	<TestimonialsSection />
-	<LatestArticlesSection posts={recentPosts} />
+	<LatestArticlesSection posts={recentPosts} totalCount={allPosts.length} />
 	<FaqAccordion
 		client:visible
 		headingLine1={FAQ_DATA.headingLine1}
@@ -111,3 +112,7 @@ const homeBreadcrumbSchema = {
 	/>
 	<ContactSection />
 </BaseLayout>
+
+<script>
+	import "../scripts/framer-motion";
+</script>

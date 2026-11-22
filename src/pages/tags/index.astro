@@ -55,7 +55,7 @@ const title = "รวมหมวดหมู่และแท็กบทค�
 const description =
 	"ค้นหาบทความตามหมวดหมู่และแท็กเทคโนโลยี AI, Software Engineering, C#, .NET, Cloud Infrastructure, Hardware และเทรนด์ไอทีบน Warongkon Blog";
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/tags/`;
 
 const collectionSchema = {
@@ -64,7 +64,7 @@ const collectionSchema = {
 	url: canonicalUrl,
 	name: title,
 	description,
-	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
 	inLanguage: "th-TH",
 	mainEntity: {
 		"@type": "ItemList",

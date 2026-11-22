@@ -59,19 +59,39 @@ export default function ContactForm({ recipientEmail }: ContactFormProps) {
 		setInvalidField('');
 		setFeedback('');
 
-		const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT;
+		const endpoint = import.meta.env.PUBLIC_CONTACT_FORM_ENDPOINT || '/api/contact';
 		if (endpoint) {
 			const controller = new AbortController();
 			const timeout = window.setTimeout(() => controller.abort(), 15000);
 			try {
 				setStatus('submitting');
+				const isAppsScript = endpoint.includes("script.google.com");
+				const payload = {
+					timestamp: new Date().toLocaleString("sv-SE", { timeZone: "Asia/Bangkok" }) + " +07:00",
+					name: name.trim(),
+					email: email.trim(),
+					subject: subject.trim(),
+					message: message.trim()
+				};
 				const res = await fetch(endpoint, {
 					method: 'POST',
-					headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-					body: JSON.stringify({ name, email, subject, message }),
+					headers: isAppsScript
+						? { 'Content-Type': 'text/plain;charset=utf-8' }
+						: { 'Content-Type': 'application/json', Accept: 'application/json' },
+					body: JSON.stringify(payload),
 					signal: controller.signal
 				});
-				if (!res.ok) throw new Error('Request failed');
+				if (!res.ok) {
+					const errData = await res.json().catch(() => ({}));
+					if (res.status === 404 || res.status === 503) {
+						setStatus('email-ready');
+						setFeedback('Your message is ready. Open your email app below to send it. Nothing has been sent yet.');
+						return;
+					}
+					throw new Error(errData?.error || 'Request failed');
+				}
+				const result = await res.json().catch(() => null);
+				if (result?.ok !== true) throw new Error('Submission was not confirmed');
 				setStatus('success');
 				setFeedback('Thanks! Your inquiry has been sent. I will get back to you shortly.');
 				setName('');

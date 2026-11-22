@@ -9,7 +9,7 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-stretch">
       <a href="/" class="flex items-center min-[810px]:border-r min-[810px]:border-[#c6c6c6] px-5 font-serif text-[24px] font-medium tracking-[-0.04em] text-[#1a1c1c] no-underline hover:bg-[#f4f3ee]">Warongkon</a>
       <div class="hidden min-[810px]:flex items-stretch">
-        {navItems.map(item => <HeaderLink href={item.href} class="border-r border-[#c6c6c6] px-9 text-[16px] no-underline hover:bg-[#f4f3ee]">{item.label}</HeaderLink>)}
+        {navItems.map(item => <HeaderLink href={item.href} class="border-r border-[#c6c6c6] px-9 text-[16px] no-underline">{item.label}</HeaderLink>)}
       </div>
     </div>
     <a href="/#contact-form" class="hidden min-[810px]:inline-flex items-center gap-3 border-l border-[#c6c6c6] px-6 text-[16px] text-[#1a1c1c] no-underline hover:bg-[#f4f3ee]">

@@ -1,8 +1,10 @@
 import type { ImageMetadata } from 'astro';
 
 // Case study thumbnails & covers
-import gofitThumb from '@src/assets/portfolio/Vj4zvKCOChTP10eMpl56KoR1bLQ.webp';
-import gofitCover from '@src/assets/portfolio/N5IiA4na14jAoMPiNAJze0W4kZo.jpg';
+import lunioThumb from '@src/assets/portfolio/dF739IHDRPceQV3xnCjvQG8uIY.jpg';
+import luniolifeThumb from '@src/assets/portfolio/OQAZTNnGPfbgqa7AhW5gtew8mxw_2.jpg';
+import gofitThumb from '@src/assets/portfolio/yR3r5v2DF3UVgBGgt1Mm9Bg4go.jpg';
+import gofitCover from '@src/assets/portfolio/0av7MNqGY3EQMsfxkj0S09012k.png';
 import gofitPalette from '@src/assets/portfolio/vTHIL4CWfzcfP0U9gm2iisa9ZFs.jpg';
 import gofitTypo from '@src/assets/portfolio/DYGhJ7M5Z61PwxmN3WM1Vh3WxMw.jpg';
 import gofitUi1 from '@src/assets/portfolio/xaq0F2xuapkgReATpcaDqeYmDrI.webp';
@@ -12,19 +14,19 @@ import gofitMock3 from '@src/assets/portfolio/debvOKOjxZPrk9meAmd5uu3vWWM.webp';
 import gofitMock4 from '@src/assets/portfolio/TBP0j0SZnbaKMT6rnEvnnHTkeTA.webp';
 import gofitMock5 from '@src/assets/portfolio/lrzZZUNk7yU1XhrApEOClsnry34.webp';
 
-import dropstockThumb from '@src/assets/portfolio/eCZXeLqfVnx3CvJJBo6M10dVcM.webp';
+import dropstockThumb from '@src/assets/portfolio/5ZVY3eSxSA7YcWY1wv6Amrre5Ic_1.jpg';
 import dropstockCover from '@src/assets/portfolio/A4jkod8BJbjjFS91HVaI2fPMu9k.webp';
 import dropstockMock1 from '@src/assets/portfolio/MUhYiIFGfv0ArvvXjTiJMAWc.webp';
 import dropstockMock2 from '@src/assets/portfolio/Zno2gHBsw9diY9nI55FKpVxWgQ.webp';
 import dropstockMock4 from '@src/assets/portfolio/Gs5sUb4Tk2r0my0youG9eOb4H8.webp';
 import dropstockMock5 from '@src/assets/portfolio/oM7wAdFGyd0zanyNTgNsFWKNk8.webp';
 
-import umindThumb from '@src/assets/portfolio/3fwrqBLt6TIcPO1A2tuHzX4J0w.png';
+import umindThumb from '@src/assets/portfolio/zK7CSZGBJ7WvsimdV1vKrjag.jpg';
 import umindCover from '@src/assets/portfolio/OTqn1r9saywYRdKyFyALdsSYdmA.png';
 import umindUi1 from '@src/assets/portfolio/SgW4dQ97zaudas1yM7mu5Luk6o.png';
 import umindUi2 from '@src/assets/portfolio/uTje50BjZAc17ZYGu6yMacWQI.png';
 
-import desketThumb from '@src/assets/portfolio/dHVrzTH29J3vKWzQypUFj6YZqY.png';
+import desketThumb from '@src/assets/portfolio/hr5oFrhx5VJDRasoI5D5O1HSY.jpg';
 import desketCover from '@src/assets/portfolio/VQsoB8I8LqKkmr5EYyvAl2KXQw.png';
 import desketUi1 from '@src/assets/portfolio/hiopx3HSrcNRWFyYgvWFOvjEkw.webp';
 import desketUi2 from '@src/assets/portfolio/QGUsHFVP6Pvxyz9KaduUDd6ZK8.webp';
@@ -73,6 +75,7 @@ export interface CaseStudyItem {
   tools: string;
   team: string;
   liveUrl?: string;
+  liveLabel?: string;
   cardBg: string;
   thumbnail: ImageMetadata;
   thumbnailAlt: string;
@@ -131,6 +134,216 @@ export type WorkEntry = CaseStudyItem | ShowcaseItem;
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     kind: 'case-study',
+    slug: 'lunio-taiwan-ecommerce',
+    shortTitle: 'Lunio Taiwan',
+    title: 'Lunio Taiwan – E-Commerce Sleep Platform (lunio.com.tw)',
+    summary:
+      "End-to-end UX/UI design in Figma and web platform development with WordPress and Next.js in collaboration with the dev team for Lunio's flagship Taiwan mattress e-commerce store.",
+    category: 'E-Commerce / UX/UI & Web Dev',
+    year: '2024 – Present',
+    role: 'UX/UI Designer & Web Developer',
+    duration: '2024 – Present',
+    tools: 'Figma, WordPress, Next.js',
+    team: 'Design & Dev Team',
+    liveUrl: 'https://lunio.com.tw/',
+    liveLabel: 'Visit lunio.com.tw',
+    cardBg: '#faf9f5',
+    thumbnail: lunioThumb,
+    thumbnailAlt: 'Lunio Taiwan E-Commerce Website (lunio.com.tw)',
+    coverImage: lunioThumb,
+    coverAlt: 'Lunio Taiwan E-Commerce Sleep Platform storefront',
+    overview:
+      "Designed the UX/UI system in Figma and collaborated closely with the engineering team to develop lunio.com.tw — Lunio's flagship Taiwan e-commerce platform for natural latex mattresses and sleep products, built with WordPress and Next.js.",
+    problemStatement:
+      "Scaling Lunio into the Taiwan market required a localized, high-converting e-commerce experience that communicates product technology clearly while maintaining fast frontend performance and flexible content management.",
+    problemBullets: [
+      "Communicating multi-layer natural latex mattress technology clearly to Taiwan online shoppers",
+      "Maintaining fast mobile storefront performance during high-traffic seasonal campaigns (Double 11, CNY)",
+      "Aligning Figma component libraries directly with WordPress CMS and Next.js frontend engineering",
+    ],
+    researchIntro:
+      "Audited Taiwan sleep e-commerce buying journeys, showroom booking friction, and product comparison behaviors across desktop and mobile shoppers.",
+    researchStats: [
+      { value: '2x', label: 'Faster Campaign Launches' },
+      { value: '100%', label: 'Responsive Grid Parity' },
+      { value: 'TW', label: 'Localized Flagship Store' },
+    ],
+    keyFindings: [
+      "Shoppers compare mattress firmness, cooling layers, and trial warranties before entering checkout",
+      "Sticky promotional banners and clear bundle value callouts lift add-to-cart rates on mobile",
+      "Reusable Figma section modules cut developer handoff time across weekly campaign pages",
+    ],
+    ideation: [
+      "Architected a modular Figma Design System tailored for Traditional Chinese typography, pricing badges, and mattress comparison matrices.",
+      "Co-engineered WordPress CMS content blocks paired with modern Next.js frontend components for smooth storefront rendering.",
+    ],
+    userFlowIntro:
+      "Streamlined discovery-to-purchase paths across mattresses, sleep bundles, pillows, bedding, and Taiwan showroom booking.",
+    userFlowSteps: [
+      "Campaign hero & quick category entry (Mattresses, Value Bundles, Pillows, Showrooms)",
+      "Interactive product specification, layer breakdown, and transparent size/price selection",
+      "Frictionless cart summary, promotional coupon application, and Taiwan checkout",
+    ],
+    wireframingIntro:
+      "Structured mobile-first product landing pages and comparison sections engineered for rapid seasonal campaign updates.",
+    wireframingCallout:
+      "Modular section templates enabled design and engineering teams to ship major promotional campaigns in days instead of weeks.",
+    visualDesignIntro:
+      "Created a modular Figma Design System with responsive product showcases, comparison sections, and conversion-focused layouts designed for seamless developer handoff.",
+    paletteImage: sharedPalette,
+    typographyImage: sharedTypo,
+    uiScreens: [lunioThumb, luniolifeThumb],
+    prototypingIntro:
+      "Validated interactive Figma prototypes and staging Next.js/WordPress builds across iOS, Android, and desktop viewports with the engineering and marketing teams.",
+    prototypingStats: [
+      { value: 'Live', label: 'Production Storefront' },
+      { value: 'Figma', label: 'Unified Design System' },
+      { value: 'Next.js', label: 'Modern Frontend Stack' },
+    ],
+    iterations: [
+      {
+        title: 'Iteration 1: Traditional Chinese Typography & Visual Hierarchy',
+        detail: 'Calibrated line-heights, badge spacing, and comparison tables for crisp Traditional Chinese readability on mobile screens.',
+      },
+      {
+        title: 'Iteration 2: Campaign-Ready Modular Blocks',
+        detail: 'Standardized promotional header bars, bundle cards, and product callouts between Figma variables and WordPress/Next.js components.',
+      },
+    ],
+    finalDesignIntro:
+      "Launched and continuously iterated on https://lunio.com.tw/ with the dev team, combining WordPress CMS/e-commerce capabilities with modern Next.js frontend architecture.",
+    finalFeatures: [
+      "Flagship Taiwan e-commerce storefront live at lunio.com.tw",
+      "Modular Figma Design System synced directly with engineering components",
+      "Conversion-focused product showcases, layer comparisons, and bundle builders",
+      "High-performance WordPress + Next.js hybrid commerce architecture",
+    ],
+    showcaseMockups: [lunioThumb, luniolifeThumb],
+    impactStats: [
+      { value: 'Live', label: 'lunio.com.tw Production' },
+      { value: '2024+', label: 'Continuous Iteration' },
+      { value: 'Full', label: 'Design-to-Dev Pipeline' },
+    ],
+    impactSummary:
+      "Streamlined the Figma-to-WordPress/Next.js workflow with the dev team, supporting faster campaign rollouts and a cohesive multi-device shopping experience in Taiwan.",
+    testimonialQuote:
+      "A cohesive design system and clean engineering handoff made our Taiwan storefront fast to iterate and effortless to scale across campaigns.",
+    lessonsLearned: [
+      "Designing with real Traditional Chinese copy early prevents layout breaks during engineering handoff",
+      "Component-level alignment between Figma and WordPress/Next.js dramatically accelerates campaign velocity",
+    ],
+    nextSteps: [
+      "Expand interactive mattress quiz and personalized sleep recommendations",
+      "Continue conversion optimization across seasonal Taiwan e-commerce campaigns",
+    ],
+  },
+  {
+    kind: 'case-study',
+    slug: 'luniolife-taiwan-ecommerce',
+    shortTitle: 'Lunio Life Taiwan',
+    title: 'Lunio Life Taiwan – Home SPA E-Commerce Platform (luniolife.com.tw)',
+    summary:
+      "UX/UI design system in Figma and full-stack e-commerce web development using WordPress and Next.js with the engineering team for Lunio Life's home SPA massager brand in Taiwan.",
+    category: 'Home SPA / E-Commerce',
+    year: '2024 – Present',
+    role: 'UX/UI Designer & Web Developer',
+    duration: '2024 – Present',
+    tools: 'Figma, WordPress, Next.js',
+    team: 'Design & Dev Team',
+    liveUrl: 'https://www.luniolife.com.tw/',
+    liveLabel: 'Visit luniolife.com.tw',
+    cardBg: '#faf9f5',
+    thumbnail: luniolifeThumb,
+    thumbnailAlt: 'Lunio Life Taiwan Home SPA Website (luniolife.com.tw)',
+    coverImage: luniolifeThumb,
+    coverAlt: 'Lunio Life Taiwan Home SPA E-Commerce Platform storefront',
+    overview:
+      "Designed the UX/UI system in Figma and partnered with the dev team to build luniolife.com.tw — an aesthetic home SPA massager e-commerce store in Taiwan powered by WordPress and Next.js.",
+    problemStatement:
+      "Lunio Life needed a refined, lifestyle-forward e-commerce storefront that conveys SPA-grade relaxation and modern aesthetics while delivering fast mobile shopping performance and seamless backend product management.",
+    problemBullets: [
+      "Elevating home massage devices (Boots, Calf Massager, Neck Massager) into an aspirational Home SPA lifestyle brand",
+      "Showcasing ergonomic product mechanics and benefits clearly on small mobile screens",
+      "Empowering rapid marketing campaigns with reusable WordPress + Next.js storefront sections",
+    ],
+    researchIntro:
+      "Studied wellness and home SPA consumer expectations in Taiwan to balance tactile editorial storytelling with clear e-commerce purchase confidence.",
+    researchStats: [
+      { value: 'SPA', label: 'Wellness Brand System' },
+      { value: '100%', label: 'Mobile-First Commerce' },
+      { value: 'Live', label: 'luniolife.com.tw' },
+    ],
+    keyFindings: [
+      "Warm lifestyle photography paired with clear feature callouts builds instant trust for wellness hardware",
+      "Concise benefit highlights and 3D-style product visuals outperform dense technical tables on mobile",
+      "Shared component tokens across Lunio brands reduce engineering maintenance overhead",
+    ],
+    ideation: [
+      "Developed a serene, wellness-inspired visual language pairing warm editorial surfaces with crisp product storytelling.",
+      "Collaborated closely with engineers to translate Figma layouts into responsive WordPress and Next.js modules.",
+    ],
+    userFlowIntro:
+      "Crafted a calm, high-converting storefront journey from editorial discovery to quick checkout.",
+    userFlowSteps: [
+      "Editorial lifestyle hero introducing the Home SPA product collection",
+      "Visual feature breakdown with ergonomic highlights, motion visuals, and customer reassurance",
+      "Streamlined variant selection and mobile-friendly checkout flow",
+    ],
+    wireframingIntro:
+      "Designed responsive component grids tailored for visual storytelling, product comparisons, and seasonal promotional launches.",
+    wireframingCallout:
+      "Reusable Figma UI kits synced directly with WordPress/Next.js modules cut campaign turnaround time significantly.",
+    visualDesignIntro:
+      "Crafted a clean, wellness-inspired UI kit and component system in Figma with warm lifestyle visual storytelling, clear product feature breakdowns, and developer-ready responsive specs.",
+    paletteImage: sharedPalette,
+    typographyImage: sharedTypo,
+    uiScreens: [luniolifeThumb, lunioThumb],
+    prototypingIntro:
+      "Reviewed interactive prototypes and live staging deployments alongside engineering and marketing stakeholders prior to launch.",
+    prototypingStats: [
+      { value: 'Live', label: 'Production Storefront' },
+      { value: 'Figma', label: 'Reusable UI Kit' },
+      { value: 'Next.js', label: 'Fast Web Delivery' },
+    ],
+    iterations: [
+      {
+        title: 'Iteration 1: Lifestyle-First Product Cards',
+        detail: 'Balanced clean hardware photography with warm Home SPA visual cues to elevate brand perception.',
+      },
+      {
+        title: 'Iteration 2: Mobile Product Feature Scannability',
+        detail: 'Refined spacing, iconography, and sticky CTA placement for smooth one-handed mobile browsing.',
+      },
+    ],
+    finalDesignIntro:
+      "Built and shipped https://www.luniolife.com.tw/ collaboratively with the engineering team using WordPress for commerce/content workflows and Next.js for modern frontend delivery.",
+    finalFeatures: [
+      "Production Home SPA e-commerce platform live at luniolife.com.tw",
+      "Wellness-inspired Figma UI kit and responsive component system",
+      "Warm lifestyle visual storytelling & 3D-style product showcase layouts",
+      "Collaborative WordPress + Next.js storefront architecture",
+    ],
+    showcaseMockups: [luniolifeThumb, lunioThumb],
+    impactStats: [
+      { value: 'Live', label: 'luniolife.com.tw' },
+      { value: '2024+', label: 'Active Storefront' },
+      { value: 'Full', label: 'UX/UI + Web Dev' },
+    ],
+    impactSummary:
+      "Delivered a cohesive brand and shopping experience across desktop and mobile, empowering fast marketing campaigns through reusable Figma components and WordPress/Next.js architecture.",
+    testimonialQuote:
+      "The storefront captures the calm, premium Home SPA feeling while staying fast and easy for our team to update.",
+    lessonsLearned: [
+      "Lifestyle hardware converts best when sensory storytelling and clear specifications sit side by side",
+      "Shared design tokens across sister brands keep multi-storefront engineering clean and predictable",
+    ],
+    nextSteps: [
+      "Roll out interactive product comparison modules for new Home SPA releases",
+      "Integrate richer motion graphics and 3D product previews on landing pages",
+    ],
+  },
+  {
+    kind: 'case-study',
     slug: 'gofit-app',
     shortTitle: 'Gofit',
     title: 'Gofit App – Gamified Workout & Health Tech Application',
@@ -142,7 +355,8 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     duration: '2024',
     tools: 'Figma, Maze, User Research',
     team: 'Individual Thesis Research & Design',
-    liveUrl: 'https://gofitrunnow.com',
+    liveUrl: 'https://gofitrunnow.com/',
+    liveLabel: 'Visit gofitrunnow.com',
     cardBg: '#efeee6',
     thumbnail: gofitThumb,
     thumbnailAlt: 'Gofit App – Gamified Workout & Health Tech Application mockup',
@@ -626,6 +840,8 @@ export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = [
     gallery: [nomadGallery1, nomadGallery2, nomadGallery3, nomadGallery4],
   },
 ];
+
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = CASE_STUDIES.slice(0, 4);
 
 export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE];
 

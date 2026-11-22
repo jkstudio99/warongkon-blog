@@ -1,193 +1,94 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import BaseLayout from "@src/layouts/BaseLayout.astro";
 import ContactSection from "@src/components/portfolio/ContactSection.astro";
+import WaveGradientHero from "@src/components/islands/WaveGradientHero";
+import WorksGridInteractive, { type WorksGridCardItem } from "@src/components/islands/WorksGridInteractive";
 import { ALL_WORKS, CASE_STUDIES, MULTIDISCIPLINARY_SHOWCASE } from "@src/data/works";
+import waveFallbackImg from "@src/assets/portfolio/noxsEIoC9E7QRrQcSBwa0gHRVU.png";
 
 const title = "Selected Works & Case Studies | Warongkon Fukthongyoo";
 const description =
-	"Explore UX/UI case studies, full-stack web platforms, and multidisciplinary design work by Warongkon Fukthongyoo — including Gofit App, DropStock, Umind, Desket & TicketWise, Pulse Festival, Liceria & Co, and Nomad.";
+  "Explore UX/UI case studies, full-stack web platforms, and multidisciplinary design work by Warongkon Fukthongyoo — including Lunio Taiwan, Lunio Life, Gofit App, DropStock, Umind, Desket & TicketWise, Pulse Festival, Liceria & Co, and Nomad.";
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/works/`;
 
+const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
+  getImage({ src: waveFallbackImg, format: "webp", width: 1440, quality: 92 }),
+  Promise.all(
+    CASE_STUDIES.map(async (study): Promise<WorksGridCardItem> => {
+      const opt = await getImage({ src: study.thumbnail, format: "webp", width: 840, quality: 92 });
+      return {
+        slug: study.slug,
+        title: study.title,
+        summary: study.summary,
+        thumbnailSrc: opt.src,
+        thumbnailAlt: study.thumbnailAlt,
+        liveUrl: study.liveUrl,
+        liveLabel: study.liveLabel,
+        ctaLabel: "View Case Study",
+      };
+    })
+  ),
+  Promise.all(
+    MULTIDISCIPLINARY_SHOWCASE.map(async (item): Promise<WorksGridCardItem> => {
+      const opt = await getImage({ src: item.thumbnail, format: "webp", width: 840, quality: 92 });
+      return {
+        slug: item.slug,
+        title: item.title,
+        summary: item.summary,
+        thumbnailSrc: opt.src,
+        thumbnailAlt: item.thumbnailAlt,
+        ctaLabel: "View Project",
+      };
+    })
+  ),
+]);
+
 const collectionSchema = {
-	"@type": "CollectionPage",
-	"@id": `${canonicalUrl}#collection`,
-	url: canonicalUrl,
-	name: title,
-	description,
-	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
-	about: { "@id": "https://warongkon-blog.vercel.app/#person" },
-	inLanguage: "th-TH",
-	mainEntity: {
-		"@type": "ItemList",
-		itemListElement: ALL_WORKS.map((work, idx) => ({
-			"@type": "ListItem",
-			position: idx + 1,
-			url: `${siteOrigin}/works/${work.slug}/`,
-			name: work.title,
-		})),
-	},
+  "@type": "CollectionPage",
+  "@id": `${canonicalUrl}#collection`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { "@id": "https://warongkon.dev/#website" },
+  about: { "@id": "https://warongkon.dev/#person" },
+  inLanguage: "th-TH",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: ALL_WORKS.map((work, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${siteOrigin}/works/${work.slug}/`,
+      name: work.title,
+    })),
+  },
 };
 
 const breadcrumbSchema = {
-	"@type": "BreadcrumbList",
-	"@id": `${canonicalUrl}#breadcrumb`,
-	itemListElement: [
-		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
-		{ "@type": "ListItem", position: 2, name: "Works", item: canonicalUrl },
-	],
+  "@type": "BreadcrumbList",
+  "@id": `${canonicalUrl}#breadcrumb`,
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+    { "@type": "ListItem", position: 2, name: "Works", item: canonicalUrl },
+  ],
 };
 ---
 
 <BaseLayout title={title} description={description} schema={[collectionSchema, breadcrumbSchema]}>
-	<div class="w-full bg-[#faf9f5]">
-		<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-14 sm:px-6 md:px-10 xl:px-16">
-			<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
-				<ol class="flex flex-wrap items-center gap-2">
-					<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
-					<li aria-hidden="true">/</li>
-					<li class="font-medium text-[#1a1c1c]" aria-current="page">Works</li>
-				</ol>
-			</nav>
-
-			<header class="max-w-[780px]">
-				<p class="framer-eyebrow">Portfolio</p>
-				<h1 class="framer-h1 mt-3 text-[#1a1c1c]">
-					Selected Works &amp; Case Studies
-				</h1>
-				<p class="mt-4 text-[17px] leading-[1.65] text-[#454747]">
-					{description}
-				</p>
-			</header>
-
-			<!-- Case Studies Section -->
-			<section aria-label="All Case Studies" class="mt-14">
-				<div class="flex items-end justify-between border-b border-[#c6c6c6] pb-4">
-					<h2 class="framer-h2 text-[28px] sm:text-[34px] text-[#1a1c1c]">All Case Studies</h2>
-					<span class="font-mono text-xs text-[#5d5f5f]">{CASE_STUDIES.length} Projects</span>
-				</div>
-
-				<div class="mt-8 grid grid-cols-1 gap-7 md:grid-cols-2">
-					{
-						CASE_STUDIES.map((study) => (
-							<article class="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#c6c6c6] bg-[#faf9f5] p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1a1c1c]">
-								<div>
-									<a
-										href={`/works/${study.slug}/`}
-										class="block overflow-hidden rounded-xl"
-										style={`background-color: ${study.cardBg}`}
-									>
-										<Image
-											src={study.thumbnail}
-											alt={study.thumbnailAlt}
-											width={760}
-											height={520}
-											class="h-[260px] sm:h-[310px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-										/>
-									</a>
-
-									<div class="mt-5 flex flex-wrap items-center gap-2">
-										<span class="rounded-full bg-[#efeee6] px-3 py-1 text-[11px] font-medium text-[#454747]">
-											{study.category}
-										</span>
-										<span class="rounded-full bg-[#efeee6] px-3 py-1 font-mono text-[11px] font-medium text-[#454747]">
-											{study.year}
-										</span>
-									</div>
-
-									<h3 class="mt-3 font-serif text-[22px] font-medium leading-[1.3] tracking-[-0.02em] text-[#1a1c1c]">
-										<a
-											href={`/works/${study.slug}/`}
-											class="no-underline text-inherit transition-colors group-hover:text-[#ea6c11]"
-										>
-											{study.title}
-										</a>
-									</h3>
-
-									<p class="mt-2.5 text-[15px] leading-[1.6] text-[#5d5f5f]">
-										{study.summary}
-									</p>
-								</div>
-
-								<div class="mt-6 flex items-center justify-between border-t border-[#e2e2e2] pt-4">
-									<span class="font-mono text-[11px] text-[#909191]">{study.tools}</span>
-									<a
-										href={`/works/${study.slug}/`}
-										class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1c1c] no-underline group-hover:text-[#ea6c11]"
-									>
-										<span>View Case Study</span>
-										<span aria-hidden="true">↗</span>
-									</a>
-								</div>
-							</article>
-						))
-					}
-				</div>
-			</section>
-
-			<!-- Multidisciplinary Showcase Section -->
-			<section aria-label="Multidisciplinary Showcase" class="mt-20">
-				<div class="flex items-end justify-between border-b border-[#c6c6c6] pb-4">
-					<h2 class="framer-h2 text-[28px] sm:text-[34px] text-[#1a1c1c]">Multidisciplinary Showcase</h2>
-					<span class="font-mono text-xs text-[#5d5f5f]">{MULTIDISCIPLINARY_SHOWCASE.length} Works</span>
-				</div>
-
-				<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-					{
-						MULTIDISCIPLINARY_SHOWCASE.map((item) => (
-							<article class="group flex flex-col justify-between rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c6c6c6]">
-								<div>
-									<a href={`/works/${item.slug}/`} class="block overflow-hidden rounded-xl bg-[#efeee6]">
-										<Image
-											src={item.thumbnail}
-											alt={item.thumbnailAlt}
-											width={560}
-											height={400}
-											class="h-[220px] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-										/>
-									</a>
-
-									<div class="mt-4 flex flex-wrap items-center gap-2">
-										<span class="rounded-full bg-[#faf9f5] px-2.5 py-0.5 text-[11px] font-medium text-[#454747]">
-											{item.category}
-										</span>
-										<span class="rounded-full bg-[#faf9f5] px-2.5 py-0.5 font-mono text-[11px] text-[#454747]">
-											{item.year}
-										</span>
-									</div>
-
-									<h3 class="mt-3 font-serif text-[20px] font-medium leading-[1.35] text-[#1a1c1c]">
-										<a
-											href={`/works/${item.slug}/`}
-											class="no-underline text-inherit transition-colors group-hover:text-[#ea6c11]"
-										>
-											{item.title}
-										</a>
-									</h3>
-
-									<p class="mt-2 text-[14px] leading-[1.6] text-[#5d5f5f]">
-										{item.summary}
-									</p>
-								</div>
-
-								<div class="mt-5 border-t border-[#e2e2e2] pt-3.5">
-									<a
-										href={`/works/${item.slug}/`}
-										class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1a1c1c] no-underline group-hover:text-[#ea6c11]"
-									>
-										<span>Explore Showcase</span>
-										<span aria-hidden="true">↗</span>
-									</a>
-								</div>
-							</article>
-						))
-					}
-				</div>
-			</section>
-		</div>
-
-		<ContactSection />
-	</div>
+  <div class="bg-[#faf9f5] text-[#1a1c1c]">
+    <WaveGradientHero
+      client:load
+      title="All Case Studies"
+      subtitle="Research to Design"
+      fallbackImageSrc={waveFallbackOpt.src}
+    />
+    <WorksGridInteractive
+      client:visible
+      caseStudies={resolvedStudies}
+      showcaseItems={resolvedShowcase}
+    />
+    <ContactSection />
+  </div>
 </BaseLayout>

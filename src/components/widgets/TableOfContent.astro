@@ -1,6 +1,7 @@
 ---
 const { headings, maxLevel = 3 } = Astro.props;
 const toc = buildToc(headings);
+
 function buildToc(headings: any) {
 	const _toc: any = [];
 	const parentHeadings = new Map();
@@ -9,26 +10,29 @@ function buildToc(headings: any) {
 		parentHeadings.set(heading.depth, heading);
 		if (heading.depth === 2) {
 			_toc.push(heading);
-		} else {
-			if (maxLevel > 2) {
-				parentHeadings.get(heading.depth - 1)?.subheadings?.push(heading);
-			}
+		} else if (maxLevel > 2) {
+			parentHeadings.get(heading.depth - 1)?.subheadings?.push(heading);
 		}
 	});
 	return _toc;
 }
 ---
 
-<nav class="toc sticky top-20 rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-5" aria-label="Table of contents">
-	<h2 class="mb-3 font-mono text-[11px] font-bold uppercase tracking-[1.5px] text-[#5d5f5f]">
-		On This Page
-	</h2>
-	<ul class="toc-list max-h-[calc(100vh-140px)] overflow-auto text-[0.92rem] leading-6 text-[#454747]">
+<nav class="toc" aria-label="Table of contents">
+	<div class="mb-3.5 flex items-center justify-between gap-2">
+		<h2 class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+			On This Page
+		</h2>
+		<span class="font-mono text-[10px] uppercase tracking-[1.2px] text-[#7c7c79]">
+			{toc.length} sections
+		</span>
+	</div>
+	<ul class="toc-list max-h-[42vh] overflow-y-auto border-l border-[#e2e2e2] text-[0.9rem] leading-[1.5] text-[#454747]">
 		{
 			toc.map((heading: any) => (
 				<li>
 					<a
-						class="block border-l-2 border-transparent px-3 py-1.5 font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#ea6c11]"
+						class="-ml-px block border-l-2 border-transparent py-1.5 pl-3.5 pr-2 font-thai font-medium text-[#1a1c1c] no-underline transition-colors duration-150 hover:border-[#ea6c11] hover:text-[#ea6c11]"
 						href={"#" + heading.slug}
 					>
 						{heading.text}
@@ -38,7 +42,7 @@ function buildToc(headings: any) {
 							{heading.subheadings.map((subheading: any) => (
 								<li>
 									<a
-										class="block border-l-2 border-transparent py-1.5 pl-6 pr-3 text-[0.88rem] text-[#5d5f5f] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#ea6c11]"
+										class="-ml-px block border-l-2 border-transparent py-1 pl-6 pr-2 font-thai text-[0.84rem] text-[#5d5f5f] no-underline transition-colors duration-150 hover:border-[#ea6c11] hover:text-[#ea6c11]"
 										href={"#" + subheading.slug}
 									>
 										{subheading.text}
@@ -52,6 +56,7 @@ function buildToc(headings: any) {
 		}
 	</ul>
 </nav>
+
 <style>
 	.toc-list::-webkit-scrollbar {
 		width: 4px;
@@ -61,6 +66,6 @@ function buildToc(headings: any) {
 	}
 	.toc-list::-webkit-scrollbar-thumb {
 		background: #c6c6c6;
-		border-radius: 5px;
+		border-radius: 4px;
 	}
 </style>

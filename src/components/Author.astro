@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import Ava from "@src/assets/img/ava.jpg";
+import Ava from "@src/assets/portfolio/profile2.png";
+import { SITE_AUTHOR } from "@src/consts";
 
 type PicSize = "sm" | "md" | "lg";
 interface Props {
@@ -19,17 +20,17 @@ const { picSize } = Astro.props;
 			{ "w-[96px] h-[96px]": picSize === "lg" },
 		]}
 	>
-		<Image src={Ava} width={96} height={96} alt="Warongkon Fukthongyoo" class="h-full w-full object-cover object-top" />
+		<Image src={Ava} width={192} height={192} quality={95} alt={SITE_AUTHOR.name} class="h-full w-full object-cover object-top" />
 	</a>
 	<div>
 		<a
 			href="/about/"
 			class="block font-serif text-[1.08rem] font-medium text-[#1a1c1c] no-underline transition-colors hover:text-[#ea6c11]"
 		>
-			Warongkon Fukthongyoo
+			{SITE_AUTHOR.name}
 		</a>
 		<small class="mt-0.5 block text-[0.88rem] text-[#5d5f5f]">
-			Senior Digital Designer &amp; Software Developer
+			{SITE_AUTHOR.jobTitle} · {SITE_AUTHOR.location}
 		</small>
 	</div>
 </div>

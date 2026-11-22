@@ -1,49 +1,106 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import { existsSync } from "node:fs";
 import { HERO_DATA, PORTFOLIO_ASSETS } from "@src/data/portfolio";
 import HeroTypingWord from "@src/components/islands/HeroTypingWord.tsx";
+import HeroPixelReveal from "@src/components/islands/HeroPixelReveal.tsx";
 import FramerButton from "./FramerButton.astro";
+
 const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.url)) ? "/resume.pdf" : HERO_DATA.ctaHref;
+
+const [img960, img1254] = await Promise.all([
+  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 960, format: "webp", quality: 98 }),
+  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 1254, format: "webp", quality: 98 }),
+]);
+const srcSet = `${img960.src} 960w, ${img1254.src} 1254w`;
 ---
-<section aria-label="Introduction" class="portfolio-hero">
-  <div class="hero-copy"><div class="hero-text">
-    <div><p class="hero-role">{HERO_DATA.roleLabel}</p>
-      <h1 class="hero-headline">{HERO_DATA.headlinePrefix}<br />{HERO_DATA.headlineSecondLine}<br /><HeroTypingWord client:load words={HERO_DATA.typingWords} /></h1>
+<section aria-label="Introduction" class="w-full bg-[#faf9f5]">
+  <div class="portfolio-hero mx-auto max-w-[1440px]">
+    <div class="hero-copy">
+      <div class="hero-text">
+        <div>
+          <p class="hero-role" data-gsap-hero-text>{HERO_DATA.roleLabel}</p>
+          <h1 class="hero-headline" data-gsap-hero-text>
+            {HERO_DATA.headlinePrefix}<br />{HERO_DATA.headlineSecondLine}<span class="block h-[1.2em] leading-[1.2] overflow-hidden whitespace-nowrap" style="contain: layout style;"><HeroTypingWord client:load words={HERO_DATA.typingWords} /></span>
+          </h1>
+        </div>
+        <p class="hero-bio" data-gsap-hero-text>{HERO_DATA.bio}</p>
+        <div data-gsap-hero-text><FramerButton href={resumeHref} target="_blank" rel="noopener noreferrer">{HERO_DATA.ctaLabel}</FramerButton></div>
+      </div>
     </div>
-    <p class="hero-bio">{HERO_DATA.bio}</p>
-    <div><FramerButton href={resumeHref}>{HERO_DATA.ctaLabel}</FramerButton></div>
-  </div></div>
-  <div class="hero-visual">
-    <div class="hero-portrait"><Image src={PORTFOLIO_ASSETS.portrait} alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer and Software Developer" widths={[390, 640, 960]} sizes="(max-width: 809px) 50vw, calc(50vw - 245px)" width={640} height={810} loading="eager" fetchpriority="high" /></div>
-    <div class="hero-metrics" aria-label="Professional experience">
-      {HERO_DATA.metrics.map(metric => (<div class="hero-metric"><p class="hero-metric-number">{metric.value}<span>{metric.suffix}</span></p><p class="hero-metric-label">{metric.label}</p></div>))}
+    <div class="hero-visual">
+      <div class="hero-portrait">
+        <HeroPixelReveal
+          client:load
+          src={img1254.src}
+          srcSet={srcSet}
+          sizes="(max-width: 809px) 680px, 760px"
+          alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer"
+          width={1254}
+          height={1254}
+        />
+      </div>
+      <div class="hero-metrics" aria-label="Professional experience">
+        {HERO_DATA.metrics.map((metric) => (
+          <div class="hero-metric" data-gsap-hero-metric>
+            <p class="hero-metric-number">{metric.value}<span>{metric.suffix}</span></p>
+            <p class="hero-metric-label">{metric.label}</p>
+          </div>
+        ))}
+      </div>
     </div>
+    <div class="hero-glow" aria-hidden="true"></div>
   </div>
-  <div class="hero-glow" aria-hidden="true"></div>
 </section>
 <style>
-  .portfolio-hero { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:90svh; margin-top:-60px; border:1px solid #c6c6c6; border-top:0; }
+  .portfolio-hero { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:90svh; margin-top:-60px; border:1px solid #c6c6c6; border-top:0; overflow:hidden; }
   .hero-copy { position:relative; z-index:1; display:flex; align-items:center; padding:60px 32px 0 64px; }
   .hero-text { width:100%; display:flex; flex-direction:column; gap:20px; position:relative; z-index:1; }
-  .hero-role { font:500 24px/1.3 'Merriweather', 'Sarabun', serif; letter-spacing:-.02em; color:#5d5f5f; margin-bottom:12px; }
-  .hero-headline { font:500 60px/1.2 'Merriweather', 'Sarabun', serif; letter-spacing:-.04em; }
+  .hero-role { font:500 24px/1.3 "Merriweather", "Sarabun", serif; letter-spacing:-.02em; color:#5d5f5f; margin-bottom:12px; }
+  .hero-headline { font:500 60px/1.2 "Merriweather", "Sarabun", serif; letter-spacing:-.04em; color:#1a1c1c; }
   .hero-bio { font-size:18px; line-height:1.5; color:#454747; max-width:490px; }
   .hero-visual { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) 245px; min-width:0; overflow:hidden; }
-  .hero-portrait { position:relative; min-width:0; min-height:100%; }
-  .hero-portrait img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:center top; }
+  .hero-portrait { position:relative; min-width:0; min-height:100%; border-left:1px solid #c6c6c6; }
   .hero-metrics { padding-top:60px; display:flex; flex-direction:column; }
   .hero-metric { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:32px; border-left:1px solid #c6c6c6; }
   .hero-metric + .hero-metric { border-top:1px solid #c6c6c6; }
-  .hero-metric-number { font-size:48px; line-height:1.2; letter-spacing:-.04em; }
+  .hero-metric-number { font-size:48px; line-height:1.2; letter-spacing:-.04em; color:#1a1c1c; }
   .hero-metric-number span { color:#ea6c11; }
   .hero-metric-label { font-size:12px; letter-spacing:.16em; font-weight:600; color:#454747; }
-  .hero-glow { pointer-events:none; position:absolute; inset:auto 0 0; z-index:0; height:100px; background:radial-gradient(ellipse at 48% 100%,#c9ffbf99,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffd7dbaa,transparent 50%),radial-gradient(ellipse at 0 100%,#ffd7dbaa,transparent 50%); }
+  /* Exact Framer bottom pastel gradient overlay washing over portrait & metrics */
+  .hero-glow {
+    pointer-events:none;
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:3;
+    height:220px;
+    opacity:0.5;
+    background-image:
+      radial-gradient(64% 48% at 5% 100%, rgb(255, 218, 213) 0%, rgba(0, 0, 0, 0) 70%),
+      radial-gradient(52% 44% at 24% 100%, rgb(218, 226, 255) 0%, rgba(0, 0, 0, 0) 70%),
+      radial-gradient(40% 52% at 44% 90%, rgb(184, 255, 181) 0%, rgba(0, 0, 0, 0) 70%),
+      radial-gradient(56% 40% at 63% 100%, rgb(255, 182, 144) 0%, rgba(0, 0, 0, 0) 70%),
+      radial-gradient(40% 48% at 80% 95%, rgb(255, 215, 240) 0%, rgba(0, 0, 0, 0) 70%),
+      radial-gradient(48% 44% at 98% 100%, rgb(225, 224, 255) 0%, rgba(0, 0, 0, 0) 70%);
+  }
+  /* Exact Framer tablet layout (810px - 1199px): portrait stacks above 3-col horizontal metrics */
   @media (min-width:810px) and (max-width:1199px) {
-    .hero-copy { padding-left:32px; }
-    .hero-headline { font-size:52px; }
-    .hero-visual { grid-template-columns:minmax(0,1fr) 160px; }
-    .hero-metric { padding:16px; }
+    .portfolio-hero { min-height:0; height:auto; }
+    .hero-copy { padding:120px 32px 64px 48px; align-items:center; }
+    .hero-role { font-size:20px; }
+    .hero-headline { font-size:50px; }
+    .hero-bio { font-size:16px; max-width:100%; }
+    .hero-visual { display:flex; flex-direction:column; overflow:hidden; }
+    .hero-portrait { flex:1; min-height:420px; border-left:1px solid #c6c6c6; }
+    .hero-metrics { padding-top:0; display:grid; grid-template-columns:repeat(3, 1fr); height:148px; border-top:1px solid #c6c6c6; border-left:1px solid #c6c6c6; }
+    .hero-metric { padding:16px 10px; border-left:1px solid #c6c6c6; }
+    .hero-metric:first-child { border-left:0; }
+    .hero-metric + .hero-metric { border-top:0; }
+    .hero-metric-number { font-size:38px; }
+    .hero-metric-label { font-size:10px; letter-spacing:.14em; text-align:center; }
+    .hero-glow { height:103px; }
   }
   @media (max-width:809px) {
     .portfolio-hero { display:flex; flex-direction:column; min-height:0; }
@@ -52,6 +109,7 @@ const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.
     .hero-headline { font-size:44px; }
     .hero-bio { font-size:16px; }
     .hero-visual { grid-template-columns:1fr 1fr; height:336px; border-top:1px solid #c6c6c6; overflow:hidden; }
+    .hero-portrait { border-left:0; }
     .hero-metrics { padding-top:0; }
     .hero-metric { padding:16px; }
     .hero-metric-number { font-size:32px; }

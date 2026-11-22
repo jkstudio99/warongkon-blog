@@ -4,7 +4,7 @@ import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_AUTHOR } from "../cons
 import { ALL_WORKS } from "../data/works";
 
 export const GET: APIRoute = async ({ site }) => {
-	const siteOrigin = (site ? site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+	const siteOrigin = (site ? site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 	const posts = (await getCollection("blog")).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
@@ -28,7 +28,9 @@ export const GET: APIRoute = async ({ site }) => {
 		"## Author (E-E-A-T Entity)",
 		`- **Name**: ${SITE_AUTHOR.name} (warongkon / ${SITE_AUTHOR.alternateName})`,
 		`- **Known As**: Warongkon Fukthongyoo, warongkon, วรงค์กรณ์ ฟักทองอยู่, วรงค์กร ฟักทองอยู่`,
-		`- **Role**: Senior Digital Designer & ${SITE_AUTHOR.jobTitle}`,
+		`- **Role**: ${SITE_AUTHOR.jobTitle}
+		- **Location**: ${SITE_AUTHOR.location}
+		- **Contact**: ${SITE_AUTHOR.email} | ${SITE_AUTHOR.phone}`,
 		`- **Expertise**: ${SITE_AUTHOR.knowsAbout.join(", ")}`,
 		`- **About URL**: ${SITE_AUTHOR.url}`,
 		`- **GitHub**: ${SITE_AUTHOR.github}`,

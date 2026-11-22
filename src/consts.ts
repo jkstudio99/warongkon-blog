@@ -1,11 +1,11 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Warongkon Blog';
+export const SITE_TITLE = 'Warongkon';
 export const SITE_TAGLINE =
-	'บล็อกเทคโนโลยี AI, Software Engineering, .NET, C# และ Architecture โดย Warongkon Fukthongyoo (warongkon)';
+	'Senior Digital Designer — UX/UI Design, Web Development, AI Visual Content & Tech Blog';
 export const SITE_DESCRIPTION =
-	'Warongkon Blog — แหล่งรวมบทความ ข่าวสาร AI ระดับโลก, Software Engineering, System Design, C#, ASP.NET Core, TypeScript, Cloud Infrastructure และเทรนด์เทคโนโลยีล่าสุดโดย วรงค์กรณ์ ฟักทองอยู่ (Warongkon Fukthongyoo / warongkon)';
+	'Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development (Next.js, WordPress, Shopify), AI-powered visual content, and Thai tech & AI articles.';
 
 export const SITE_KEYWORDS: string[] = [
 	'warongkon',
@@ -16,24 +16,25 @@ export const SITE_KEYWORDS: string[] = [
 	'วรงค์กรณ์',
 	'วรงค์กร ฟักทองอยู่',
 	'วรงค์กร',
-	'Warongkon Blog',
+	'warongkon.dev',
+	'Senior Digital Designer',
+	'UX/UI Design',
+	'Visual Design',
+	'Design System',
+	'Design Thinking',
+	'E-Commerce Design',
+	'Web Development',
+	'Next.js',
+	'WordPress',
+	'Shopify',
+	'Figma',
+	'Motion Design',
+	'AI-Powered Visual Content',
 	'บล็อกเทคโนโลยี',
 	'ข่าวไอที',
 	'AI',
 	'Artificial Intelligence',
 	'Generative AI',
-	'Software Engineering',
-	'System Design',
-	'Clean Architecture',
-	'SOLID Principles',
-	'C#',
-	'ASP.NET Core',
-	'.NET',
-	'TypeScript',
-	'Angular',
-	'Cloud Infrastructure',
-	'Hardware',
-	'Data Center',
 	'Thailand Tech',
 	'SEA Tech'
 ];
@@ -43,9 +44,11 @@ export const SITE_AUTHOR = {
 	alternateName: 'วรงค์กรณ์ ฟักทองอยู่',
 	alternateNames: ['warongkon', 'Warongkon', 'วรงค์กรณ์ ฟักทองอยู่', 'วรงค์กรณ์', 'วรงค์กร ฟักทองอยู่', 'วรงค์กร', 'jkstudio99'],
 	additionalName: 'warongkon',
-	jobTitle: 'Software Developer',
+	jobTitle: 'Senior Digital Designer',
 	email: 'warongkon.gen@gmail.com',
-	url: 'https://warongkon-blog.vercel.app/about/',
+	phone: '(+66) 99 383 1496',
+	location: 'Bangkok, Thailand',
+	url: 'https://warongkon.dev/about/',
 	github: 'https://github.com/jkstudio99',
 	linkedin: 'https://www.linkedin.com/in/warongkondialogue',
 	sameAs: [
@@ -53,18 +56,20 @@ export const SITE_AUTHOR = {
 		'https://www.linkedin.com/in/warongkondialogue'
 	],
 	knowsAbout: [
-		'Software Engineering',
-		'C#',
-		'ASP.NET Core',
-		'.NET',
-		'TypeScript',
-		'Angular',
-		'SQL Server',
-		'MongoDB',
-		'System Design',
-		'Clean Architecture',
-		'SOLID Principles',
-		'Artificial Intelligence',
-		'Cloud Infrastructure'
+		'UX/UI Design',
+		'Visual Design',
+		'Design System',
+		'Design Thinking',
+		'Project Management',
+		'Web Development',
+		'E-Commerce',
+		'Next.js',
+		'WordPress',
+		'Shopify',
+		'Figma',
+		'Motion Design',
+		'Branding & Identity Design',
+		'AI-Powered Visual Content',
+		'Artificial Intelligence'
 	]
 };

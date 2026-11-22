@@ -1,7 +1,7 @@
 ---
 import '../../styles/global.css';
 import Favicon from '@src/assets/img/favicon.png';
-import AvaImage from '@src/assets/img/ava.jpg';
+import AvaImage from '@src/assets/portfolio/profile2.png';
 import { SITE_TITLE, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_AUTHOR } from '@src/consts';
 
 export interface Props {
@@ -21,7 +21,7 @@ export interface Props {
 	schema?: Record<string, any> | Record<string, any>[];
 }
 
-const siteUrl = Astro.site || new URL('https://warongkon-blog.vercel.app');
+const siteUrl = Astro.site || new URL('https://warongkon.dev');
 const normalizedPathname =
 	Astro.url.pathname === '/' || Astro.url.pathname.endsWith('/') || /\.[a-z0-9]+$/i.test(Astro.url.pathname)
 		? Astro.url.pathname
@@ -59,20 +59,20 @@ const authorAvatarUrl = new URL(AvaImage.src, siteUrl).toString();
 
 const websiteEntity = {
 	'@type': 'WebSite',
-	'@id': 'https://warongkon-blog.vercel.app/#website',
-	url: 'https://warongkon-blog.vercel.app/',
+	'@id': 'https://warongkon.dev/#website',
+	url: 'https://warongkon.dev/',
 	name: SITE_TITLE,
 	alternateName: ['warongkon', 'Warongkon Fukthongyoo Blog', 'Warongkon Tech Blog', 'วรงค์กร บล็อก'],
 	description: SITE_DESCRIPTION,
 	inLanguage: 'th-TH',
 	publisher: {
-		'@id': 'https://warongkon-blog.vercel.app/#person'
+		'@id': 'https://warongkon.dev/#person'
 	},
 	potentialAction: {
 		'@type': 'SearchAction',
 		target: {
 			'@type': 'EntryPoint',
-			urlTemplate: 'https://warongkon-blog.vercel.app/posts/?q={search_term_string}'
+			urlTemplate: 'https://warongkon.dev/posts/?q={search_term_string}'
 		},
 		'query-input': 'required name=search_term_string'
 	}
@@ -80,14 +80,34 @@ const websiteEntity = {
 
 const personEntity = {
 	'@type': 'Person',
-	'@id': 'https://warongkon-blog.vercel.app/#person',
+	'@id': 'https://warongkon.dev/#person',
 	name: SITE_AUTHOR.name,
 	alternateName: SITE_AUTHOR.alternateNames || [SITE_AUTHOR.alternateName, 'warongkon', 'วรงค์กร'],
 	additionalName: SITE_AUTHOR.additionalName || 'warongkon',
 	givenName: 'Warongkon',
 	familyName: 'Fukthongyoo',
 	jobTitle: SITE_AUTHOR.jobTitle,
-	description: 'Warongkon Fukthongyoo (warongkon) — Senior Digital Designer & Software Developer specializing in UI/UX, C#, ASP.NET Core, TypeScript, Angular, System Design, and AI.',
+	description: 'Warongkon Fukthongyoo — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content.',
+	telephone: SITE_AUTHOR.phone,
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Bangkok',
+		addressCountry: 'TH'
+	},
+	worksFor: {
+		'@type': 'Organization',
+		name: 'Horizon Group (Thailand) co. ltd'
+	},
+	alumniOf: [
+		{
+			'@type': 'CollegeOrUniversity',
+			name: 'Dhurakij Pundit University'
+		},
+		{
+			'@type': 'CollegeOrUniversity',
+			name: 'Mae Fah Luang University'
+		}
+	],
 	email: `mailto:${SITE_AUTHOR.email}`,
 	url: SITE_AUTHOR.url,
 	image: authorAvatarUrl,

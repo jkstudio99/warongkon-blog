@@ -1,31 +1,54 @@
 ---
 import { slugify } from "../utils";
 import FormattedDate from "./FormattedDate.astro";
-import type { CollectionEntry } from "astro:content";
+import PostCover from "./blog/PostCover.astro";
+import { getPostBeat, getReadingTimeMinutes, type BlogPost } from "../utils/blog";
 
-type BlogPost = CollectionEntry<"blog">;
 const { post }: Record<string, any> | { post: BlogPost } = Astro.props;
+const beat = getPostBeat(post);
+const readMins = getReadingTimeMinutes(post.body);
 ---
 
-<div class="mb-1 flex flex-col gap-2 border-b border-[#e2e2e2] py-5 sm:flex-row sm:items-start sm:gap-6">
-	<div class="w-32 shrink-0 pt-0.5 font-mono text-[0.88rem] font-medium leading-7 text-[#5d5f5f]">
-		<FormattedDate date={post.data.pubDate} />
-	</div>
+<article class="group flex flex-col gap-4 border-b border-[#e2e2e2] py-6 transition-colors duration-200 hover:bg-[#f4f3ee]/50 sm:flex-row sm:items-start sm:justify-between sm:gap-6 sm:px-3">
 	<div class="min-w-0 flex-1">
-		<h3 class="font-thai text-[1.2rem] font-bold leading-snug text-[#1a1c1c]">
+		<div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11.5px] leading-none">
 			<a
-				class="rounded-md text-inherit no-underline transition-colors duration-200 hover:text-[#ea6c11]"
+				href={beat.href}
+				class="font-semibold uppercase tracking-[1.3px] text-[#c45600] no-underline hover:text-[#9d4400]"
+			>
+				{beat.label}
+			</a>
+			<span class="text-[#c6c6c6]" aria-hidden="true">/</span>
+			<span class="text-[#5d5f5f]">
+				<FormattedDate date={post.data.pubDate} />
+			</span>
+			<span class="text-[#c6c6c6]" aria-hidden="true">&middot;</span>
+			<span class="text-[#5d5f5f]">{readMins} นาที</span>
+		</div>
+
+		<h3 class="mt-2.5 font-thai text-[1.18rem] font-bold leading-[1.42] tracking-normal text-[#1a1c1c]">
+			<a
+				class="text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
 				href={`/${post.slug}/`}
 			>
 				{post.data.title}
 			</a>
 		</h3>
+
+		{
+			post.data.description && (
+				<p class="mt-2 line-clamp-2 font-thai text-[14px] leading-[1.65] text-[#5d5f5f]">
+					{post.data.description}
+				</p>
+			)
+		}
+
 		{
 			post.data.tags && post.data.tags.length > 0 && (
-				<div class="mt-2.5 flex flex-wrap gap-1.5">
-					{post.data.tags.map((tag: string) => (
+				<div class="mt-3 flex flex-wrap gap-1.5">
+					{post.data.tags.slice(0, 4).map((tag: string) => (
 						<a
-							class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-2.5 py-0.5 text-[0.8rem] font-medium leading-normal text-[#454747] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#ea6c11]"
+							class="border border-[#e2e2e2] bg-[#f4f3ee] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#9d4400]"
 							href={`/tags/${slugify(tag)}/`}
 						>
 							{tag}
@@ -35,4 +58,23 @@ const { post }: Record<string, any> | { post: BlogPost } = Astro.props;
 			)
 		}
 	</div>
-</div>
+
+	{
+		post.data.coverImage && (
+			<a
+				href={`/${post.slug}/`}
+				class="block h-[160px] w-full shrink-0 overflow-hidden border border-[#e2e2e2] sm:h-[96px] sm:w-[144px]"
+				tabindex="-1"
+				aria-hidden="true"
+			>
+				<PostCover
+					coverImage={post.data.coverImage}
+					alt={post.data.title}
+					width={480}
+					class="h-full w-full"
+					fallbackLabel={beat.label}
+				/>
+			</a>
+		)
+	}
+</article>

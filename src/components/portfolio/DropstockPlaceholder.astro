@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import ContactSection from '@src/components/portfolio/ContactSection.astro';
+import { ALL_WORKS } from '@src/data/works';
+import sections from '@src/data/dropstock-placeholder.json';
+const title = 'DropStock – Full-Stack Inventory Management Platform';
+const summary = 'An intuitive full-stack web application built with Angular 18, Angular Material UI, and .NET 8 (50+ API endpoints) to track stock levels, manage products, orders, and streamline business operations.';
+const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const image = (name: string) => `/portfolio/dropstock/${name}`;
+const related = ALL_WORKS.filter(w => ['lunio-taiwan-ecommerce','luniolife-taiwan-ecommerce'].includes(w.slug));
+// Keep the source order and group adjacent list items and images into their visual rows.
+const group = (blocks: typeof sections[number]['blocks']) => {
+  const result: {kind:string; blocks: typeof blocks}[] = [];
+  for (const block of blocks) {
+    const kind = block.tag === 'li' ? 'list' : block.tag === 'img' ? 'images' : 'text';
+    const last = result[result.length - 1];
+    if (last && last.kind === kind && kind !== 'text') last.blocks.push(block);
+    else result.push({kind, blocks:[block]});
+  }
+  return result;
+};
+---
+<article class="case">
+  <header class="case-hero"><div class="intro"><h1>{title}</h1><p>{summary}</p></div><div class="meta"><div><small>ROLE</small><strong>Website Development Project</strong></div><div><small>DURATION</small><strong>2024</strong></div><div><small>TOOLS</small><strong>Angular 18, Angular Material UI, .NET 8</strong></div><div><small>TEAM</small></div><div><small>PRODUCTION</small><strong class="muted">Coming soon</strong></div></div></header>
+  <img class="cover" src={image('5ZVY3eSxSA7YcWY1wv6Amrre5Ic.jpg')} alt={title} />
+  <div class="case-body"><aside><nav class="toc" aria-label="Table of content"><small>TABLE OF CONTENT</small>{sections.map(s => <a href={`#${id(s.heading)}`}>{s.heading}</a>)}</nav></aside><div class="content">
+    {sections.map(section => <section id={id(section.heading)} class:list={[section.heading === 'Problem Statement' && 'highlight']}>
+      <h2>{section.heading}</h2>
+      {group(section.blocks).map(g => g.kind === 'list' ? <ul>{g.blocks.map(b => <li>{b.text}</li>)}</ul> : g.kind === 'images' ? <div class:list={['images',g.blocks.length > 1 && 'two']}>{g.blocks.map(b => <img src={image(b.src || '')} alt={b.alt || ''} loading="lazy" />)}</div> : g.blocks.map(b => b.tag === 'h4' || b.tag === 'h6' ? <blockquote>{b.text}</blockquote> : <p>{b.text}</p>))}
+    </section>)}
+  </div></div>
+  <section class="recent"><h2>Recent Case Studies</h2><div>{related.map(work => <a href={`/works/${work.slug}/`}><Image src={work.thumbnail} alt={work.title} width={650} /><h3>{work.title}</h3><p>{work.summary}</p></a>)}</div></section>
+</article>
+<ContactSection />
+<style>
+.case {max-width:1440px;margin:auto;border-inline:1px solid #c6c6c6;background:#faf9f5}.case-hero{display:grid;grid-template-columns:65% 35%;min-height:440px;border-bottom:1px solid #c6c6c6}.intro{padding:100px 64px;display:flex;justify-content:center;flex-direction:column;border-right:1px solid #c6c6c6}.intro h1{font-family:Merriweather,serif;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:#000}.intro p{font-size:18px;line-height:1.5;color:#5d5f5f;margin-top:28px;max-width:700px}.meta{padding:60px 64px;display:grid;gap:22px;align-content:center}.meta small,.toc small{display:block;font-size:12px;letter-spacing:.14em;color:#5d5f5f}.meta strong{display:block;font-size:18px;margin-top:6px}.muted{color:#5d5f5f}.cover{width:100%;height:auto;display:block}.case-body{display:grid;grid-template-columns:300px 1fr}.case-body aside{border-right:1px solid #c6c6c6}.toc{position:sticky;top:90px;padding:48px;display:flex;flex-direction:column;gap:10px}.toc small{color:#909191;margin-bottom:8px}.toc a{font-size:14px;color:#909191;text-decoration:none}.toc a:hover{color:#ea6c11}.content{padding:64px;min-width:0}.content section{scroll-margin-top:80px;margin-bottom:72px}.content h2{font-family:Merriweather,serif;font-size:36px;line-height:1.2;letter-spacing:-.035em;margin-bottom:20px}.content h3{font-family:Merriweather,serif;font-size:24px;margin:32px 0 16px}.content p,.content li{font-size:18px;line-height:1.55;color:#454747}.content p+p{margin-top:18px}.content ul{list-style:disc;padding-left:24px;margin:28px 0}.highlight{background:#ffede6;padding:32px;border-radius:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}.stats div{padding:24px;background:#f0eee9;color:#5d5f5f}.stats b{display:block;font-size:40px;color:#1a1c1c}.images{display:grid;gap:16px;margin-top:30px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.content img{display:block;width:100%;height:auto}.content section>img{margin-top:30px}.content blockquote{font-family:Merriweather,serif;font-size:22px;line-height:1.5;background:#ffede6;padding:28px;margin-top:30px}.content figcaption{margin-top:8px;color:#5d5f5f}@media(max-width:809px){.case-hero{grid-template-columns:1fr}.intro{padding:48px 24px;border-right:0}.intro h1{font-size:34px}.meta{padding:32px 24px;border-top:1px solid #c6c6c6;grid-template-columns:repeat(2,1fr)}.case-body{grid-template-columns:1fr}.case-body aside{display:none}.content{padding:40px 24px}.content h2{font-size:30px}.content p,.content li{font-size:16px}.stats{grid-template-columns:1fr}.highlight{padding:24px}.two{grid-template-columns:1fr}}
+.recent{border-top:1px solid #c6c6c6;padding:64px}.recent h2{font-family:Merriweather,serif;font-size:36px}.recent>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}.recent a{color:inherit;text-decoration:none}.recent img{width:100%;height:auto}.recent h3{font-family:Merriweather,serif;font-size:22px;margin-top:18px}.recent p{color:#5d5f5f;margin-top:10px}@media(max-width:809px){.recent{padding:40px 24px}.recent>div{grid-template-columns:1fr}}
+</style>

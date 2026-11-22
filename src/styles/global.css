@@ -172,8 +172,8 @@ input, textarea { caret-color:#9d4400; }
 .framer-btn .arrow-wrap {
   position: relative;
   display: inline-flex;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   overflow: hidden;
 }
 
@@ -244,4 +244,57 @@ input, textarea { caret-color:#9d4400; }
   .avail-halo-ring {
     animation: none;
   }
+}
+
+
+/* Framer Aura Rotation (Skills Cards) */
+@keyframes framer-aura-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.framer-aura-rotator {
+  animation: framer-aura-spin 2.4s linear infinite;
+}
+
+/* Framer Diagonal Ribbon Marquee */
+@keyframes framer-marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: framer-marquee-reverse 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .framer-aura-rotator,
+  .animate-marquee-reverse {
+    animation: none;
+  }
+}
+
+/* Hero Typing Cursor Blink */
+@keyframes twBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Navigation selection corners from the Framer header. */
+.nav-hover { background-color: transparent; transition: background-color .22s ease; }
+.nav-hover:hover, .nav-hover:focus-visible { background-color: #ffede6; color: #1a1c1c; }
+.nav-corner { position:absolute; width:10px; height:10px; opacity:0; pointer-events:none; border-color:#ea6c11; border-style:solid; border-width:0; transition:opacity .22s ease, transform .22s ease; }
+.nav-corner-tl {top:0;left:0;border-top-width:2px;border-left-width:2px;transform:translate(3px,3px)}
+.nav-corner-tr {top:0;right:0;border-top-width:2px;border-right-width:2px;transform:translate(-3px,3px)}
+.nav-corner-bl {bottom:0;left:0;border-bottom-width:2px;border-left-width:2px;transform:translate(3px,-3px)}
+.nav-corner-br {bottom:0;right:0;border-bottom-width:2px;border-right-width:2px;transform:translate(-3px,-3px)}
+.nav-hover:hover .nav-corner, .nav-hover:focus-visible .nav-corner {opacity:1;transform:translate(0,0)}
+@media (prefers-reduced-motion: reduce) { .nav-hover, .nav-corner {transition:none} }
+
+@property --bracket-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #1c6ffa;
 }

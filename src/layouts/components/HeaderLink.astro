@@ -19,13 +19,13 @@ const isActive =
 	href={href}
 	class:list={[
 		className,
-		'relative inline-flex items-center transition-colors duration-200',
-		{ 'text-[#1a1c1c] font-semibold': isActive },
-		{ 'text-[#1a1c1c] hover:text-[#ea6c11] font-normal': !isActive }
+		'nav-hover relative inline-flex items-center transition-colors duration-200',
+		{ 'text-[#1a1c1c] font-normal': isActive },
+		{ 'text-[#1a1c1c] font-normal': !isActive }
 	]}
 	aria-current={isActive ? 'page' : undefined}
 	{...props}
 >
 	<slot />
-	{isActive && <span class='hidden md:block absolute bottom-0 left-3 right-3 h-[2px] bg-[#ea6c11] rounded-full' aria-hidden='true' />}
+	<span class='nav-corner nav-corner-tl' aria-hidden='true' /><span class='nav-corner nav-corner-tr' aria-hidden='true' /><span class='nav-corner nav-corner-bl' aria-hidden='true' /><span class='nav-corner nav-corner-br' aria-hidden='true' />
 </a>

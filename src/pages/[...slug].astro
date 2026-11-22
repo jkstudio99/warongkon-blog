@@ -6,7 +6,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import AboutTheAuthor from "../components/widgets/AboutTheAuthor.astro";
 import TableOfContent from "../components/widgets/TableOfContent.astro";
+import PostCover from "../components/blog/PostCover.astro";
+import profilePortrait from "../assets/portfolio/profile2.png";
 import { slugify } from "../utils";
+import { getPostBeat, getReadingTimeMinutes } from "../utils/blog";
 import { SITE_TITLE, SITE_AUTHOR } from "../consts";
 import { loadEnv } from "vite";
 
@@ -48,6 +51,10 @@ export async function getStaticPaths() {
 			.slice(0, 4)
 			.map((item) => item.candidate);
 
+		const recentDispatches = posts
+			.filter((candidate: BlogPost) => candidate.slug !== post.slug)
+			.slice(0, 4);
+
 		return {
 			params: { slug: post.slug },
 			props: {
@@ -55,6 +62,7 @@ export async function getStaticPaths() {
 				prevPost,
 				nextPost,
 				relatedPosts: scoredRelated,
+				recentDispatches,
 			},
 		};
 	});
@@ -65,9 +73,10 @@ interface Props {
 	prevPost: BlogPost | null;
 	nextPost: BlogPost | null;
 	relatedPosts: BlogPost[];
+	recentDispatches: BlogPost[];
 }
 
-const { post, prevPost, nextPost, relatedPosts } = Astro.props;
+const { post, prevPost, nextPost, relatedPosts, recentDispatches } = Astro.props;
 const {
 	data: { title, seoTitle, description, coverImage, pubDate, updatedDate, tags },
 } = post;
@@ -93,13 +102,16 @@ const effectiveTitle = /warongkon/i.test(baseSeoTitle)
 	? baseSeoTitle
 	: `${baseSeoTitle} | ${SITE_TITLE}`;
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/${post.slug}/`;
 const rawBody = post.body || "";
-const wordCount = Math.max(1, rawBody.trim().split(/s+/).filter(Boolean).length);
-const readingTimeMinutes = Math.max(1, Math.ceil(rawBody.length / 900));
+const wordCount = Math.max(1, rawBody.trim().split(/\s+/).filter(Boolean).length);
+const readingTimeMinutes = getReadingTimeMinutes(rawBody);
 const hasDistinctUpdatedDate = Boolean(updatedDate && updatedDate.valueOf() !== pubDate.valueOf());
 const hasHeadings = Array.isArray(headings) && headings.some((h: any) => h.depth === 2 || h.depth === 3);
+const beat = getPostBeat(post);
+const isCoverSvg = coverImage?.format === "svg";
+const showDek = Boolean(description && description.trim() !== title.trim());
 
 const blogPostingSchema = {
 	"@type": "BlogPosting",
@@ -114,8 +126,8 @@ const blogPostingSchema = {
 	image: [new URL(ogImageUrl, siteOrigin).toString()],
 	datePublished: pubDate.toISOString(),
 	dateModified: (updatedDate || pubDate).toISOString(),
-	author: { "@id": "https://warongkon-blog.vercel.app/#person" },
-	publisher: { "@id": "https://warongkon-blog.vercel.app/#person" },
+	author: { "@id": "https://warongkon.dev/#person" },
+	publisher: { "@id": "https://warongkon.dev/#person" },
 	url: canonicalUrl,
 	keywords: (tags || []).join(", "),
 	articleSection: tags?.[0] || "Technology",
@@ -145,251 +157,501 @@ const breadcrumbSchema = {
 	tags={tags}
 	schema={[blogPostingSchema, breadcrumbSchema]}
 >
-	<div class="mx-auto max-w-[1440px] gap-12 px-5 pt-10 pb-20 sm:px-6 md:px-10 lg:flex xl:px-16">
-		<div class="min-w-0 grow overflow-hidden">
-			<article class="mx-auto max-w-[820px]">
-				<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
-					<ol class="flex flex-wrap items-center gap-2">
-						<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
-						<li aria-hidden="true">/</li>
-						<li><a href="/posts/" class="no-underline hover:text-[#1a1c1c]">Posts</a></li>
-						<li aria-hidden="true">/</li>
-						<li class="max-w-[260px] truncate font-medium text-[#1a1c1c] sm:max-w-[480px]" aria-current="page">
-							{title}
-						</li>
-					</ol>
-				</nav>
+	<!-- Reading progress bar directly below 60px fixed header -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none fixed left-0 right-0 top-[60px] z-40 h-[3px] bg-[#c6c6c6]/30"
+	>
+		<div
+			id="reading-progress-bar"
+			class="h-full w-0 bg-[#ea6c11] transition-[width] duration-75 ease-out"
+		/>
+	</div>
 
-				<Prose>
-					<header class="mb-10">
-						<h1 class="!mb-6 !leading-[1.25]">{title}</h1>
-						<div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-[#454747]">
-							<div class="flex items-center gap-2">
-								<span>โดย</span>
+	<div class="mx-auto max-w-[1440px] border-x border-[#c6c6c6] bg-[#faf9f5]">
+		<!-- Editorial Breadcrumb & Utility Bar -->
+		<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#c6c6c6] bg-[#f4f3ee]/70 px-5 py-3 sm:px-8 lg:px-12">
+			<nav aria-label="Breadcrumb" class="min-w-0 text-[12px] text-[#5d5f5f]">
+				<ol class="flex flex-wrap items-center gap-1.5 font-mono uppercase tracking-[1px]">
+					<li>
+						<a href="/" class="no-underline transition-colors hover:text-[#ea6c11]">Home</a>
+					</li>
+					<li aria-hidden="true" class="text-[#c6c6c6]">/</li>
+					<li>
+						<a href="/posts/" class="no-underline transition-colors hover:text-[#ea6c11]">Posts</a>
+					</li>
+					<li aria-hidden="true" class="text-[#c6c6c6]">/</li>
+					<li>
+						<a href={beat.href} class="text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11]">
+							{beat.label}
+						</a>
+					</li>
+					<li aria-hidden="true" class="hidden text-[#c6c6c6] sm:inline">/</li>
+					<li
+						class="hidden max-w-[260px] truncate font-thai normal-case tracking-normal text-[#1a1c1c] sm:inline lg:max-w-[380px]"
+						aria-current="page"
+					>
+						{title}
+					</li>
+				</ol>
+			</nav>
+
+			<button
+				type="button"
+				id="copy-article-link"
+				data-url={canonicalUrl}
+				class="inline-flex shrink-0 items-center gap-1.5 border border-[#c6c6c6] bg-[#faf9f5] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="12"
+					height="12"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+					<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+				</svg>
+				<span data-copy-label>Copy Link</span>
+			</button>
+		</div>
+
+		<!-- Main 2-column Newsroom Layout -->
+		<div class="grid grid-cols-1 lg:grid-cols-12 lg:divide-x lg:divide-[#c6c6c6]">
+			<!-- Primary Reading Column -->
+			<div class="min-w-0 lg:col-span-8">
+				<article id="article-content-root">
+					<!-- Editorial Header -->
+					<header class="border-b border-[#c6c6c6] px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+						<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+							<a
+								href={beat.href}
+								class="inline-flex items-center border border-[#ea6c11]/35 bg-[#ea6c11]/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[1.4px] text-[#9d4400] no-underline transition-colors hover:border-[#ea6c11] hover:bg-[#ea6c11] hover:text-[#faf9f5]"
+							>
+								{beat.label}
+							</a>
+							<span class="font-mono text-[12px] text-[#5d5f5f]">
+								เผยแพร่ <FormattedDate date={pubDate} />
+							</span>
+							{
+								hasDistinctUpdatedDate && updatedDate && (
+									<span class="font-mono text-[12px] text-[#7c7c79]">
+										(อัปเดต <FormattedDate date={updatedDate} />)
+									</span>
+								)
+							}
+							<span class="font-mono text-[12px] text-[#5d5f5f]">
+								• อ่านประมาณ {readingTimeMinutes} นาที
+							</span>
+						</div>
+
+						<h1 class="font-thai text-[clamp(1.75rem,3.6vw,2.65rem)] font-bold leading-[1.24] tracking-[-0.02em] text-[#1a1c1c]">
+							{title}
+						</h1>
+
+						{
+							showDek && (
+								<p class="mt-4 max-w-[68ch] font-thai text-[1.05rem] leading-[1.72] text-[#454747] sm:text-[1.125rem]">
+									{description}
+								</p>
+							)
+						}
+
+						<!-- Author Byline Strip -->
+						<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#e2e2e2] pt-5">
+							<div class="flex items-center gap-3">
 								<a
 									href="/about/"
-									class="font-semibold text-[#1a1c1c] underline decoration-[#ea6c11]/50 underline-offset-4 hover:text-[#ea6c11] hover:decoration-[#ea6c11]"
+									class="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#c6c6c6]"
 								>
-									{SITE_AUTHOR.name}
+									<Image
+										src={profilePortrait}
+										width={80}
+										height={80}
+										quality={92}
+										alt={SITE_AUTHOR.name}
+										class="h-full w-full object-cover object-top"
+									/>
 								</a>
-							</div>
-							<div class="flex items-center gap-2">
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									width="16"
-									height="16"
-									viewBox="0 0 24 24"
-									fill="none"
-									stroke="currentColor"
-									stroke-width="2"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									aria-hidden="true"
-								>
-									<path d="M8 2v4" />
-									<path d="M16 2v4" />
-									<rect width="18" height="18" x="3" y="4" rx="2" />
-									<path d="M3 10h18" />
-								</svg>
-								<span>
-									เผยแพร่ <FormattedDate date={pubDate} />
-								</span>
-								{
-									hasDistinctUpdatedDate && updatedDate && (
-										<span class="text-[#5d5f5f]">
-											(อัปเดต <FormattedDate date={updatedDate} />)
-										</span>
-									)
-								}
-							</div>
-							<div class="flex items-center gap-1.5 text-[#5d5f5f]">
-								<span>• อ่านประมาณ {readingTimeMinutes} นาที</span>
-							</div>
-							<div class="flex flex-wrap gap-2">
-								{
-									(tags || [])?.map((tag: string) => (
+								<div class="leading-tight">
+									<div class="text-sm text-[#5d5f5f]">
+										<span>โดย </span>
 										<a
-											class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-3 py-1 text-xs font-semibold text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
-											href={`/tags/${slugify(tag)}/`}
+											href="/about/"
+											class="font-semibold text-[#1a1c1c] underline decoration-[#ea6c11]/50 underline-offset-4 transition-colors hover:text-[#ea6c11] hover:decoration-[#ea6c11]"
 										>
-											{tag}
+											{SITE_AUTHOR.name}
 										</a>
-									))
-								}
+									</div>
+									<p class="mt-0.5 font-mono text-[11px] text-[#5d5f5f]">
+										{SITE_AUTHOR.jobTitle} · {beat.thaiLabel}
+									</p>
+								</div>
 							</div>
+
+							{
+								tags && tags.length > 0 && (
+									<div class="flex flex-wrap gap-1.5">
+										{tags.slice(0, 4).map((tag: string) => (
+											<a
+												class="border border-[#c6c6c6] bg-[#f4f3ee] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
+												href={`/tags/${slugify(tag)}/`}
+											>
+												#{tag}
+											</a>
+										))}
+									</div>
+								)
+							}
 						</div>
 					</header>
 
+					<!-- Hero Cover Figure -->
 					{
 						coverImage && (
-							<figure class="mb-12 overflow-hidden">
-								<Image
-									class="m-0 w-full rounded-2xl border border-[#e2e2e2] shadow-lg shadow-black/5"
-									src={coverImage}
-									alt={title}
-									width={960}
-									widths={[480, 768, 960]}
-									sizes="(max-width: 768px) 100vw, 820px"
-									loading="eager"
-									fetchpriority="high"
-								/>
+							<figure class="border-b border-[#c6c6c6] bg-[#f4f3ee] p-4 sm:p-6 lg:p-8">
+								<div class="overflow-hidden border border-[#c6c6c6] bg-[#efeee6]">
+									{isCoverSvg ? (
+										<img
+											src={coverImage.src}
+											width={coverImage.width}
+											height={coverImage.height}
+											alt={title}
+											loading="eager"
+											decoding="async"
+											class="m-0 block w-full object-cover"
+										/>
+									) : (
+										<Image
+											class="m-0 block w-full object-cover"
+											src={coverImage}
+											alt={title}
+											width={960}
+											format="webp"
+											quality={86}
+											sizes="(max-width: 1024px) 100vw, 860px"
+											loading="eager"
+											fetchpriority="high"
+										/>
+									)}
+								</div>
 							</figure>
 						)
 					}
 
-					{
-						hasHeadings && (
-							<details class="not-prose mb-8 rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 md:hidden">
-								<summary class="cursor-pointer text-base font-bold text-[#1a1c1c]">
-									สารบัญบทความ (Table of Contents)
-								</summary>
-								<ul class="mt-3 space-y-2 text-sm text-[#454747]">
-									{headings
-										.filter((h: any) => h.depth === 2 || h.depth === 3)
-										.map((h: any) => (
-											<li class={h.depth === 3 ? "pl-4" : ""}>
-												<a href={`#${h.slug}`} class="no-underline hover:text-[#ea6c11]">
-													{h.text}
-												</a>
-											</li>
+					<!-- Article Body -->
+					<div class="px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
+						{
+							hasHeadings && (
+								<details class="mb-8 border border-[#c6c6c6] bg-[#f4f3ee] p-4 lg:hidden">
+									<summary class="cursor-pointer font-mono text-xs font-bold uppercase tracking-[1.4px] text-[#1a1c1c]">
+										สารบัญบทความ (On This Page)
+									</summary>
+									<ul class="mt-3 space-y-1.5 border-l border-[#c6c6c6] pl-3.5 font-thai text-sm text-[#454747]">
+										{headings
+											.filter((h: any) => h.depth === 2 || h.depth === 3)
+											.map((h: any) => (
+												<li class={h.depth === 3 ? "pl-3.5 text-[0.88rem] text-[#5d5f5f]" : "font-medium"}>
+													<a href={`#${h.slug}`} class="no-underline transition-colors hover:text-[#ea6c11]">
+														{h.text}
+													</a>
+												</li>
+											))}
+									</ul>
+								</details>
+							)
+						}
+
+						<div class="mx-auto max-w-[74ch]">
+							<Prose>
+								<Content />
+							</Prose>
+
+							<!-- Full Tags Bar -->
+							{
+								tags && tags.length > 0 && (
+									<div class="mt-12 flex flex-wrap items-center gap-2 border-t border-[#c6c6c6] pt-6">
+										<span class="mr-1 font-mono text-[11px] font-bold uppercase tracking-[1.4px] text-[#5d5f5f]">
+											Topics:
+										</span>
+										{tags.map((tag: string) => (
+											<a
+												href={`/tags/${slugify(tag)}/`}
+												class="border border-[#c6c6c6] bg-[#f4f3ee] px-3 py-1 font-mono text-[11px] font-semibold text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:bg-[#faf9f5] hover:text-[#ea6c11]"
+											>
+												{tag}
+											</a>
 										))}
-								</ul>
-							</details>
+									</div>
+								)
+							}
+
+							<div class="mt-8 lg:hidden">
+								<AboutTheAuthor />
+							</div>
+						</div>
+					</div>
+
+					<!-- Previous / Next Editorial Navigation -->
+					{
+						(prevPost || nextPost) && (
+							<nav
+								aria-label="Adjacent articles"
+								class="grid border-t border-[#c6c6c6] sm:grid-cols-2 sm:divide-x sm:divide-[#c6c6c6]"
+							>
+								{prevPost ? (
+									<a
+										href={`/${prevPost.slug}/`}
+										class="group flex flex-col justify-between bg-[#faf9f5] p-6 no-underline transition-colors hover:bg-[#f4f3ee]"
+									>
+										<span class="font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
+											&larr; บทความก่อนหน้า (Previous)
+										</span>
+										<span class="mt-2 font-thai text-[1.02rem] font-bold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
+											{prevPost.data.title}
+										</span>
+									</a>
+								) : (
+									<div class="hidden bg-[#f4f3ee]/40 sm:block" />
+								)}
+								{nextPost ? (
+									<a
+										href={`/${nextPost.slug}/`}
+										class="group flex flex-col justify-between border-t border-[#c6c6c6] bg-[#faf9f5] p-6 text-left no-underline transition-colors hover:bg-[#f4f3ee] sm:border-t-0 sm:text-right"
+									>
+										<span class="font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
+											บทความถัดไป (Next) &rarr;
+										</span>
+										<span class="mt-2 font-thai text-[1.02rem] font-bold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
+											{nextPost.data.title}
+										</span>
+									</a>
+								) : (
+									<div class="hidden bg-[#f4f3ee]/40 sm:block" />
+								)}
+							</nav>
 						)
 					}
 
-					<Content />
-				</Prose>
+					<!-- Related Articles 2x2 Visual Grid -->
+					{
+						relatedPosts && relatedPosts.length > 0 && (
+							<section aria-label="Related posts" class="border-t border-[#c6c6c6] px-5 py-10 sm:px-8 lg:px-12">
+								<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+									<div>
+										<span class="block font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+											Continue Reading
+										</span>
+										<h2 class="mt-1 font-serif text-2xl font-medium text-[#1a1c1c]">
+											บทความที่เกี่ยวข้อง
+										</h2>
+									</div>
+									<a
+										href="/posts/"
+										class="font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-[#454747] no-underline transition-colors hover:text-[#ea6c11]"
+									>
+										ดูทั้งหมด ↗
+									</a>
+								</div>
+								<div class="grid gap-5 sm:grid-cols-2">
+									{relatedPosts.map((rel: BlogPost) => {
+										const relBeat = getPostBeat(rel);
+										return (
+											<article class="group flex flex-col border border-[#c6c6c6] bg-[#faf9f5] transition-colors hover:border-[#1a1c1c]">
+												<a href={`/${rel.slug}/`} class="block border-b border-[#c6c6c6]">
+													<PostCover
+														coverImage={rel.data.coverImage}
+														alt={rel.data.title}
+														width={480}
+														class="aspect-[16/9] w-full"
+														fallbackLabel={relBeat.label}
+													/>
+												</a>
+												<div class="flex flex-1 flex-col p-4">
+													<div class="mb-2 flex items-center justify-between gap-2 font-mono text-[11px] text-[#5d5f5f]">
+														<span class="font-semibold uppercase tracking-[1.1px] text-[#9d4400]">
+															{relBeat.label}
+														</span>
+														<FormattedDate date={rel.data.pubDate} />
+													</div>
+													<h3 class="font-thai text-[1.04rem] font-bold leading-snug text-[#1a1c1c]">
+														<a
+															href={`/${rel.slug}/`}
+															class="text-inherit no-underline transition-colors group-hover:text-[#ea6c11]"
+														>
+															{rel.data.title}
+														</a>
+													</h3>
+													{rel.data.description && (
+														<p class="mt-2 line-clamp-2 font-thai text-[0.88rem] leading-relaxed text-[#5d5f5f]">
+															{rel.data.description}
+														</p>
+													)}
+												</div>
+											</article>
+										);
+									})}
+								</div>
+							</section>
+						)
+					}
 
-				<div class="mt-10 md:hidden">
-					<AboutTheAuthor />
-				</div>
-
-				{
-					(prevPost || nextPost) && (
-						<nav
-							aria-label="Adjacent articles"
-							class="mt-12 grid gap-4 border-t border-[#e2e2e2] pt-8 sm:grid-cols-2"
-						>
-							{prevPost ? (
-								<a
-									href={`/${prevPost.slug}/`}
-									class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 no-underline transition-colors hover:border-[#c6c6c6]"
-								>
-									<span class="block font-mono text-[11px] font-semibold uppercase tracking-wide text-[#5d5f5f]">
-										&larr; บทความก่อนหน้า (Previous)
-									</span>
-									<span class="mt-1.5 block font-thai text-base font-bold text-[#1a1c1c] group-hover:text-[#ea6c11]">
-										{prevPost.data.title}
-									</span>
-								</a>
-							) : (
-								<div />
-							)}
-							{nextPost && (
-								<a
-									href={`/${nextPost.slug}/`}
-									class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 text-right no-underline transition-colors hover:border-[#c6c6c6]"
-								>
-									<span class="block font-mono text-[11px] font-semibold uppercase tracking-wide text-[#5d5f5f]">
-										บทความถัดไป (Next) &rarr;
-									</span>
-									<span class="mt-1.5 block font-thai text-base font-bold text-[#1a1c1c] group-hover:text-[#ea6c11]">
-										{nextPost.data.title}
-									</span>
-								</a>
-							)}
-						</nav>
-					)
-				}
-
-				{
-					relatedPosts && relatedPosts.length > 0 && (
-						<section aria-label="Related posts" class="mt-12 border-t border-[#e2e2e2] pt-8">
-							<h2 class="mb-6 font-serif text-2xl font-medium text-[#1a1c1c]">
-								บทความที่เกี่ยวข้อง (Related Posts)
-							</h2>
-							<div class="grid gap-4 sm:grid-cols-2">
-								{relatedPosts.map((rel: BlogPost) => (
-									<article class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-5 transition-colors hover:border-[#c6c6c6]">
-										<div class="mb-2 font-mono text-xs font-medium text-[#5d5f5f]">
-											<FormattedDate date={rel.data.pubDate} />
-										</div>
-										<h3 class="mb-2 font-thai text-lg font-bold leading-snug text-[#1a1c1c]">
-											<a
-												href={`/${rel.slug}/`}
-												class="text-inherit no-underline transition-colors group-hover:text-[#ea6c11]"
-											>
-												{rel.data.title}
-											</a>
-										</h3>
-										<p class="line-clamp-2 font-thai text-sm text-[#5d5f5f]">
-											{rel.data.description}
-										</p>
-									</article>
-								))}
+					{
+						GISCUS_REPO && (
+							<div class="border-t border-[#c6c6c6] px-5 py-8 sm:px-8 lg:px-12">
+								<script
+									id="giscus-script"
+									is:inline
+									src="https://giscus.app/client.js"
+									data-repo={GISCUS_REPO}
+									data-repo-id={GISCUS_REPO_ID}
+									data-category={GISCUS_CATEGORY}
+									data-category-id={GISCUS_CATEGORY_ID}
+									data-mapping="pathname"
+									data-strict="0"
+									data-reactions-enabled="1"
+									data-emit-metadata="0"
+									data-input-position="bottom"
+									data-theme="light"
+									data-lang="en"
+									crossorigin="anonymous"
+									async
+								/>
 							</div>
-						</section>
-					)
-				}
-
-				{
-					GISCUS_REPO && (
-						<script
-							id="giscus-script"
-							is:inline
-							src="https://giscus.app/client.js"
-							data-repo={GISCUS_REPO}
-							data-repo-id={GISCUS_REPO_ID}
-							data-category={GISCUS_CATEGORY}
-							data-category-id={GISCUS_CATEGORY_ID}
-							data-mapping="pathname"
-							data-strict="0"
-							data-reactions-enabled="1"
-							data-emit-metadata="0"
-							data-input-position="bottom"
-							data-theme="light"
-							data-lang="en"
-							crossorigin="anonymous"
-							async
-						/>
-					)
-				}
-			</article>
-		</div>
-
-		<aside class="hidden w-[300px] shrink-0 lg:block" aria-label="Article sidebar">
-			<div class="mb-5">
-				<AboutTheAuthor />
+						)
+					}
+				</article>
 			</div>
-			{hasHeadings && <TableOfContent headings={headings} />}
-		</aside>
+
+			<!-- Editorial Right Rail (NewsFlash-inspired Sidebar) -->
+			<aside class="hidden lg:col-span-4 lg:block" aria-label="Article sidebar">
+				<div class="sticky top-[60px] divide-y divide-[#c6c6c6]">
+					{
+						hasHeadings && (
+							<div class="p-6 xl:p-7">
+								<TableOfContent headings={headings} />
+							</div>
+						)
+					}
+
+					{
+						recentDispatches && recentDispatches.length > 0 && (
+							<section class="p-6 xl:p-7" aria-label="Recent dispatches">
+								<div class="mb-4 flex items-center justify-between">
+									<h2 class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+										Recent Dispatches
+									</h2>
+									<a
+										href="/posts/"
+										class="font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
+									>
+										All ↗
+									</a>
+								</div>
+								<div class="divide-y divide-[#e2e2e2]">
+									{recentDispatches.map((item: BlogPost) => {
+										const itemBeat = getPostBeat(item);
+										return (
+											<a
+												href={`/${item.slug}/`}
+												class="group flex items-start gap-3 py-3.5 no-underline first:pt-0 last:pb-0"
+											>
+												<div class="w-[76px] shrink-0 overflow-hidden border border-[#c6c6c6] bg-[#efeee6]">
+													<PostCover
+														coverImage={item.data.coverImage}
+														alt={item.data.title}
+														width={240}
+														class="aspect-[4/3] w-full"
+														fallbackLabel={itemBeat.label}
+													/>
+												</div>
+												<div class="min-w-0 flex-1">
+													<div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[1px] text-[#5d5f5f]">
+														<span class="font-semibold text-[#9d4400]">{itemBeat.label}</span>
+														<span aria-hidden="true">·</span>
+														<FormattedDate date={item.data.pubDate} />
+													</div>
+													<span class="mt-1 line-clamp-2 block font-thai text-[0.9rem] font-semibold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
+														{item.data.title}
+													</span>
+												</div>
+											</a>
+										);
+									})}
+								</div>
+							</section>
+						)
+					}
+
+					<div class="p-6 xl:p-7">
+						<AboutTheAuthor />
+					</div>
+				</div>
+			</aside>
+		</div>
 	</div>
 </BaseLayout>
 
-<script async is:inline>
-	const anchors = document.querySelectorAll(".prose h2[id], .prose h3[id]");
-	const links = document.querySelectorAll("nav.toc ul li a");
+<script is:inline>
+	(() => {
+		const progressBar = document.getElementById("reading-progress-bar");
+		const articleRoot = document.getElementById("article-content-root");
+		const anchors = document.querySelectorAll(".prose h2[id], .prose h3[id]");
+		const links = document.querySelectorAll("nav.toc ul li a");
+		const copyBtn = document.getElementById("copy-article-link");
 
-	function observeToc() {
-		if (anchors && links) {
+		function updateReadingUi() {
 			const scrollTop = window.scrollY;
-			for (const link of links) {
-				link.classList.add("border-transparent");
-				link.classList.remove("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#efeee6]/60");
+			if (progressBar && articleRoot) {
+				const rect = articleRoot.getBoundingClientRect();
+				const total = Math.max(1, articleRoot.offsetHeight - window.innerHeight * 0.6);
+				const progressed = Math.min(Math.max(0, -rect.top), total);
+				progressBar.style.width = `${(progressed / total) * 100}%`;
 			}
-			for (let i = anchors.length - 1; i >= 0; i--) {
-				if (scrollTop > anchors[i].offsetTop - 100) {
-					if (links[i]) {
-						links[i].classList.remove("border-transparent");
-						links[i].classList.add("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#efeee6]/60");
+
+			if (anchors.length && links.length) {
+				for (const link of links) {
+					link.classList.add("border-transparent");
+					link.classList.remove("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#f4f3ee]");
+				}
+				for (let i = anchors.length - 1; i >= 0; i--) {
+					if (scrollTop >= anchors[i].offsetTop - 120) {
+						if (links[i]) {
+							links[i].classList.remove("border-transparent");
+							links[i].classList.add("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#f4f3ee]");
+						}
+						break;
 					}
-					break;
 				}
 			}
 		}
-	}
 
-	window.addEventListener("scroll", observeToc);
-	window.addEventListener("hashchange", observeToc);
+		if (copyBtn) {
+			copyBtn.addEventListener("click", async () => {
+				const url = copyBtn.getAttribute("data-url") || window.location.href;
+				const label = copyBtn.querySelector("[data-copy-label]");
+				try {
+					await navigator.clipboard.writeText(url);
+					if (label) {
+						const prev = label.textContent;
+						label.textContent = "Copied ✓";
+						setTimeout(() => {
+							label.textContent = prev || "Copy Link";
+						}, 1800);
+					}
+				} catch {
+					// Fallback ignored silently
+				}
+			});
+		}
+
+		window.addEventListener("scroll", updateReadingUi, { passive: true });
+		window.addEventListener("hashchange", updateReadingUi);
+		updateReadingUi();
+	})();
 </script>

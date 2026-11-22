@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { autoNewTabExternalLinks } from './src/autoNewTabExternalLinks';
 
-const SITE_URL = process.env.SITE_URL || 'https://warongkon-blog.vercel.app';
+const SITE_URL = process.env.SITE_URL || 'https://warongkon.dev';
 
 function slugifyTag(input) {
 	if (!input) return '';
@@ -121,7 +121,7 @@ export default defineConfig({
 			filter: (page) => {
 				const url = new URL(page);
 				const pathname = url.pathname;
-				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404') || pathname === '/blog/') {
+				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404') || pathname === '/blog/' || (pathname.startsWith('/works/') && pathname !== '/works/')) {
 					return false;
 				}
 				if (/^\/posts\/\d+\/?$/.test(pathname)) {
@@ -195,7 +195,7 @@ export default defineConfig({
 			[
 				autoNewTabExternalLinks,
 				{
-					domain: 'warongkon-blog.vercel.app'
+					domain: 'warongkon.dev'
 				}
 			]
 		]

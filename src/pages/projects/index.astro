@@ -8,7 +8,7 @@ const title = "ผลงานและโปรเจกต์ซอฟต์�
 const description =
 	"รวมผลงานการพัฒนาซอฟต์แวร์ เว็บแอปพลิเคชัน ระบบ Enterprise .NET, Clean Architecture และโปรเจกต์ Open Source โดย วรงค์กรณ์ ฟักทองอยู่ (Warongkon Fukthongyoo)";
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/projects/`;
 
 const collectionSchema = {
@@ -17,7 +17,7 @@ const collectionSchema = {
 	url: canonicalUrl,
 	name: title,
 	description,
-	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
 	inLanguage: "th-TH",
 	mainEntity: {
 		"@type": "ItemList",

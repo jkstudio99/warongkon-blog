@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SITE_URL = 'https://warongkon-blog.vercel.app';
+const SITE_URL = 'https://warongkon.dev';
 
 /**
  * Decode common HTML entities in extracted text/attributes.
@@ -261,8 +261,8 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 		assert.match(robotsTxt, /Disallow:\s*\/backoffice\//i, 'robots.txt must disallow /backoffice/');
 		assert.match(
 			robotsTxt,
-			/Sitemap:\s*https:\/\/warongkon-blog\.vercel\.app\/sitemap-index\.xml/i,
-			'robots.txt must declare Sitemap: https://warongkon-blog.vercel.app/sitemap-index.xml'
+			/Sitemap:\s*https:\/\/warongkon\.dev\/sitemap-index\.xml/i,
+			'robots.txt must declare Sitemap: https://warongkon.dev/sitemap-index.xml'
 		);
 	});
 
@@ -297,8 +297,8 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 		// sitemap-index.xml must reference sitemap-0.xml
 		assert.match(
 			sitemapIndex,
-			/<loc>https:\/\/warongkon-blog\.vercel\.app\/sitemap-0\.xml<\/loc>/,
-			'sitemap-index.xml must point to https://warongkon-blog.vercel.app/sitemap-0.xml'
+			/<loc>https:\/\/warongkon\.dev\/sitemap-0\.xml<\/loc>/,
+			'sitemap-index.xml must point to https://warongkon.dev/sitemap-0.xml'
 		);
 
 		// Check <url> entries and <lastmod> tags in sitemap-0.xml and sitemap.xml
