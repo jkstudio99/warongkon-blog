@@ -36,7 +36,7 @@ for (const part of text.split(/(\s+)/)) {
 }
 ---
 
-<Tag class:list={["reveal-heading", className]} aria-label={text} style={`--reveal-delay:${delay}ms`}>
+<Tag class:list={["reveal-heading", className]} style={`--reveal-delay:${delay}ms`}>
 	<span aria-hidden="true">
 		{
 			items.map((item) =>
@@ -54,4 +54,5 @@ for (const part of text.split(/(\s+)/)) {
 			)
 		}
 	</span>
+	<span class="sr-only">{text}</span>
 </Tag>
