@@ -21,7 +21,7 @@ const { picSize } = Astro.props;
 			{ 'w-[104px] h-[104px]': picSize === 'lg' }
 		]}
 	>
-		<Image src={Ava} width={104} height={104} alt='Warongkon Fukthongyoo' />
+		<Image src={Ava} width={104} height={104} densities={[1, 2]} alt='Warongkon Fukthongyoo' class='h-full w-full object-cover' />
 	</a>
 	<div>
 		<div>
