@@ -36,7 +36,7 @@ export default function FooterTextCycle({ words, interval = 1500 }: FooterTextCy
   }, [count, interval]);
 
   return (
-    <span className="relative inline-grid whitespace-nowrap align-bottom" aria-live="off">
+    <span className="relative inline-grid whitespace-nowrap align-bottom" aria-hidden="true">
       <span className="sr-only">{words[0]}</span>
       {words.map((word, i) => {
         // 0 = visible, 1 = waiting below (next), count - 1 = just left upwards
@@ -57,7 +57,7 @@ export default function FooterTextCycle({ words, interval = 1500 }: FooterTextCy
               // the word that finished leaving jumps back below while invisible
               transition: !active && !above ? { duration: 0 } : SPRING,
             }}
-            style={{ willChange: "transform, opacity, filter" }}
+            style={{ willChange: "transform, opacity, filter", color: active || above ? "#ffffff" : "transparent" }}
           >
             {word}
           </motion.span>

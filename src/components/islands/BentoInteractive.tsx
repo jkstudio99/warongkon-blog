@@ -430,16 +430,18 @@ export default function BentoInteractive({
                 animate={{ x: [0, 62], y: [0, 26] }}
                 transition={{ duration: 2.2, repeat: Infinity, repeatType: "mirror", ease: [0.45, 0.05, 0.55, 0.95] }}
                 className="pointer-events-none absolute top-[94px] left-[84px] z-20"
+                aria-hidden="true"
               >
-                <FramerCursor fill="rgb(202, 54, 178)" name="Ming" align="right" size={19} />
+                <FramerCursor fill="rgb(168, 38, 143)" name="Ming" align="right" size={19} />
               </motion.div>
 
               <motion.div
                 animate={{ x: [0, -24], y: [0, 66] }}
                 transition={{ duration: 1.9, repeat: Infinity, repeatType: "mirror", ease: [0.45, 0.05, 0.55, 0.95] }}
                 className="pointer-events-none absolute top-[34px] right-[76px] z-20"
+                aria-hidden="true"
               >
-                <FramerCursor fill="rgb(0, 168, 37)" name="Jane" align="left" size={19} />
+                <FramerCursor fill="rgb(0, 122, 40)" name="Jane" align="left" size={19} />
               </motion.div>
             </article>
 
