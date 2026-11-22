@@ -1,0 +1,57 @@
+---
+interface Props {
+	text: string;
+	as?: "h1" | "h2" | "h3" | "p" | "span";
+	class?: string;
+	delay?: number;
+}
+
+const { text, as = "span", class: className = "", delay = 0 } = Astro.props;
+const Tag = as;
+const Segmenter = (Intl as any).Segmenter;
+const isThai = /[\u0E00-\u0E7F]/.test(text);
+
+type Item =
+	| { type: "space"; value: string }
+	| { type: "word"; chars: Array<{ ch: string; i: number }> };
+
+const items: Item[] = [];
+let index = 0;
+
+for (const part of text.split(/(\s+)/)) {
+	if (!part) continue;
+	if (/^\s+$/.test(part)) {
+		items.push({ type: "space", value: part });
+		continue;
+	}
+	const graphemes = isThai
+		? [part]
+		: Segmenter
+			? [...new Segmenter("en", { granularity: "grapheme" }).segment(part)].map((s: any) => s.segment)
+			: Array.from(part);
+	items.push({
+		type: "word",
+		chars: graphemes.map((ch: string) => ({ ch, i: index++ })),
+	});
+}
+---
+
+<Tag class:list={["reveal-heading", className]} aria-label={text} style={`--reveal-delay:${delay}ms`}>
+	<span aria-hidden="true">
+		{
+			items.map((item) =>
+				item.type === "space" ? (
+					item.value
+				) : (
+					<span class="reveal-word">
+						{item.chars.map((char) => (
+							<span class="reveal-char" style={`--ri:${char.i}`}>
+								{char.ch}
+							</span>
+						))}
+					</span>
+				)
+			)
+		}
+	</span>
+</Tag>

@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AvaImage from "../assets/portfolio/profile2.png";
 import { ABOUT_DATA } from "../data/portfolio";
 import ContactSection from "../components/portfolio/ContactSection.astro";
+import RevealText from "../components/portfolio/RevealText.astro";
 
 const exportedSkills = [
   { label: "User Interface", skills: ["Conference Booth Design", "Professional Logo Design", "Brand Guidelines", "Icon Design", "Mockup", "Business Card", "Brochure", "Typography", "Well Structured Layout Practice"] },
@@ -42,46 +43,267 @@ const breadcrumbSchema = {
 ---
 
 <BaseLayout title={title} description={description} type="profile" schema={[profilePageSchema, breadcrumbSchema]}>
+ <script slot="head" is:inline>
+  document.documentElement.classList.add("about-motion");
+ </script>
  <div class="about-page">
   <header class="about-intro">
    <div class="about-intro-card">
     <img src={AvaImage.src} alt="Warongkon Fukthongyoo" width="1254" height="1254" loading="eager" decoding="async" class="about-portrait" />
-    <div class="about-intro-heading"><h1>This is Warongkon Fukthongyoo.</h1><p>{ABOUT_DATA.role}</p></div>
+    <div class="about-intro-heading">
+     <RevealText as="h1" text="This is Warongkon Fukthongyoo." />
+     <RevealText as="p" text={ABOUT_DATA.role} delay={140} />
+    </div>
+    <div class="about-arc" aria-hidden="true"></div>
    </div>
    <p class="about-intro-bio">{ABOUT_DATA.bio}</p>
   </header>
   <div class="about-sections">
    <section class="about-section" id="experience">
-    <h2>Work Experience</h2>
-    {[{ title: 'Full-Time', jobs: fullTime }, { title: 'Freelance', jobs: freelance }].map(group => (
-     <div class="about-group"><h3>{group.title}</h3>
-      {group.jobs.map(job => (
-       <details class="about-row"><summary><Image src={job.logo} alt="" width={128} height={128} class="about-logo" /><span class="about-row-main"><strong>{job.company}</strong><span>{job.role}</span></span><span class="about-period">{job.period}</span><span class="about-chevron" aria-hidden="true"></span></summary>
-        <ul>{job.highlights.map(item => <li>{item.label && <strong>{item.label}: </strong>}{item.text}</li>)}</ul>
-       </details>
-      ))}
+    <div class="about-section-inner">
+     <RevealText as="h2" text="Work Experience" />
+     {[{ title: 'Full-Time', jobs: fullTime }, { title: 'Freelance', jobs: freelance }].map(group => (
+      <div class="about-group"><RevealText as="h3" text={group.title} />
+       {group.jobs.map(job => (
+        <details class="about-row">
+         <summary>
+          <Image src={job.logo} alt="" width={100} height={100} class="about-logo" />
+          <span class="about-row-main">
+           <strong>{job.company}</strong>
+           <span class="about-row-role">{job.role}</span>
+           <span class="about-period">{job.period}</span>
+          </span>
+          <svg class="about-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9L12 15.5L19 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+         </summary>
+         <div class="details-body"><div class="details-inner"><ul>{job.highlights.map(item => <li>{item.label && <strong>{item.label}: </strong>}{item.text}</li>)}</ul></div></div>
+        </details>
+       ))}
+      </div>
+     ))}
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="about-section-inner">
+     <RevealText as="h2" text="Education" />
+     {ABOUT_DATA.education.map(edu => <div class="about-row about-static"><Image src={edu.logo} alt="" width={100} height={100} class="about-logo" /><div class="about-row-main"><strong>{edu.degree}</strong><span>{edu.school}</span></div><span class="about-period">{edu.period}</span></div>)}
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="about-section-inner">
+     <RevealText as="h2" text="Certifications & Courses" />
+     {ABOUT_DATA.certifications.map(cert => (
+      <div class="about-row about-static about-cert">
+       <Image src={cert.logo} alt="" width={100} height={100} class="about-logo" />
+       <div class="about-row-main">
+        <strong>{cert.title}</strong>
+        <span>{cert.issuer}</span>
+        <span class="about-period">{cert.duration}</span>
+        <a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+       </div>
+      </div>
+     ))}
+    </div>
+   </section>
+   <section class="about-section">
+    <div class="about-section-inner">
+     <RevealText as="h2" text="Core Skills" />
+     {exportedSkills.map(category => <details class="about-skill"><summary>{category.label}<svg class="about-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9L12 15.5L19 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="details-body"><div class="details-inner"><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></div></div></details>)}
+    </div>
+   </section>
+   <section class="about-section about-section-hobbies">
+    <div class="about-section-inner">
+     <RevealText as="h2" text="My Hobbies" />
+     <div class="about-hobbies">
+      <div class="about-hobbies-track">
+       {[0, 1].map(copy => (
+        <div class="about-hobbies-group" aria-hidden={copy === 1 ? "true" : undefined}>
+         {ABOUT_DATA.hobbies.map(hobby => (
+          <div class="about-hobby">
+           <div class="about-hobby-card"><Image src={hobby.image} alt={hobby.alt} width={198} height={198} /></div>
+           <p>{hobby.label}</p>
+          </div>
+         ))}
+        </div>
+       ))}
+      </div>
      </div>
-    ))}
+    </div>
    </section>
-   <section class="about-section"><h2>Education</h2>
-    {ABOUT_DATA.education.map(edu => <div class="about-row about-static"><Image src={edu.logo} alt="" width={128} height={128} class="about-logo" /><div class="about-row-main"><strong>{edu.degree}</strong><span>{edu.school}</span></div><span class="about-period">{edu.period}</span></div>)}
-   </section>
-   <section class="about-section"><h2>Certifications &amp; Courses</h2>
-    {ABOUT_DATA.certifications.map(cert => <div class="about-row about-static"><Image src={cert.logo} alt="" width={128} height={128} class="about-logo" /><div class="about-row-main"><strong>{cert.title}</strong><span>{cert.issuer} · {cert.duration}</span></div><a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential ↗</a></div>)}
-   </section>
-   <section class="about-section"><h2>Core Skills</h2>
-    {exportedSkills.map(category => <details class="about-skill"><summary>{category.label}<span class="about-chevron" aria-hidden="true"></span></summary><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></details>)}
-   </section>
-   <section class="about-section"><h2>My Hobbies</h2><div class="about-hobbies">{ABOUT_DATA.hobbies.map(hobby => <div><Image src={hobby.image} alt={hobby.alt} width={240} height={240} /><p>{hobby.label}</p></div>)}</div></section>
-   <details class="about-extra"><summary>More about my background</summary><p>{ABOUT_DATA.location} · <a href="tel:+66993831496">{ABOUT_DATA.phone}</a></p><p>{ABOUT_DATA.languages.map(lang => `${lang.name}: ${lang.level}`).join(' · ')}</p><p>{ABOUT_DATA.thesis.title} — <a href={ABOUT_DATA.thesis.caseStudyHref}>View case study</a> · <a href={ABOUT_DATA.thesis.liveHref} target="_blank" rel="noopener noreferrer">gofitrunnow.com</a></p><p><strong>Design tools:</strong> {ABOUT_DATA.toolsDevelopment.designTools.join(', ')}</p><p><strong>Project management:</strong> {ABOUT_DATA.toolsDevelopment.projectManagementTools.join(', ')}</p><p><strong>Design development:</strong> {ABOUT_DATA.designDevelopment.uxUiVisualDesign.join(', ')}</p><p><strong>AI tools:</strong> {ABOUT_DATA.designDevelopment.aiTools.join(', ')}</p></details>
   </div>
   <ContactSection />
  </div>
 </BaseLayout>
 <style>
- .about-page{background:#faf9f5;color:#1a1c1c}.about-intro{max-width:1000px;margin:auto;padding:68px 0 64px}.about-intro-card{display:flex;min-height:278px;overflow:hidden;border:1px solid #c6c6c6;background:#f4f3ee}.about-portrait{width:198px;flex:none;object-fit:cover;object-position:center top}.about-intro-heading{align-self:center;padding:24px}.about-intro-heading h1,.about-intro-heading p{font-family:Merriweather,serif;letter-spacing:-.035em;line-height:1.18}.about-intro-heading h1{font-size:clamp(2rem,3.6vw,3rem);color:#111}.about-intro-heading p{margin-top:8px;font-size:clamp(1.55rem,2.7vw,2.25rem);color:#5d5f5f}.about-intro-bio{margin-top:32px;color:#5d5f5f;font-size:18px;line-height:1.5}
- .about-sections{border-top:1px solid #c6c6c6}.about-section{max-width:1000px;margin:0 auto 64px;padding:64px;border:1px solid #c6c6c6;border-top:0;background:#f4f3ee}.about-section h2{font:400 clamp(30px,3vw,38px)/1.2 Merriweather,serif;letter-spacing:-.03em;margin:0 0 24px}.about-group+.about-group{margin-top:48px}.about-group h3{font:400 24px/1.3 Merriweather,serif;margin:0 0 20px}.about-row{border-bottom:1px solid #dadada}.about-row summary,.about-static{display:flex;align-items:center;gap:20px;padding:20px 0}.about-row summary{cursor:pointer;list-style:none}.about-row summary::-webkit-details-marker,.about-skill summary::-webkit-details-marker{display:none}.about-logo{width:56px;height:56px;object-fit:contain;flex:none}.about-row-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}.about-row-main strong{font:400 19px/1.35 Merriweather,serif}.about-row-main span,.about-period{color:#5d5f5f;font-size:15px;line-height:1.5}.about-period{white-space:nowrap}.about-row ul{margin:0 0 20px 76px;padding-left:18px;color:#454747;line-height:1.65}.about-credential{color:#1a1c1c;white-space:nowrap}.about-chevron{width:10px;height:10px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s}.about-row[open] .about-chevron,.about-skill[open] .about-chevron{transform:rotate(225deg)}.about-skill{border-bottom:1px solid #dadada}.about-skill summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:26px 0;font:400 20px/1.4 Merriweather,serif}.about-skill ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 24px;padding-left:20px;color:#454747}.about-hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.about-hobbies img{width:100%;aspect-ratio:1;object-fit:cover}.about-hobbies p{font:400 18px Merriweather,serif;margin-top:10px;text-transform:capitalize}.about-extra{max-width:1000px;margin:0 auto 64px;padding:24px;border:1px solid #c6c6c6}.about-extra summary{cursor:pointer}.about-extra p{margin-top:12px}
- @media(max-width:1050px){.about-intro{margin:0 24px}.about-section,.about-extra{margin-left:24px;margin-right:24px}}
- @media(max-width:640px){.about-intro{margin:0 20px;padding:40px 0 48px}.about-intro-card{flex-direction:column}.about-portrait{width:100%;height:280px;object-position:center 22%}.about-intro-heading{align-self:stretch}.about-intro-bio{font-size:16px}.about-section{margin:0 20px 40px;padding:28px 20px}.about-row summary,.about-static{flex-wrap:wrap;gap:12px}.about-row-main{flex-basis:calc(100% - 80px)}.about-period{margin-left:68px}.about-row ul{margin-left:30px}.about-hobbies{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.about-skill ul{grid-template-columns:1fr}.about-extra{margin:0 20px 40px}}
- @media(prefers-reduced-motion:reduce){.about-chevron{transition:none}}
+ .about-page{background:#faf9f5;color:#1a1c1c}
+ .about-intro{max-width:1000px;margin:auto;padding:68px 0 64px}
+ .about-intro-card{position:relative;display:flex;min-height:276px;overflow:hidden;border:1px solid #c6c6c6;background:#f4f3ee}
+ .about-portrait{width:219px;height:276px;margin-left:-10px;flex:none;object-fit:cover;object-position:center top}
+ .about-intro-heading{position:relative;z-index:2;flex:1;min-width:0;align-self:center;padding:0 0 0 13px}
+ .about-intro-heading :global(h1),.about-intro-heading :global(p){font-family:Merriweather,serif;letter-spacing:-.04em;line-height:1.2}
+ .about-intro-heading :global(h1){font-size:48px;font-weight:500;color:#111}
+ .about-intro-heading :global(p){margin-top:8px;font-size:36px;color:#5d5f5f}
+ .about-arc{position:absolute;right:-195px;top:135.5px;width:554px;height:425.5px;background:#ff8d4a;pointer-events:none;-webkit-mask-image:url("/portfolio/about-arc.svg");mask-image:url("/portfolio/about-arc.svg");-webkit-mask-size:auto;mask-size:auto;-webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+ .about-intro-bio{margin-top:32px;color:#5d5f5f;font-size:18px;line-height:1.5}
+ .about-sections{display:flex;flex-direction:column;gap:64px;margin-bottom:64px;box-shadow:inset 1px 0 #c6c6c6,inset -1px 0 #c6c6c6}
+ .about-section{padding:0;border-top:1px solid #c6c6c6;border-bottom:1px solid #c6c6c6;background:#faf9f5}
+ .about-section-inner{--pad-x:64px;--pad-y:64px;max-width:1000px;margin:0 auto;padding:var(--pad-y) var(--pad-x);border-left:1px solid #c6c6c6;border-right:1px solid #c6c6c6;background:#f4f3ee}
+ .about-section :global(h2){font:400 clamp(28px,2.8vw,36px)/1.2 Merriweather,serif;letter-spacing:-.03em;margin:0 0 14px}
+ .about-group+.about-group{margin-top:24px}
+ .about-group :global(h3){font:400 24px/1.3 Merriweather,serif;margin:0 0 18px}
+ .about-row{border-bottom:1px solid #c6c6c6}
+ .about-group .about-row{border-bottom-color:#e2e2e2}
+ .about-row summary,.about-static{display:flex;align-items:center;gap:12px;padding:24px 0}
+ .about-row summary{cursor:pointer;list-style:none;position:relative;padding-right:32px}
+ .about-row summary::-webkit-details-marker{display:none}
+ .about-row summary>.about-chevron{position:absolute;right:0;top:50%;margin-top:-10px}
+ .about-row ul{margin:0;padding:0 0 24px 80px;color:#454747;font-size:16px;line-height:1.65}
+ .about-static{display:flex;align-items:flex-start;gap:12px;padding:24px 0}
+ .about-logo{width:50px;height:50px;border-radius:8px;object-fit:contain;flex:none}
+ .about-row-main{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+ .about-row summary .about-row-main{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"company period" "role role";align-items:baseline;column-gap:24px;row-gap:5px}
+ .about-row summary .about-row-main>strong{grid-area:company;min-width:0}
+ .about-row summary .about-row-main>.about-row-role{grid-area:role}
+ .about-row summary .about-row-main>.about-period{grid-area:period;white-space:nowrap;text-align:right}
+ .about-row-main strong{font:400 24px/1.3 Merriweather,serif;letter-spacing:-.02em}
+ .about-row-main span,.about-period{color:#5d5f5f;line-height:1.5}
+ .about-row-role{font-size:16px}
+ .about-period{font-size:18px;white-space:nowrap}
+ .about-static>.about-period{margin-top:2px;line-height:1.3}
+ .about-cert{position:relative}
+ .about-cert .about-row-main{align-items:flex-start}
+ .about-cert .about-period{position:absolute;right:0;top:26px;margin-top:0;line-height:1.3}
+ .about-credential{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 18px;border:1px solid #5d5f5f;border-radius:999px;color:#1a1c1c;font-size:14px;line-height:1.2;text-decoration:none;transition:background-color .25s,color .25s}
+ .about-credential:hover{background:#1a1c1c;color:#faf9f5}
+ .about-skill{border-bottom:1px solid #c6c6c6}
+ .about-skill:last-child{border-bottom:0}
+ .about-skill summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:26px 0;font:400 20px/1.4 Merriweather,serif}
+ .about-skill summary::-webkit-details-marker{display:none}
+ .about-skill ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0 0 24px 20px;color:#454747}
+ .about-chevron{display:block;width:20px;height:20px;flex:none;color:#5d5f5f;transition:transform .3s cubic-bezier(.4,0,.2,1),color .18s ease}
+ .about-row summary:hover .about-chevron,.about-skill summary:hover .about-chevron{color:#9d4400}
+ .about-row[open].is-open .about-chevron,.about-skill[open].is-open .about-chevron{transform:rotate(180deg);color:#9d4400}
+ .about-row .details-body,.about-skill .details-body{display:grid;grid-template-rows:1fr;overflow:hidden}
+ .about-row[data-anim] .details-body,.about-skill[data-anim] .details-body{grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1)}
+ .about-row[data-anim][open].is-open .details-body,.about-skill[data-anim][open].is-open .details-body{grid-template-rows:1fr}
+ .about-row .details-inner,.about-skill .details-inner{min-height:0;overflow:hidden}
+ .about-credential,.about-skill summary,.about-hobby-card{transition:transform .16s cubic-bezier(.22,1,.36,1),color .18s ease,background-color .25s ease}
+ .about-credential:active,.about-skill summary:active{transform:scale(.985)}
+ .about-hobby-card:active{transform:scale(.97)}
+ .about-skill summary:hover{color:#9d4400}
+ .about-skill[open] summary{color:#9d4400}
+ .about-section-hobbies{overflow:hidden}
+ .about-hobbies{overflow:hidden;margin:0 calc(var(--pad-x) * -1);padding:0 var(--pad-x)}
+ .about-hobbies-track{display:flex;width:max-content;animation:about-hobbies-marquee 34s linear infinite}
+ .about-hobbies-group{display:flex;gap:16px;padding-right:16px}
+ .about-hobby{display:flex;flex-direction:column;align-items:center;gap:14px;flex:none}
+ .about-hobby-card{display:flex;align-items:center;justify-content:center;width:130px;height:130px;border:1px solid #dadada;border-radius:8px;background:#faf9f5}
+ .about-hobby-card img{width:99px;height:99px;object-fit:contain}
+ .about-hobby p{margin:0;font-family:"Fragment Mono",monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#5d5f5f}
+ @keyframes about-hobbies-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ @media(max-width:1199px){
+  .about-intro{max-width:1064px;margin:0 auto;padding:68px 32px 52px}
+  .about-intro-card{min-height:252px}
+  .about-portrait{width:213px;height:270px;margin-top:-20px;align-self:flex-start}
+  .about-intro-heading{padding:0 0 0 13px}
+  .about-intro-heading :global(h1){font-size:38px}
+  .about-intro-heading :global(p){font-size:30px}
+  .about-arc{width:387px;height:299.5px;right:-187px;top:27.5px}
+  .about-intro-bio{font-size:16px}
+  .about-sections{gap:32px;margin-bottom:64px}
+  .about-section{padding:0 32px}
+  .about-section-inner{--pad-x:32px;--pad-y:32px;max-width:1000px}
+  .about-section :global(h2){font-size:30px}
+  .about-group :global(h3){font-size:20px;margin-bottom:16px}
+  .about-row-main strong{font-size:20px;line-height:1.3}
+  .about-row-role{font-size:16px}
+  .about-period{font-size:16px}
+  .about-row summary,.about-static{padding:20px 0}
+  .about-cert .about-period{top:22px}
+ }
+ @media(max-width:809px){
+  .about-intro{max-width:548px;margin:0 auto;padding:68px 24px 24px}
+  .about-intro-card{display:block;min-height:0}
+  .about-portrait{width:calc(100% + 20px);height:460px;margin:-5px -10px 0;object-position:center 20%}
+  .about-intro-heading{padding:24px 0 23px;align-self:stretch}
+  .about-intro-heading :global(h1){font-size:32px}
+  .about-intro-heading :global(p){font-size:25px;margin-top:4px}
+  .about-arc{width:322px;height:250px;right:-196px;top:-129px;background:#ea6c11}
+  .about-intro-bio{font-size:16px;text-align:center}
+  .about-sections{gap:24px;margin-bottom:40px}
+  .about-section{padding:0 24px}
+  .about-section-inner{--pad-x:16px;--pad-y:32px;max-width:500px}
+  .about-section :global(h2){font-size:25px;line-height:1.2;margin-bottom:14px}
+  .about-group :global(h3){font-size:18px;line-height:1.3;margin-bottom:16px}
+  .about-row-main strong{font-size:18px;line-height:1.3}
+  .about-row-role{font-size:14px}
+  .about-period{font-size:15px}
+  .about-row summary,.about-static{align-items:flex-start;gap:10px;padding:20px 0}
+  .about-row summary>.about-chevron{top:20px;margin-top:0}
+  .about-row-main{flex-basis:calc(100% - 62px)}
+  .about-row summary .about-row-main{grid-template-columns:minmax(0,1fr);grid-template-areas:"company" "role" "period";column-gap:0;row-gap:4px}
+  .about-row summary .about-row-main>.about-period{text-align:left;margin-top:2px}
+  .about-static{flex-wrap:wrap}
+  .about-static>.about-period{flex-basis:calc(100% - 62px);margin-left:60px;margin-top:2px;text-align:left}
+  .about-cert .about-period{position:static;margin-top:4px}
+  .about-row ul{padding-left:20px}
+  .about-skill ul{grid-template-columns:1fr}
+ }
+ @media(prefers-reduced-motion:reduce){.about-chevron,.about-credential,.about-skill summary,.about-hobby-card{transition:none}.about-credential:active,.about-skill summary:active,.about-hobby-card:active{transform:none}.about-hobbies-track{animation:none}}
+ @media(scripting:none){.about-row[open] .about-chevron,.about-skill[open] .about-chevron{transform:rotate(180deg)}}
 </style>
+
+<script is:inline>
+ (() => {
+  const headings = [...document.querySelectorAll(".reveal-heading")];
+  if (!headings.length) return;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)) {
+   headings.forEach((el) => el.classList.add("is-revealed"));
+   return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+   for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add("is-revealed");
+    observer.unobserve(entry.target);
+   }
+  }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+  headings.forEach((el) => observer.observe(el));
+ })();
+
+ (() => {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".about-row, .about-skill").forEach((details) => {
+   const summary = details.querySelector("summary");
+   const body = details.querySelector(".details-body");
+   if (!summary || !body) return;
+   details.classList.toggle("is-open", details.open);
+   if (reduce) {
+    details.addEventListener("toggle", () => details.classList.toggle("is-open", details.open));
+    return;
+   }
+   details.dataset.anim = "";
+   let timer = 0;
+   summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    clearTimeout(timer);
+    if (details.open) {
+     if (!details.classList.contains("is-open")) {
+      details.classList.add("is-open");
+      return;
+     }
+     details.classList.remove("is-open");
+     timer = window.setTimeout(() => {
+      details.open = false;
+      details.classList.remove("is-open");
+     }, 320);
+    } else {
+     details.open = true;
+     void body.offsetHeight;
+     details.classList.add("is-open");
+    }
+   });
+   details.addEventListener("toggle", () => details.classList.toggle("is-open", details.open));
+  });
+ })();
+</script>

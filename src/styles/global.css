@@ -444,3 +444,40 @@ input, textarea { caret-color:#9d4400; }
 @keyframes footer-word-in { from { transform: translateY(28px); } }
 .footer-word-in { animation: footer-word-in .45s cubic-bezier(.22,1,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { .footer-word-in { animation: none; } }
+
+/* Editorial text reveal, matched to the Framer About page:
+   per-character opacity + blur + rise, staggered on first view. */
+.reveal-heading .reveal-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.reveal-heading .reveal-char {
+  display: inline-block;
+}
+
+.about-motion .reveal-heading .reveal-char {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(10px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-delay, 0ms) + var(--ri, 0) * 22ms);
+}
+
+.about-motion .reveal-heading.is-revealed .reveal-char {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-motion .reveal-heading .reveal-char {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
