@@ -66,7 +66,7 @@ const websiteEntity = {
 	description: SITE_DESCRIPTION,
 	inLanguage: 'th-TH',
 	publisher: {
-		'@id': 'https://warongkon.dev/#person'
+		'@id': 'https://warongkon.dev/#organization'
 	},
 	potentialAction: {
 		'@type': 'SearchAction',
@@ -115,10 +115,30 @@ const personEntity = {
 	knowsAbout: SITE_AUTHOR.knowsAbout
 };
 
+// Brand entity used as the Article publisher so rich-result validators get
+// the Organization + logo pair they expect, while the author stays a Person.
+const organizationEntity = {
+	'@type': 'Organization',
+	'@id': 'https://warongkon.dev/#organization',
+	name: 'Warongkon',
+	alternateName: ['Warongkon Blog', 'Warongkon Tech Blog', 'warongkon.dev'],
+	url: 'https://warongkon.dev/',
+	logo: {
+		'@type': 'ImageObject',
+		'@id': 'https://warongkon.dev/#logo',
+		url: new URL('/og-default.png', siteUrl).toString(),
+		width: 1200,
+		height: 630
+	},
+	image: { '@id': 'https://warongkon.dev/#logo' },
+	founder: { '@id': 'https://warongkon.dev/#person' },
+	sameAs: SITE_AUTHOR.sameAs
+};
+
 const pageSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 const jsonLdGraph = {
 	'@context': 'https://schema.org',
-	'@graph': [websiteEntity, personEntity, ...pageSchemas]
+	'@graph': [organizationEntity, websiteEntity, personEntity, ...pageSchemas]
 };
 ---
 
@@ -143,6 +163,8 @@ const jsonLdGraph = {
 
 <!-- Canonical & Pagination URLs -->
 {shouldEmitCanonical && <link rel='canonical' href={canonicalURL} />}
+<link rel='alternate' hreflang='th-TH' href={canonicalURL} />
+<link rel='alternate' hreflang='x-default' href={canonicalURL} />
 {prevUrl && <link rel='prev' href={new URL(prevUrl, siteUrl)} />}
 {nextUrl && <link rel='next' href={new URL(nextUrl, siteUrl)} />}
 
@@ -170,6 +192,19 @@ const jsonLdGraph = {
 <meta property='og:title' content={title} />
 <meta property='og:description' content={description} />
 <meta property='og:image' content={resolvedImageUrl} />
+<meta property='og:image:secure_url' content={resolvedImageUrl} />
+<meta
+	property='og:image:type'
+	content={
+		resolvedImageUrl.endsWith('.png')
+			? 'image/png'
+			: resolvedImageUrl.endsWith('.webp')
+				? 'image/webp'
+				: resolvedImageUrl.endsWith('.svg')
+					? 'image/svg+xml'
+					: 'image/jpeg'
+	}
+/>
 <meta property='og:image:alt' content={resolvedImageAlt} />
 <meta property='og:image:width' content='1200' />
 <meta property='og:image:height' content='630' />

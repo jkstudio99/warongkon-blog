@@ -1,5 +1,12 @@
 {
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/robots.txt",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "destination": "/robots-vercel.txt"
+    }
+  ],
   "redirects": [
     {
       "source": "/blog",
@@ -13,6 +20,13 @@
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": ".*\\.vercel\\.app" }],
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

@@ -1,0 +1,5 @@
+# Non-canonical deployment host.
+# warongkon.dev is the only indexable origin; deployment and preview URLs
+# must never compete with it in search results.
+User-agent: *
+Disallow: /

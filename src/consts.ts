@@ -7,6 +7,13 @@ export const SITE_TAGLINE =
 export const SITE_DESCRIPTION =
 	'Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development (Next.js, WordPress, Shopify), AI-powered visual content, and Thai tech & AI articles.';
 
+// Search-result sized variants: keep the <title> under ~65 chars and the
+// meta description under ~160 chars so Google and AI answer engines show
+// the full snippet instead of truncating it.
+export const HOME_TITLE = 'Warongkon Fukthongyoo — Senior Digital Designer & Tech Blog';
+export const HOME_DESCRIPTION =
+	'Senior Digital Designer in Bangkok — 5+ years in e-commerce UX/UI, design systems, web development and AI visual content, plus Thai tech & AI articles.';
+
 export const SITE_KEYWORDS: string[] = [
 	'warongkon',
 	'Warongkon',

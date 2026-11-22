@@ -1,7 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import { getImage } from "astro:assets";
-import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION } from "../consts";
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, HOME_TITLE, HOME_DESCRIPTION } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../components/portfolio/HeroSection.astro";
 import DisciplineTicker from "../components/portfolio/DisciplineTicker.astro";
@@ -52,7 +52,7 @@ const [optimizedPortrait, ...resolvedFlags] = await Promise.all([
 ]);
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
-const homeTitle = `${SITE_TITLE} — ${SITE_TAGLINE}`;
+const homeTitle = HOME_TITLE;
 
 const homeCollectionSchema = {
 	"@type": "CollectionPage",
@@ -86,9 +86,31 @@ const homeBreadcrumbSchema = {
 		},
 	],
 };
+
+// Answer engines quote FAQ blocks verbatim, so the visible questions and
+// answers on the page are also published as FAQPage structured data.
+const homeFaqSchema = {
+	"@type": "FAQPage",
+	"@id": `${siteOrigin}/#faq`,
+	url: `${siteOrigin}/`,
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
+	inLanguage: "th-TH",
+	mainEntity: FAQ_DATA.items.map((item) => ({
+		"@type": "Question",
+		name: item.question,
+		acceptedAnswer: {
+			"@type": "Answer",
+			text: item.answer,
+		},
+	})),
+};
 ---
 
-<BaseLayout title={homeTitle} description={SITE_DESCRIPTION} schema={[homeCollectionSchema, homeBreadcrumbSchema]}>
+<BaseLayout
+	title={homeTitle}
+	description={HOME_DESCRIPTION}
+	schema={[homeCollectionSchema, homeFaqSchema, homeBreadcrumbSchema]}
+>
 	<HeroSection />
 	<DisciplineTicker />
 	<ServicesSection />

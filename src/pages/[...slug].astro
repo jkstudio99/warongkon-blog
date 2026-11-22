@@ -127,12 +127,22 @@ const blogPostingSchema = {
 	datePublished: pubDate.toISOString(),
 	dateModified: (updatedDate || pubDate).toISOString(),
 	author: { "@id": "https://warongkon.dev/#person" },
-	publisher: { "@id": "https://warongkon.dev/#person" },
+	publisher: { "@id": "https://warongkon.dev/#organization" },
 	url: canonicalUrl,
 	keywords: (tags || []).join(", "),
 	articleSection: tags?.[0] || "Technology",
 	wordCount,
 	inLanguage: "th-TH",
+	isPartOf: { "@id": "https://warongkon.dev/#website" },
+	isAccessibleForFree: true,
+	about: (tags || []).map((tag) => ({ "@type": "Thing", name: tag })),
+	mentions: (tags || []).map((tag) => ({ "@type": "Thing", name: tag })),
+	// Tells voice assistants and AI answer engines which blocks answer
+	// "what is this article about" without re-reading the whole page.
+	speakable: {
+		"@type": "SpeakableSpecification",
+		cssSelector: ["h1", ".article-summary"],
+	},
 };
 
 const breadcrumbSchema = {
@@ -256,7 +266,7 @@ const breadcrumbSchema = {
 
 						{
 							showDek && (
-								<p class="mt-4 max-w-[68ch] font-thai text-[1.05rem] leading-[1.72] text-[#454747] sm:text-[1.125rem]">
+								<p class="article-summary mt-4 max-w-[68ch] font-thai text-[1.05rem] leading-[1.72] text-[#454747] sm:text-[1.125rem]">
 									{description}
 								</p>
 							)
