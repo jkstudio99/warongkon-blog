@@ -1,6 +1,10 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
+// Google Tag Manager container. Public by design (it is served to every
+// visitor); kept here so previews and production share one source of truth.
+export const GTM_CONTAINER_ID = 'GTM-MXH6LZZS';
+
 export const SITE_TITLE = 'Warongkon';
 export const SITE_TAGLINE =
 	'Senior Digital Designer — UX/UI Design, Web Development, AI Visual Content & Tech Blog';
