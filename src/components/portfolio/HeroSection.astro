@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+import { existsSync } from "node:fs";
+import { HERO_DATA, PORTFOLIO_ASSETS } from "@src/data/portfolio";
+import HeroTypingWord from "@src/components/islands/HeroTypingWord.tsx";
+import FramerButton from "./FramerButton.astro";
+const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.url)) ? "/resume.pdf" : HERO_DATA.ctaHref;
+---
+<section aria-label="Introduction" class="portfolio-hero">
+  <div class="hero-copy"><div class="hero-text">
+    <div><p class="hero-role">{HERO_DATA.roleLabel}</p>
+      <h1 class="hero-headline">{HERO_DATA.headlinePrefix}<br />{HERO_DATA.headlineSecondLine}<br /><HeroTypingWord client:load words={HERO_DATA.typingWords} /></h1>
+    </div>
+    <p class="hero-bio">{HERO_DATA.bio}</p>
+    <div><FramerButton href={resumeHref}>{HERO_DATA.ctaLabel}</FramerButton></div>
+  </div></div>
+  <div class="hero-visual">
+    <div class="hero-portrait"><Image src={PORTFOLIO_ASSETS.portrait} alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer and Software Developer" widths={[390, 640, 960]} sizes="(max-width: 809px) 50vw, calc(50vw - 245px)" width={640} height={810} loading="eager" fetchpriority="high" /></div>
+    <div class="hero-metrics" aria-label="Professional experience">
+      {HERO_DATA.metrics.map(metric => (<div class="hero-metric"><p class="hero-metric-number">{metric.value}<span>{metric.suffix}</span></p><p class="hero-metric-label">{metric.label}</p></div>))}
+    </div>
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+</section>
+<style>
+  .portfolio-hero { position:relative; display:grid; grid-template-columns:1fr 1fr; min-height:90svh; margin-top:-60px; border:1px solid #c6c6c6; border-top:0; }
+  .hero-copy { position:relative; z-index:1; display:flex; align-items:center; padding:60px 32px 0 64px; }
+  .hero-text { width:100%; display:flex; flex-direction:column; gap:20px; position:relative; z-index:1; }
+  .hero-role { font:500 24px/1.3 'Merriweather', 'Sarabun', serif; letter-spacing:-.02em; color:#5d5f5f; margin-bottom:12px; }
+  .hero-headline { font:500 60px/1.2 'Merriweather', 'Sarabun', serif; letter-spacing:-.04em; }
+  .hero-bio { font-size:18px; line-height:1.5; color:#454747; max-width:490px; }
+  .hero-visual { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) 245px; min-width:0; overflow:hidden; }
+  .hero-portrait { position:relative; min-width:0; min-height:100%; }
+  .hero-portrait img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; object-position:center top; }
+  .hero-metrics { padding-top:60px; display:flex; flex-direction:column; }
+  .hero-metric { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:32px; border-left:1px solid #c6c6c6; }
+  .hero-metric + .hero-metric { border-top:1px solid #c6c6c6; }
+  .hero-metric-number { font-size:48px; line-height:1.2; letter-spacing:-.04em; }
+  .hero-metric-number span { color:#ea6c11; }
+  .hero-metric-label { font-size:12px; letter-spacing:.16em; font-weight:600; color:#454747; }
+  .hero-glow { pointer-events:none; position:absolute; inset:auto 0 0; z-index:0; height:100px; background:radial-gradient(ellipse at 48% 100%,#c9ffbf99,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffd7dbaa,transparent 50%),radial-gradient(ellipse at 0 100%,#ffd7dbaa,transparent 50%); }
+  @media (min-width:810px) and (max-width:1199px) {
+    .hero-copy { padding-left:32px; }
+    .hero-headline { font-size:52px; }
+    .hero-visual { grid-template-columns:minmax(0,1fr) 160px; }
+    .hero-metric { padding:16px; }
+  }
+  @media (max-width:809px) {
+    .portfolio-hero { display:flex; flex-direction:column; min-height:0; }
+    .hero-copy { padding:100px 24px 32px; }
+    .hero-role { font-size:18px; }
+    .hero-headline { font-size:44px; }
+    .hero-bio { font-size:16px; }
+    .hero-visual { grid-template-columns:1fr 1fr; height:336px; border-top:1px solid #c6c6c6; overflow:hidden; }
+    .hero-metrics { padding-top:0; }
+    .hero-metric { padding:16px; }
+    .hero-metric-number { font-size:32px; }
+    .hero-metric-label { font-size:10px; }
+    .hero-glow { display:none; }
+  }
+</style>

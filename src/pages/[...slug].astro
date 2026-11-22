@@ -1,25 +1,25 @@
 ---
-import { type CollectionEntry, getCollection } from 'astro:content';
-import { Image, getImage } from 'astro:assets';
-import Prose from '../components/Prose.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import AboutTheAuthor from '../components/widgets/AboutTheAuthor.astro';
-import TableOfContent from '../components/widgets/TableOfContent.astro';
-import { slugify } from '../utils';
-import { SITE_TITLE, SITE_AUTHOR } from '../consts';
-import { loadEnv } from 'vite';
+import { type CollectionEntry, getCollection } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import Prose from "../components/Prose.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import AboutTheAuthor from "../components/widgets/AboutTheAuthor.astro";
+import TableOfContent from "../components/widgets/TableOfContent.astro";
+import { slugify } from "../utils";
+import { SITE_TITLE, SITE_AUTHOR } from "../consts";
+import { loadEnv } from "vite";
 
 const { GISCUS_REPO, GISCUS_REPO_ID, GISCUS_CATEGORY, GISCUS_CATEGORY_ID } = loadEnv(
-	process.env.NODE_ENV || 'production',
+	process.env.NODE_ENV || "production",
 	process.cwd(),
-	''
+	""
 );
 
-type BlogPost = CollectionEntry<'blog'>;
+type BlogPost = CollectionEntry<"blog">;
 
 export async function getStaticPaths() {
-	const posts = (await getCollection('blog')).sort(
+	const posts = (await getCollection("blog")).sort(
 		(a: BlogPost, b: BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 
@@ -54,8 +54,8 @@ export async function getStaticPaths() {
 				post,
 				prevPost,
 				nextPost,
-				relatedPosts: scoredRelated
-			}
+				relatedPosts: scoredRelated,
+			},
 		};
 	});
 }
@@ -69,22 +69,22 @@ interface Props {
 
 const { post, prevPost, nextPost, relatedPosts } = Astro.props;
 const {
-	data: { title, seoTitle, description, coverImage, pubDate, updatedDate, tags }
+	data: { title, seoTitle, description, coverImage, pubDate, updatedDate, tags },
 } = post;
 const { Content, headings } = await post.render();
 
-let ogImageUrl = '/og-default.png';
-if (coverImage && coverImage.format !== 'svg') {
+let ogImageUrl = "/og-default.png";
+if (coverImage && coverImage.format !== "svg") {
 	try {
 		const optimizedOg = await getImage({
 			src: coverImage,
 			width: 1200,
-			format: 'jpg',
-			quality: 82
+			format: "jpg",
+			quality: 82,
 		});
 		ogImageUrl = optimizedOg.src;
 	} catch {
-		ogImageUrl = '/og-default.png';
+		ogImageUrl = "/og-default.png";
 	}
 }
 
@@ -93,20 +93,20 @@ const effectiveTitle = /warongkon/i.test(baseSeoTitle)
 	? baseSeoTitle
 	: `${baseSeoTitle} | ${SITE_TITLE}`;
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/${post.slug}/`;
-const rawBody = post.body || '';
-const wordCount = Math.max(1, rawBody.trim().split(/\s+/).filter(Boolean).length);
+const rawBody = post.body || "";
+const wordCount = Math.max(1, rawBody.trim().split(/s+/).filter(Boolean).length);
 const readingTimeMinutes = Math.max(1, Math.ceil(rawBody.length / 900));
 const hasDistinctUpdatedDate = Boolean(updatedDate && updatedDate.valueOf() !== pubDate.valueOf());
 const hasHeadings = Array.isArray(headings) && headings.some((h: any) => h.depth === 2 || h.depth === 3);
 
 const blogPostingSchema = {
-	'@type': 'BlogPosting',
-	'@id': `${canonicalUrl}#article`,
+	"@type": "BlogPosting",
+	"@id": `${canonicalUrl}#article`,
 	mainEntityOfPage: {
-		'@type': 'WebPage',
-		'@id': canonicalUrl
+		"@type": "WebPage",
+		"@id": canonicalUrl,
 	},
 	headline: title,
 	alternativeHeadline: baseSeoTitle,
@@ -114,42 +114,23 @@ const blogPostingSchema = {
 	image: [new URL(ogImageUrl, siteOrigin).toString()],
 	datePublished: pubDate.toISOString(),
 	dateModified: (updatedDate || pubDate).toISOString(),
-	author: {
-		'@id': 'https://warongkon-blog.vercel.app/#person'
-	},
-	publisher: {
-		'@id': 'https://warongkon-blog.vercel.app/#person'
-	},
+	author: { "@id": "https://warongkon-blog.vercel.app/#person" },
+	publisher: { "@id": "https://warongkon-blog.vercel.app/#person" },
 	url: canonicalUrl,
-	keywords: (tags || []).join(', '),
-	articleSection: tags?.[0] || 'Technology',
+	keywords: (tags || []).join(", "),
+	articleSection: tags?.[0] || "Technology",
 	wordCount,
-	inLanguage: 'th-TH'
+	inLanguage: "th-TH",
 };
 
 const breadcrumbSchema = {
-	'@type': 'BreadcrumbList',
-	'@id': `${canonicalUrl}#breadcrumb`,
+	"@type": "BreadcrumbList",
+	"@id": `${canonicalUrl}#breadcrumb`,
 	itemListElement: [
-		{
-			'@type': 'ListItem',
-			position: 1,
-			name: 'Home',
-			item: `${siteOrigin}/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 2,
-			name: 'Posts',
-			item: `${siteOrigin}/posts/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 3,
-			name: title,
-			item: canonicalUrl
-		}
-	]
+		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "Posts", item: `${siteOrigin}/posts/` },
+		{ "@type": "ListItem", position: 3, name: title, item: canonicalUrl },
+	],
 };
 ---
 
@@ -158,80 +139,77 @@ const breadcrumbSchema = {
 	description={description}
 	image={ogImageUrl}
 	imageAlt={title}
-	type='article'
+	type="article"
 	pubDate={pubDate}
 	updatedDate={updatedDate || pubDate}
 	tags={tags}
 	schema={[blogPostingSchema, breadcrumbSchema]}
 >
-	<div class='container gap-10 lg:flex'>
-		<div class='min-w-0 grow overflow-hidden'>
-			<article>
-				<nav aria-label='Breadcrumb' class='mb-6 text-sm text-zinc-500 dark:text-zinc-400'>
-					<ol class='flex flex-wrap items-center gap-2'>
-						<li>
-							<a href='/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Home</a>
-						</li>
-						<li aria-hidden='true'>/</li>
-						<li>
-							<a href='/posts/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Posts</a>
-						</li>
-						<li aria-hidden='true'>/</li>
-						<li class='truncate max-w-[280px] sm:max-w-[480px] font-medium text-zinc-800 dark:text-zinc-200' aria-current='page'>
+	<div class="mx-auto max-w-[1440px] gap-12 px-5 pt-10 pb-20 sm:px-6 md:px-10 lg:flex xl:px-16">
+		<div class="min-w-0 grow overflow-hidden">
+			<article class="mx-auto max-w-[820px]">
+				<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
+					<ol class="flex flex-wrap items-center gap-2">
+						<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
+						<li aria-hidden="true">/</li>
+						<li><a href="/posts/" class="no-underline hover:text-[#1a1c1c]">Posts</a></li>
+						<li aria-hidden="true">/</li>
+						<li class="max-w-[260px] truncate font-medium text-[#1a1c1c] sm:max-w-[480px]" aria-current="page">
 							{title}
 						</li>
 					</ol>
 				</nav>
 
 				<Prose>
-					<header class='mb-10'>
-						<h1 class='!mb-6 !leading-[1.2]'>{title}</h1>
-						<div class='flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-zinc-600 dark:text-zinc-300'>
-							<div class='flex items-center gap-2'>
+					<header class="mb-10">
+						<h1 class="!mb-6 !leading-[1.25]">{title}</h1>
+						<div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-[#454747]">
+							<div class="flex items-center gap-2">
 								<span>โดย</span>
 								<a
-									href='/about/'
-									class='font-semibold text-zinc-900 underline decoration-zinc-400 underline-offset-4 hover:decoration-zinc-900 dark:text-zinc-100 dark:hover:decoration-zinc-100'
+									href="/about/"
+									class="font-semibold text-[#1a1c1c] underline decoration-[#ea6c11]/50 underline-offset-4 hover:text-[#ea6c11] hover:decoration-[#ea6c11]"
 								>
 									{SITE_AUTHOR.name}
 								</a>
 							</div>
-							<div class='flex items-center gap-2'>
+							<div class="flex items-center gap-2">
 								<svg
-									xmlns='http://www.w3.org/2000/svg'
-									width='18'
-									height='18'
-									viewBox='0 0 24 24'
-									fill='none'
-									stroke='currentColor'
-									stroke-width='2'
-									stroke-linecap='round'
-									stroke-linejoin='round'
-									class='lucide lucide-calendar-days'
-									><path d='M8 2v4'></path><path d='M16 2v4'></path><rect width='18' height='18' x='3' y='4' rx='2'
-									></rect><path d='M3 10h18'></path><path d='M8 14h.01'></path><path d='M12 14h.01'></path><path
-										d='M16 14h.01'></path><path d='M8 18h.01'></path><path d='M12 18h.01'></path><path d='M16 18h.01'
-									></path></svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="16"
+									height="16"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
 								>
+									<path d="M8 2v4" />
+									<path d="M16 2v4" />
+									<rect width="18" height="18" x="3" y="4" rx="2" />
+									<path d="M3 10h18" />
+								</svg>
 								<span>
 									เผยแพร่ <FormattedDate date={pubDate} />
 								</span>
 								{
 									hasDistinctUpdatedDate && updatedDate && (
-										<span class='text-zinc-500 dark:text-zinc-400'>
+										<span class="text-[#5d5f5f]">
 											(อัปเดต <FormattedDate date={updatedDate} />)
 										</span>
 									)
 								}
 							</div>
-							<div class='flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400'>
+							<div class="flex items-center gap-1.5 text-[#5d5f5f]">
 								<span>• อ่านประมาณ {readingTimeMinutes} นาที</span>
 							</div>
-							<div class='flex flex-wrap gap-2'>
+							<div class="flex flex-wrap gap-2">
 								{
 									(tags || [])?.map((tag: string) => (
 										<a
-											class='rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold text-zinc-700 no-underline transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
+											class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-3 py-1 text-xs font-semibold text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
 											href={`/tags/${slugify(tag)}/`}
 										>
 											{tag}
@@ -244,16 +222,16 @@ const breadcrumbSchema = {
 
 					{
 						coverImage && (
-							<figure class='mb-12 overflow-hidden'>
+							<figure class="mb-12 overflow-hidden">
 								<Image
-									class='m-0 w-full rounded-[2rem] shadow-2xl shadow-black/10'
+									class="m-0 w-full rounded-2xl border border-[#e2e2e2] shadow-lg shadow-black/5"
 									src={coverImage}
 									alt={title}
 									width={960}
 									widths={[480, 768, 960]}
-									sizes='(max-width: 768px) 100vw, 880px'
-									loading='eager'
-									fetchpriority='high'
+									sizes="(max-width: 768px) 100vw, 820px"
+									loading="eager"
+									fetchpriority="high"
 								/>
 							</figure>
 						)
@@ -261,16 +239,16 @@ const breadcrumbSchema = {
 
 					{
 						hasHeadings && (
-							<details class='not-prose mb-8 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-800/40 md:hidden'>
-								<summary class='cursor-pointer text-base font-bold text-zinc-900 dark:text-zinc-100'>
+							<details class="not-prose mb-8 rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 md:hidden">
+								<summary class="cursor-pointer text-base font-bold text-[#1a1c1c]">
 									สารบัญบทความ (Table of Contents)
 								</summary>
-								<ul class='mt-3 space-y-2 text-sm text-zinc-700 dark:text-zinc-300'>
+								<ul class="mt-3 space-y-2 text-sm text-[#454747]">
 									{headings
 										.filter((h: any) => h.depth === 2 || h.depth === 3)
 										.map((h: any) => (
-											<li class={h.depth === 3 ? 'pl-4' : ''}>
-												<a href={`#${h.slug}`} class='hover:underline'>
+											<li class={h.depth === 3 ? "pl-4" : ""}>
+												<a href={`#${h.slug}`} class="no-underline hover:text-[#ea6c11]">
 													{h.text}
 												</a>
 											</li>
@@ -283,25 +261,25 @@ const breadcrumbSchema = {
 					<Content />
 				</Prose>
 
-				<div class='mt-10 md:hidden'>
+				<div class="mt-10 md:hidden">
 					<AboutTheAuthor />
 				</div>
 
 				{
 					(prevPost || nextPost) && (
 						<nav
-							aria-label='Adjacent articles'
-							class='mt-12 grid gap-4 border-t border-zinc-200 pt-8 dark:border-zinc-800 sm:grid-cols-2'
+							aria-label="Adjacent articles"
+							class="mt-12 grid gap-4 border-t border-[#e2e2e2] pt-8 sm:grid-cols-2"
 						>
 							{prevPost ? (
 								<a
 									href={`/${prevPost.slug}/`}
-									class='group rounded-2xl border border-zinc-200 p-4 no-underline transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600'
+									class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 no-underline transition-colors hover:border-[#c6c6c6]"
 								>
-									<span class='block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400'>
+									<span class="block font-mono text-[11px] font-semibold uppercase tracking-wide text-[#5d5f5f]">
 										&larr; บทความก่อนหน้า (Previous)
 									</span>
-									<span class='mt-1 block text-base font-bold text-zinc-900 group-hover:underline dark:text-zinc-100'>
+									<span class="mt-1.5 block font-thai text-base font-bold text-[#1a1c1c] group-hover:text-[#ea6c11]">
 										{prevPost.data.title}
 									</span>
 								</a>
@@ -311,12 +289,12 @@ const breadcrumbSchema = {
 							{nextPost && (
 								<a
 									href={`/${nextPost.slug}/`}
-									class='group rounded-2xl border border-zinc-200 p-4 text-right no-underline transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600'
+									class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-4 text-right no-underline transition-colors hover:border-[#c6c6c6]"
 								>
-									<span class='block text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400'>
+									<span class="block font-mono text-[11px] font-semibold uppercase tracking-wide text-[#5d5f5f]">
 										บทความถัดไป (Next) &rarr;
 									</span>
-									<span class='mt-1 block text-base font-bold text-zinc-900 group-hover:underline dark:text-zinc-100'>
+									<span class="mt-1.5 block font-thai text-base font-bold text-[#1a1c1c] group-hover:text-[#ea6c11]">
 										{nextPost.data.title}
 									</span>
 								</a>
@@ -327,28 +305,25 @@ const breadcrumbSchema = {
 
 				{
 					relatedPosts && relatedPosts.length > 0 && (
-						<section
-							aria-label='Related posts'
-							class='mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800'
-						>
-							<h2 class='mb-6 text-2xl font-bold text-zinc-900 dark:text-zinc-100'>
+						<section aria-label="Related posts" class="mt-12 border-t border-[#e2e2e2] pt-8">
+							<h2 class="mb-6 font-serif text-2xl font-medium text-[#1a1c1c]">
 								บทความที่เกี่ยวข้อง (Related Posts)
 							</h2>
-							<div class='grid gap-4 sm:grid-cols-2'>
+							<div class="grid gap-4 sm:grid-cols-2">
 								{relatedPosts.map((rel: BlogPost) => (
-									<article class='rounded-2xl border border-zinc-200 p-5 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600'>
-										<div class='mb-2 text-xs font-medium text-zinc-500 dark:text-zinc-400'>
+									<article class="group rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-5 transition-colors hover:border-[#c6c6c6]">
+										<div class="mb-2 font-mono text-xs font-medium text-[#5d5f5f]">
 											<FormattedDate date={rel.data.pubDate} />
 										</div>
-										<h3 class='mb-2 text-lg font-bold leading-snug'>
+										<h3 class="mb-2 font-thai text-lg font-bold leading-snug text-[#1a1c1c]">
 											<a
 												href={`/${rel.slug}/`}
-												class='text-zinc-900 no-underline hover:underline dark:text-zinc-100'
+												class="text-inherit no-underline transition-colors group-hover:text-[#ea6c11]"
 											>
 												{rel.data.title}
 											</a>
 										</h3>
-										<p class='line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400'>
+										<p class="line-clamp-2 font-thai text-sm text-[#5d5f5f]">
 											{rel.data.description}
 										</p>
 									</article>
@@ -361,29 +336,30 @@ const breadcrumbSchema = {
 				{
 					GISCUS_REPO && (
 						<script
-							id='giscus-script'
+							id="giscus-script"
 							is:inline
-							src='https://giscus.app/client.js'
+							src="https://giscus.app/client.js"
 							data-repo={GISCUS_REPO}
 							data-repo-id={GISCUS_REPO_ID}
 							data-category={GISCUS_CATEGORY}
 							data-category-id={GISCUS_CATEGORY_ID}
-							data-mapping='pathname'
-							data-strict='0'
-							data-reactions-enabled='1'
-							data-emit-metadata='0'
-							data-input-position='bottom'
-							data-theme='preferred_color_scheme'
-							data-lang='en'
-							crossorigin='anonymous'
+							data-mapping="pathname"
+							data-strict="0"
+							data-reactions-enabled="1"
+							data-emit-metadata="0"
+							data-input-position="bottom"
+							data-theme="light"
+							data-lang="en"
+							crossorigin="anonymous"
 							async
 						/>
 					)
 				}
 			</article>
 		</div>
-		<aside class='hidden w-[300px] shrink-0 md:block' aria-label='Article sidebar'>
-			<div class='mb-4'>
+
+		<aside class="hidden w-[300px] shrink-0 lg:block" aria-label="Article sidebar">
+			<div class="mb-5">
 				<AboutTheAuthor />
 			</div>
 			{hasHeadings && <TableOfContent headings={headings} />}
@@ -392,32 +368,21 @@ const breadcrumbSchema = {
 </BaseLayout>
 
 <script async is:inline>
-	const anchors = document.querySelectorAll('.prose h2[id], .prose h3[id]');
-	const links = document.querySelectorAll('nav.toc ul li a');
+	const anchors = document.querySelectorAll(".prose h2[id], .prose h3[id]");
+	const links = document.querySelectorAll("nav.toc ul li a");
 
 	function observeToc() {
-		if (typeof anchors != 'undefined' && anchors != null && typeof links != 'undefined' && links != null) {
-			let scrollTop = window.scrollY;
-
-			// highlight the last scrolled-to: set everything inactive first
+		if (anchors && links) {
+			const scrollTop = window.scrollY;
 			for (const link of links) {
-				link.classList.add('border-transparent', 'text-inherit');
-				link.classList.remove(
-					'bg-[var(--background-surface-color)]',
-					'border-[var(--soft-border-color)]',
-					'text-[var(--link-color)]'
-				);
+				link.classList.add("border-transparent");
+				link.classList.remove("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#efeee6]/60");
 			}
-			// then iterate backwards, on the first match highlight it and break
-			for (var i = anchors.length - 1; i >= 0; i--) {
-				if (scrollTop > anchors[i].offsetTop - 80) {
+			for (let i = anchors.length - 1; i >= 0; i--) {
+				if (scrollTop > anchors[i].offsetTop - 100) {
 					if (links[i]) {
-						links[i].classList.remove('border-transparent', 'text-inherit');
-						links[i].classList.add(
-							'bg-[var(--background-surface-color)]',
-							'border-[var(--soft-border-color)]',
-							'text-[var(--link-color)]'
-						);
+						links[i].classList.remove("border-transparent");
+						links[i].classList.add("border-[#ea6c11]", "text-[#ea6c11]", "bg-[#efeee6]/60");
 					}
 					break;
 				}
@@ -425,10 +390,6 @@ const breadcrumbSchema = {
 		}
 	}
 
-	window.addEventListener('scroll', (event) => {
-		observeToc(event);
-	});
-	window.addEventListener('hashchange', (event) => {
-		observeToc(event);
-	});
+	window.addEventListener("scroll", observeToc);
+	window.addEventListener("hashchange", observeToc);
 </script>

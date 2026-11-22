@@ -1,5 +1,17 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/blog",
+      "destination": "/posts/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/posts/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

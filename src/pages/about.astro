@@ -1,169 +1,269 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Prose from '../components/Prose.astro';
-import { Image } from 'astro:assets';
-import AvaImage from '../assets/img/ava.jpg';
-import { SITE_AUTHOR } from '../consts';
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AvaImage from "../assets/img/ava.jpg";
+import { SITE_AUTHOR } from "../consts";
+import { ABOUT_DATA } from "../data/portfolio";
+import CoreSkillsTabs from "../components/islands/CoreSkillsTabs.tsx";
+import ContactSection from "../components/portfolio/ContactSection.astro";
 
-const title = 'Warongkon Fukthongyoo (warongkon) — วรงค์กรณ์ ฟักทองอยู่ | Warongkon Blog';
+const title = "Warongkon Fukthongyoo (warongkon) — วรงค์กรณ์ ฟักทองอยู่ | Warongkon Blog";
 const description =
-	'ประวัติและประสบการณ์ของ Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) Software Developer ผู้เชี่ยวชาญด้าน C#, ASP.NET Core, TypeScript, Angular, SQL Server, System Design และ AI';
+	"ประวัติและประสบการณ์ของ Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) Senior Digital Designer & Software Developer ผู้เชี่ยวชาญด้าน UI/UX Design, C#, ASP.NET Core, TypeScript, Angular, SQL Server และ System Design";
 
-const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
+const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/about/`;
 
 const profilePageSchema = {
-	'@type': 'ProfilePage',
-	'@id': `${canonicalUrl}#profile`,
+	"@type": "ProfilePage",
+	"@id": `${canonicalUrl}#profile`,
 	url: canonicalUrl,
 	name: title,
 	description,
-	inLanguage: 'th-TH',
-	isPartOf: { '@id': 'https://warongkon-blog.vercel.app/#website' },
-	mainEntity: { '@id': 'https://warongkon-blog.vercel.app/#person' }
+	inLanguage: "th-TH",
+	isPartOf: { "@id": "https://warongkon-blog.vercel.app/#website" },
+	mainEntity: { "@id": "https://warongkon-blog.vercel.app/#person" },
 };
 
 const breadcrumbSchema = {
-	'@type': 'BreadcrumbList',
-	'@id': `${canonicalUrl}#breadcrumb`,
+	"@type": "BreadcrumbList",
+	"@id": `${canonicalUrl}#breadcrumb`,
 	itemListElement: [
-		{
-			'@type': 'ListItem',
-			position: 1,
-			name: 'Home',
-			item: `${siteOrigin}/`
-		},
-		{
-			'@type': 'ListItem',
-			position: 2,
-			name: 'About',
-			item: canonicalUrl
-		}
-	]
+		{ "@type": "ListItem", position: 1, name: "Home", item: `${siteOrigin}/` },
+		{ "@type": "ListItem", position: 2, name: "About", item: canonicalUrl },
+	],
 };
 ---
 
-<BaseLayout title={title} description={description} type='profile' schema={[profilePageSchema, breadcrumbSchema]}>
-	<div class='container'>
-		<div>
-			<nav aria-label='Breadcrumb' class='mb-6 text-sm text-zinc-500 dark:text-zinc-400'>
-				<ol class='flex flex-wrap items-center gap-2'>
-					<li>
-						<a href='/' class='hover:text-zinc-900 dark:hover:text-zinc-100'>Home</a>
-					</li>
-					<li aria-hidden='true'>/</li>
-					<li class='font-medium text-zinc-800 dark:text-zinc-200' aria-current='page'>About</li>
+<BaseLayout title={title} description={description} type="profile" schema={[profilePageSchema, breadcrumbSchema]}>
+	<div class="w-full bg-[#faf9f5]">
+		<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-14 sm:px-6 md:px-10 xl:px-16">
+			<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
+				<ol class="flex flex-wrap items-center gap-2">
+					<li><a href="/" class="no-underline hover:text-[#1a1c1c]">Home</a></li>
+					<li aria-hidden="true">/</li>
+					<li class="font-medium text-[#1a1c1c]" aria-current="page">About</li>
 				</ol>
 			</nav>
 
+			<!-- Hello Hero -->
 			<article>
-				<!-- Hero Section -->
-				<div class='mb-16 flex flex-col items-start gap-8 md:flex-row md:items-center'>
-					<Image
-						src={AvaImage}
-						alt='Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Software Developer'
-						width={160}
-						height={160}
-						loading='eager'
-						class='h-36 w-36 shrink-0 rounded-3xl border border-zinc-200 object-cover shadow-lg dark:border-zinc-700 sm:h-40 sm:w-40'
-					/>
-					<div>
-						<h1 class='mb-4 text-4xl font-semibold tracking-tighter sm:text-5xl'>
+				<header class="grid grid-cols-1 items-center gap-10 border-b border-[#e2e2e2] pb-14 lg:grid-cols-12">
+					<div class="lg:col-span-8">
+						<p class="font-serif text-[24px] text-[#ea6c11]">{ABOUT_DATA.greeting}</p>
+						<h1 class="framer-h1 mt-2 text-[#1a1c1c]">
 							About Me — Warongkon Fukthongyoo (warongkon)
 						</h1>
-						<p class='max-w-4xl text-xl leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-2xl'>
-							Hi, I’m <strong>Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่)</strong> – a passionate{' '}
-							<strong>Software Developer</strong> with over 4 years of experience dedicated to building efficient,
-							scalable, and high-performance software solutions.
+						<p class="mt-2 font-sans text-[15px] font-semibold uppercase tracking-[1.5px] text-[#5d5f5f]">
+							{ABOUT_DATA.role} · วรงค์กรณ์ ฟักทองอยู่
 						</p>
-						<div class='mt-5 flex flex-wrap gap-3 text-sm font-semibold'>
+						<p class="mt-5 max-w-[680px] text-[17px] leading-[1.7] text-[#454747]">
+							{ABOUT_DATA.bio} ผมยังพัฒนาเว็บแอปพลิเคชันระดับองค์กรด้วย <strong>C#, ASP.NET Core, TypeScript และ Angular</strong> โดยยึดหลัก Clean Architecture และ SOLID Principles ควบคู่กับการออกแบบ UI/UX ที่เรียบง่ายและสร้างผลลัพธ์จริง
+						</p>
+
+						<div class="mt-6 flex flex-wrap gap-3 text-[13px] font-semibold">
 							<a
 								href={SITE_AUTHOR.github}
-								target='_blank'
-								rel='noopener noreferrer'
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
+								target="_blank"
+								rel="noopener noreferrer"
+								class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-4 py-2 text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
 							>
-								GitHub (@jkstudio99)
+								GitHub (@jkstudio99) ↗
 							</a>
 							<a
 								href={SITE_AUTHOR.linkedin}
-								target='_blank'
-								rel='noopener noreferrer'
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
+								target="_blank"
+								rel="noopener noreferrer"
+								class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-4 py-2 text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
 							>
-								LinkedIn (Warongkon Fukthongyoo)
+								LinkedIn (Warongkon) ↗
 							</a>
 							<a
 								href={`mailto:${SITE_AUTHOR.email}`}
-								class='rounded-full border border-zinc-300 px-4 py-1.5 text-zinc-800 no-underline hover:border-zinc-700 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-300'
+								class="rounded-full border border-[#c6c6c6] bg-[#f4f3ee] px-4 py-2 text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
 							>
 								{SITE_AUTHOR.email}
 							</a>
 						</div>
 					</div>
-				</div>
 
-				<Prose>
-					<div class='grid gap-12 md:grid-cols-2'>
+					<div class="lg:col-span-4 flex lg:justify-end">
+						<div class="w-full max-w-[320px] rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-3">
+							<Image
+								src={AvaImage}
+								alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer & Software Developer"
+								width={360}
+								height={400}
+								loading="eager"
+								class="h-[320px] w-full rounded-xl object-cover object-top"
+							/>
+						</div>
+					</div>
+				</header>
+
+				<!-- Work Experience -->
+				<section id="experience" aria-label="Work Experience" class="border-b border-[#e2e2e2] py-14">
+					<p class="framer-eyebrow">Career</p>
+					<h2 class="framer-h2 mt-2 text-[30px] sm:text-[36px] text-[#1a1c1c]">Work Experience</h2>
+
+					<div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2">
+						<!-- Full-Time -->
 						<div>
-							<h2 class='!mt-0'>Professional Journey</h2>
-							<p>
-								My journey into professional software development began in 2022. Over the past{' '}
-								<strong>4 years</strong>, I have honed my skills by developing enterprise-grade web applications,
-								RESTful APIs, and distributed architectures.
-							</p>
-							<p>
-								ผมเชี่ยวชาญในการออกแบบและพัฒนาระบบด้วย <strong>C#, ASP.NET Core, TypeScript และ Angular</strong>{' '}
-								โดยยึดหลัก <strong>Clean Architecture, Clean Code และ SOLID Principles</strong>{' '}
-								เพื่อให้ซอฟต์แวร์มีความเสถียร ดูแลรักษาง่าย และรองรับการขยายตัวในระดับองค์กร
-							</p>
+							<h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[2px] text-[#5d5f5f]">
+								Full-Time
+							</h3>
+							<div class="space-y-4">
+								{
+									ABOUT_DATA.fullTimeExperience.map((job) => (
+										<div class="flex items-center gap-4 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+											<div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e2e2] bg-[#faf9f5] p-1.5">
+												<Image src={job.logo} alt={job.company} width={44} height={44} class="h-full w-full object-contain" />
+											</div>
+											<div class="min-w-0 flex-1">
+												<p class="font-serif text-[17px] font-medium text-[#1a1c1c]">{job.company}</p>
+												<p class="text-[14px] text-[#454747]">{job.role}</p>
+											</div>
+											<span class="shrink-0 font-mono text-[12px] text-[#5d5f5f]">{job.period}</span>
+										</div>
+									))
+								}
+							</div>
+						</div>
+
+						<!-- Freelance -->
+						<div>
+							<h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-[2px] text-[#5d5f5f]">
+								Freelance
+							</h3>
+							<div class="space-y-4">
+								{
+									ABOUT_DATA.freelanceExperience.map((job) => (
+										<div class="flex items-center gap-4 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+											<div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e2e2] bg-[#faf9f5] p-1.5">
+												<Image src={job.logo} alt={job.company} width={44} height={44} class="h-full w-full object-contain" />
+											</div>
+											<div class="min-w-0 flex-1">
+												<p class="font-serif text-[17px] font-medium text-[#1a1c1c]">{job.company}</p>
+												<p class="text-[14px] text-[#454747]">{job.role}</p>
+											</div>
+											<span class="shrink-0 font-mono text-[12px] text-[#5d5f5f]">{job.period}</span>
+										</div>
+									))
+								}
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- Education & Certifications -->
+				<section aria-label="Education and Certifications" class="border-b border-[#e2e2e2] py-14">
+					<div class="grid grid-cols-1 gap-12 lg:grid-cols-2">
+						<div>
+							<p class="framer-eyebrow">Academic</p>
+							<h2 class="framer-h2 mt-2 text-[28px] sm:text-[32px] text-[#1a1c1c]">Education</h2>
+							<div class="mt-6 space-y-4">
+								{
+									ABOUT_DATA.education.map((edu) => (
+										<div class="flex items-start gap-4 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+											<div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#e2e2e2] bg-[#faf9f5] p-1.5">
+												<Image src={edu.logo} alt={edu.school} width={44} height={44} class="h-full w-full object-contain" />
+											</div>
+											<div>
+												<h3 class="font-serif text-[17px] font-medium leading-[1.35] text-[#1a1c1c]">{edu.degree}</h3>
+												<p class="mt-1 text-[14px] text-[#454747]">{edu.school}</p>
+												<p class="mt-1 font-mono text-[12px] text-[#5d5f5f]">{edu.period}</p>
+											</div>
+										</div>
+									))
+								}
+							</div>
 						</div>
 
 						<div>
-							<h2 class='!mt-0'>Skills &amp; Expertise</h2>
-							<ul class='space-y-2 !pl-0 list-none'>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Backend:</strong> C#, ASP.NET Core, .NET, RESTful APIs, Unit Testing</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Frontend:</strong> Angular, TypeScript, Astro, Tailwind CSS, Responsive UI</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span><strong>Data:</strong> SQL Server, MongoDB, Database Indexing &amp; Query Optimization</span>
-								</li>
-								<li class='flex items-start gap-3'>
-									<span class='mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-900 dark:bg-zinc-100'></span>
-									<span>
-										<strong>Architecture &amp; AI:</strong> SOLID, Clean Code, System Design, Microservices, AI
-										Engineering
-									</span>
-								</li>
-							</ul>
+							<p class="framer-eyebrow">Continuous Learning</p>
+							<h2 class="framer-h2 mt-2 text-[28px] sm:text-[32px] text-[#1a1c1c]">Certifications &amp; Courses</h2>
+							<div class="mt-6 space-y-4">
+								{
+									ABOUT_DATA.certifications.map((cert) => (
+										<div class="flex items-center justify-between gap-4 rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-5">
+											<div class="flex items-center gap-3.5">
+												<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#e2e2e2] bg-[#faf9f5] p-2">
+													<Image src={cert.logo} alt={cert.issuer} width={28} height={28} class="h-6 w-6 object-contain" />
+												</div>
+												<div>
+													<h3 class="font-serif text-[17px] font-medium text-[#1a1c1c]">{cert.title}</h3>
+													<p class="text-[13px] text-[#5d5f5f]">{cert.issuer} · {cert.duration}</p>
+												</div>
+											</div>
+											<a
+												href={cert.url}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="shrink-0 rounded-full border border-[#c6c6c6] bg-[#faf9f5] px-3.5 py-1.5 text-[12px] font-medium text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
+											>
+												Show credential ↗
+											</a>
+										</div>
+									))
+								}
+							</div>
 						</div>
 					</div>
+				</section>
 
-					<hr class='my-16 border-zinc-200 dark:border-zinc-800' />
+				<!-- Core Skills Tabs + Engineering Stack -->
+				<section aria-label="Core Skills" class="border-b border-[#e2e2e2] py-14">
+					<p class="framer-eyebrow">Capabilities</p>
+					<h2 class="framer-h2 mt-2 text-[28px] sm:text-[32px] text-[#1a1c1c]">Core Skills</h2>
+					<CoreSkillsTabs client:visible categories={ABOUT_DATA.coreSkillCategories} />
 
-					<div class='w-full'>
-						<h2>Vision for 2026</h2>
-						<p>
-							This year, I am focused on deepening my expertise in <strong>System Design</strong> and integrating{' '}
-							<strong>AI-driven workflows &amp; LLM orchestration</strong> to enhance the modern software engineering
-							lifecycle. I believe that resilient software requires a blend of clean architecture and intelligent
-							automation.
-						</p>
-						<p>
-							I firmly believe that &ldquo;learning is a lifelong journey.&rdquo; Warongkon Blog serves as my knowledge
-							hub where I document software engineering patterns, global AI breakthroughs, and Thailand/SEA tech
-							insights. Explore my <a href='/posts/'>latest articles</a> or check out my{' '}
-							<a href='/projects/'>projects portfolio</a>!
-						</p>
+					<div class="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-6 md:grid-cols-3">
+						<div>
+							<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#5d5f5f]">Backend &amp; Architecture</h3>
+							<p class="mt-2 text-[14px] leading-[1.6] text-[#1a1c1c]">C#, ASP.NET Core, .NET, RESTful APIs, Clean Architecture, SOLID, Microservices</p>
+						</div>
+						<div>
+							<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#5d5f5f]">Frontend &amp; Design Engineering</h3>
+							<p class="mt-2 text-[14px] leading-[1.6] text-[#1a1c1c]">Angular, TypeScript, React, Astro, Tailwind CSS, Framer, Design Systems</p>
+						</div>
+						<div>
+							<h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[#5d5f5f]">Data &amp; AI Knowledge Hub</h3>
+							<p class="mt-2 text-[14px] leading-[1.6] text-[#1a1c1c]">
+								SQL Server, MongoDB, System Design, LLM Workflows ·{" "}
+								<a href="/posts/" class="font-semibold text-[#ea6c11] no-underline hover:underline">Read Articles →</a>
+							</p>
+						</div>
 					</div>
-				</Prose>
+				</section>
+
+				<!-- My Hobbies -->
+				<section aria-label="My Hobbies" class="pt-14 pb-6">
+					<p class="framer-eyebrow">Beyond Work</p>
+					<h2 class="framer-h2 mt-2 text-[28px] sm:text-[32px] text-[#1a1c1c]">My Hobbies</h2>
+					<div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+						{
+							ABOUT_DATA.hobbies.map((hobby) => (
+								<div class="group overflow-hidden rounded-xl border border-[#e2e2e2] bg-[#f4f3ee] p-2.5 text-center transition-all hover:border-[#c6c6c6]">
+									<div class="overflow-hidden rounded-lg bg-[#efeee6]">
+										<Image
+											src={hobby.image}
+											alt={hobby.alt}
+											width={240}
+											height={240}
+											class="h-32 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+										/>
+									</div>
+									<h3 class="mt-2.5 font-mono text-[11px] font-semibold tracking-[1.5px] text-[#1a1c1c]">
+										{hobby.label}
+									</h3>
+								</div>
+							))
+						}
+					</div>
+				</section>
 			</article>
 		</div>
+
+		<ContactSection />
 	</div>
 </BaseLayout>

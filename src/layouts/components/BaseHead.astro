@@ -1,6 +1,4 @@
 ---
-// Import the global.css file here so that it is included on
-// all pages through the use of the <BaseHead /> component.
 import '../../styles/global.css';
 import Favicon from '@src/assets/img/favicon.png';
 import AvaImage from '@src/assets/img/ava.jpg';
@@ -89,7 +87,7 @@ const personEntity = {
 	givenName: 'Warongkon',
 	familyName: 'Fukthongyoo',
 	jobTitle: SITE_AUTHOR.jobTitle,
-	description: 'Warongkon Fukthongyoo (warongkon) — Software Developer specializing in C#, ASP.NET Core, TypeScript, Angular, System Design, and AI.',
+	description: 'Warongkon Fukthongyoo (warongkon) — Senior Digital Designer & Software Developer specializing in UI/UX, C#, ASP.NET Core, TypeScript, Angular, System Design, and AI.',
 	email: `mailto:${SITE_AUTHOR.email}`,
 	url: SITE_AUTHOR.url,
 	image: authorAvatarUrl,
@@ -113,8 +111,8 @@ const jsonLdGraph = {
 <link rel='sitemap' href='/sitemap-index.xml' />
 <link rel='alternate' type='application/rss+xml' title={SITE_TITLE} href={new URL('rss.xml', siteUrl)} />
 <meta name='generator' content={Astro.generator} />
-<meta name='theme-color' content='#ffffff' media='(prefers-color-scheme: light)' />
-<meta name='theme-color' content='#18181b' media='(prefers-color-scheme: dark)' />
+<meta name='theme-color' content='#faf9f5' media='(prefers-color-scheme: light)' />
+<meta name='theme-color' content='#141414' media='(prefers-color-scheme: dark)' />
 
 <!-- Robots & Search Directives -->
 <meta name='robots' content={robotsContent} />
@@ -133,11 +131,13 @@ const jsonLdGraph = {
 <meta name='title' content={title} />
 <meta name='description' content={description} />
 
-<!-- Fonts -->
+<link rel='preload' href='/fonts/portfolio/merriweather-500.woff2' as='font' type='font/woff2' crossorigin />
+<link rel='preload' href='/fonts/portfolio/merriweather-sans-400.woff2' as='font' type='font/woff2' crossorigin />
+<!-- Supplementary editorial and Thai fonts; Framer's primary faces are local. -->
 <link rel='preconnect' href='https://fonts.googleapis.com' />
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
 <link
-	href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sarabun:wght@400;600;700&display=swap'
+	href='https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Inter:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap'
 	rel='stylesheet'
 />
 

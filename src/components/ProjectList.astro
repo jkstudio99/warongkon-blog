@@ -1,100 +1,77 @@
 ---
-import { Image } from 'astro:assets';
-import type { Project } from '../pages/projects/projects';
-import { kFormatter } from '../utils';
-import GithubWhite from '@src/assets/img/github-mark-white.svg';
-import GithubBlack from '@src/assets/img/github-mark.svg';
+import { Image } from "astro:assets";
+import type { Project } from "../pages/projects/projects";
+import { kFormatter } from "../utils";
+import GithubBlack from "@src/assets/img/github-mark.svg";
 
 const { projects } = Astro.props;
 ---
 
-<div class='grid grid-cols-12 gap-5'>
+<div class="grid grid-cols-12 gap-5">
 	{
 		projects.map((project: Project) => (
-			<div class='col-span-12 rounded-2xl border p-5 shadow-sm transition-colors duration-200 hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500 sm:col-span-6 lg:col-span-4'>
-				<div class='flex justify-between items-center'>
-					<div class='flex flex-wrap gap-2'>
-						{(project.tags || [])?.map((tag: string) => (
-							<span
-								class='border border-zinc-300 dark:border-zinc-700 rounded-full
-                    text-[0.95rem] leading-7 text-zinc-700 dark:text-zinc-300 no-underline px-3 py-0.5
-                    transition-colors duration-200
-                  hover:border-zinc-700 dark:hover:border-zinc-300'
-							>
-								{tag}
-							</span>
-						))}
+			<div class="col-span-12 flex flex-col justify-between rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c6c6c6] sm:col-span-6 lg:col-span-4">
+				<div>
+					<div class="flex items-start justify-between gap-2">
+						<div class="flex flex-wrap gap-1.5">
+							{(project.tags || [])?.map((tag: string) => (
+								<span class="rounded-full border border-[#c6c6c6] bg-[#faf9f5] px-3 py-0.5 text-[12px] font-medium text-[#454747]">
+									{tag}
+								</span>
+							))}
+						</div>
+
+						{project.stargazers_count !== undefined && (
+							<div class="shrink-0">
+								<a
+									href={project.html_url}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={`${project.name} GitHub stars`}
+									class="flex items-center gap-1 rounded-full border border-[#c6c6c6] bg-[#faf9f5] px-3 py-1 text-[12px] font-medium text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
+								>
+									<Image src={GithubBlack} height={12} alt="GitHub stars" />
+									{kFormatter(project.stargazers_count)} stars
+								</a>
+							</div>
+						)}
 					</div>
 
-					{project.stargazers_count !== undefined && (
-						<div class='shrink-0'>
-							<a
-								href={project.html_url}
-								target='_blank'
-								rel='noopener noreferrer'
-								aria-label={`${project.name} GitHub stars`}
-								class='border border-zinc-300 dark:border-zinc-700 rounded-full
-                    text-[0.95rem] leading-7 text-zinc-700 dark:text-zinc-300 no-underline px-3 py-1
-                    transition-colors duration-200
-                  hover:border-zinc-700 dark:hover:border-zinc-300
-                    flex items-center gap-1
-              '
-							>
-								<Image src={GithubBlack} height={12} class='dark:hidden' alt='GitHub stars' />
-								<Image src={GithubWhite} height={12} class='hidden dark:block' alt='GitHub stars' />
-								{kFormatter(project.stargazers_count)} stars
-							</a>
-						</div>
-					)}
+					<h3 class="mt-4 font-serif text-[20px] font-medium leading-[1.35] text-[#1a1c1c]">
+						<a
+							class="text-inherit no-underline transition-colors hover:text-[#ea6c11]"
+							href={project.demoLink}
+							target="_blank"
+							rel={project.demoLinkRel || "noopener noreferrer"}
+						>
+							{project.name}
+						</a>
+					</h3>
+
+					<p class="mt-2.5 line-clamp-3 min-h-[4.5rem] text-[15px] leading-[1.6] text-[#5d5f5f]">
+						{project.description}
+					</p>
 				</div>
-				<h3 class='my-3 text-[1.28rem] font-bold leading-8'>
-					<a
-						class='underline underline-offset-4'
-						href={project.demoLink}
-						target='_blank'
-						rel={project.demoLinkRel || 'noopener noreferrer'}
-					>
-						{project.name}
-					</a>
-				</h3>
-				<div class='mb-5 line-clamp-3 min-h-[4.6rem] text-[1.08rem] leading-8 text-zinc-600 dark:text-zinc-300'>
-					<p>{project.description}</p>
-				</div>
-				<div class='flex justify-end gap-3 text-[1.05rem] font-bold'>
+
+				<div class="mt-5 flex justify-end gap-4 border-t border-[#e2e2e2] pt-4 text-[13px] font-semibold">
 					{project.postLink && (
 						<a
-							class='underline flex items-center gap-2'
+							class="text-[#1a1c1c] no-underline hover:text-[#ea6c11]"
 							href={project.postLink}
 							aria-label={`Read article about ${project.name}`}
 						>
-							Article
+							Article →
 						</a>
 					)}
 					{project.demoLink && (
 						<a
-							class='underline flex items-center gap-2'
+							class="inline-flex items-center gap-1.5 text-[#ea6c11] no-underline hover:underline"
 							href={project.demoLink}
-							target='_blank'
-							rel={project.demoLinkRel || 'noopener noreferrer'}
+							target="_blank"
+							rel={project.demoLinkRel || "noopener noreferrer"}
 							aria-label={`View demo of ${project.name}`}
 						>
-							Demo
-							<svg
-								xmlns='http://www.w3.org/2000/svg'
-								width='14'
-								height='14'
-								viewBox='0 0 24 24'
-								fill='none'
-								stroke='currentColor'
-								stroke-width='2'
-								stroke-linecap='round'
-								stroke-linejoin='round'
-								class='lucide lucide-external-link'
-							>
-								<path d='M15 3h6v6' />
-								<path d='M10 14 21 3' />
-								<path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' />
-							</svg>
+							Demo ↗
 						</a>
 					)}
 				</div>

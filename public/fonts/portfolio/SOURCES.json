@@ -1,0 +1,11 @@
+{
+  "source": "https://rfe.framer.website/",
+  "captured": "2026-11-22",
+  "fonts": {
+    "merriweather-500": "https://fonts.gstatic.com/s/merriweather/v33/u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr7CcqFlf0KvXKYQ.woff2",
+    "merriweather-700": "https://fonts.gstatic.com/s/merriweather/v33/u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDrOSAqFlf0KvXKYQ.woff2",
+    "merriweather-sans-400": "https://framerusercontent.com/third-party-assets/fontshare/wf/EDV3XDJUWGHJADP4YDT5AQ3DNHY2KG2N/XEMNDHLDDUFHRDSGWVZFKHD7NCGJJFOW/F6VEEEYQIMRSMJNQP4YEEIRUPJQNIEJB.woff2",
+    "merriweather-sans-600": "https://framerusercontent.com/third-party-assets/fontshare/wf/LXTU6SR7CKPMGQ3YLCY6CKG554DW2AA6/QSWKTGQQ64RJGPQ7AFRS6WHSHP7S23FY/6C74OQWVMBRJGPO7BBIWFQVXQ6JM47L2.woff2",
+    "merriweather-sans-700": "https://framerusercontent.com/third-party-assets/fontshare/wf/SFZL3XZJP24EWWX7ILYK4BSPIH2QMR3Y/DXH3AAUEQAB3ESPGSTI4ZOCDXOIODVQP/FA67PLGPRMMP3DQBREPMIVNZFB7AGVA3.woff2"
+  }
+}

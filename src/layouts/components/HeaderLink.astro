@@ -10,18 +10,22 @@ const subpath = pathname.match(/[^\/]+/g);
 const isActive =
 	href === pathname ||
 	href === '/' + subpath?.[0] ||
-	href === '/' + subpath?.[0] + '/';
+	href === '/' + subpath?.[0] + '/' ||
+	(href === '/works/' && pathname.startsWith('/works/')) ||
+	(href === '/posts/' && (pathname.startsWith('/posts/') || pathname.startsWith('/tags/')));
 ---
 
 <a
 	href={href}
 	class:list={[
 		className,
-		'transition-colors duration-200',
-		{ 'text-zinc-950 dark:text-zinc-50 font-black': isActive },
-		{ 'text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50': !isActive }
+		'relative inline-flex items-center transition-colors duration-200',
+		{ 'text-[#1a1c1c] font-semibold': isActive },
+		{ 'text-[#1a1c1c] hover:text-[#ea6c11] font-normal': !isActive }
 	]}
+	aria-current={isActive ? 'page' : undefined}
 	{...props}
 >
 	<slot />
+	{isActive && <span class='hidden md:block absolute bottom-0 left-3 right-3 h-[2px] bg-[#ea6c11] rounded-full' aria-hidden='true' />}
 </a>

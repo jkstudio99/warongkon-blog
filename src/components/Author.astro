@@ -1,39 +1,35 @@
 ---
-import { Image } from 'astro:assets';
-import Ava from '@src/assets/img/ava.jpg';
+import { Image } from "astro:assets";
+import Ava from "@src/assets/img/ava.jpg";
 
-type PicSize = 'sm' | 'md' | 'lg';
+type PicSize = "sm" | "md" | "lg";
 interface Props {
 	picSize: PicSize;
 }
 const { picSize } = Astro.props;
 ---
 
-<div class='not-prose flex items-center gap-5 leading-tight'>
+<div class="not-prose flex items-center gap-4 leading-tight">
 	<a
-		href='https://github.com/jkstudio99'
-		target='_blank'
-		rel='noopener noreferrer'
+		href="/about/"
 		class:list={[
-			'rounded-full overflow-hidden shrink-0',
-			{ 'w-12 h-12': picSize === 'sm' },
-			{ 'w-[82px] h-[82px]': picSize === 'md' },
-			{ 'w-[104px] h-[104px]': picSize === 'lg' }
+			"shrink-0 overflow-hidden rounded-full border border-[#c6c6c6]",
+			{ "w-12 h-12": picSize === "sm" },
+			{ "w-[74px] h-[74px]": picSize === "md" },
+			{ "w-[96px] h-[96px]": picSize === "lg" },
 		]}
 	>
-		<Image src={Ava} width={104} height={104} alt='Warongkon Fukthongyoo' />
+		<Image src={Ava} width={96} height={96} alt="Warongkon Fukthongyoo" class="h-full w-full object-cover object-top" />
 	</a>
 	<div>
-		<div>
-			<a
-				href='https://github.com/jkstudio99'
-				class='block text-[1.12rem] font-bold text-inherit hover:text-[var(--link-color)]'
-				target='_blank'
-				rel='noopener noreferrer'
-			>
-				Warongkon Fukthongyoo
-			</a>
-		</div>
-		<small class='avatar__subtitle text-[0.98rem] text-zinc-600 dark:text-zinc-300'>Software Developer</small>
+		<a
+			href="/about/"
+			class="block font-serif text-[1.08rem] font-medium text-[#1a1c1c] no-underline transition-colors hover:text-[#ea6c11]"
+		>
+			Warongkon Fukthongyoo
+		</a>
+		<small class="mt-0.5 block text-[0.88rem] text-[#5d5f5f]">
+			Senior Digital Designer &amp; Software Developer
+		</small>
 	</div>
 </div>

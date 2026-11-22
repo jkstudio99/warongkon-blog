@@ -7,7 +7,6 @@ function buildToc(headings: any) {
 	(headings || []).forEach((h: any) => {
 		const heading = { ...h, subheadings: [] };
 		parentHeadings.set(heading.depth, heading);
-		// Change 2 to 1 if your markdown includes your <h1>
 		if (heading.depth === 2) {
 			_toc.push(heading);
 		} else {
@@ -20,15 +19,18 @@ function buildToc(headings: any) {
 }
 ---
 
-<nav class='toc sticky top-5 py-3 lg:-ml-3' aria-label='Table of contents'>
-	<h3 class='mb-3 px-3 text-[1.02rem] font-extrabold uppercase tracking-wide'>On This Page</h3>
-	<ul class='toc-list max-h-[calc(100vh-90px)] overflow-auto text-[1.04rem] leading-7 text-[var(--color-content-secondary)]'>
+<nav class="toc sticky top-20 rounded-2xl border border-[#e2e2e2] bg-[#f4f3ee] p-5" aria-label="Table of contents">
+	<h2 class="mb-3 font-mono text-[11px] font-bold uppercase tracking-[1.5px] text-[#5d5f5f]">
+		On This Page
+	</h2>
+	<ul class="toc-list max-h-[calc(100vh-140px)] overflow-auto text-[0.92rem] leading-6 text-[#454747]">
 		{
 			toc.map((heading: any) => (
 				<li>
 					<a
-						class='block border-l-2 border-transparent px-3 py-2 font-bold leading-7 text-inherit text-zinc-700 transition-colors duration-200 hover:border-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-200 dark:hover:text-zinc-50'
-						href={'#' + heading.slug}>
+						class="block border-l-2 border-transparent px-3 py-1.5 font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#ea6c11]"
+						href={"#" + heading.slug}
+					>
 						{heading.text}
 					</a>
 					{heading.subheadings?.length > 0 && (
@@ -36,8 +38,9 @@ function buildToc(headings: any) {
 							{heading.subheadings.map((subheading: any) => (
 								<li>
 									<a
-										class='block border-l-2 border-transparent py-2 pl-6 pr-3 leading-7 text-inherit text-zinc-700 transition-colors duration-200 hover:border-zinc-500 hover:text-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-300 dark:hover:text-zinc-50'
-										href={'#' + subheading.slug}>
+										class="block border-l-2 border-transparent py-1.5 pl-6 pr-3 text-[0.88rem] text-[#5d5f5f] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:text-[#ea6c11]"
+										href={"#" + subheading.slug}
+									>
 										{subheading.text}
 									</a>
 								</li>
@@ -51,21 +54,13 @@ function buildToc(headings: any) {
 </nav>
 <style>
 	.toc-list::-webkit-scrollbar {
-		width: 5px;
+		width: 4px;
 	}
-
-	/* Track */
 	.toc-list::-webkit-scrollbar-track {
 		background: transparent;
 	}
-
-	/* Handle */
 	.toc-list::-webkit-scrollbar-thumb {
-		background: #eeeeee;
-		border-radius: 5px;
-	}
-  :global(.dark) .toc-list::-webkit-scrollbar-thumb {
-		background: #2e2e2e;
+		background: #c6c6c6;
 		border-radius: 5px;
 	}
 </style>

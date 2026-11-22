@@ -1,0 +1,78 @@
+---
+interface Props {
+	href?: string;
+	variant?: 'dark' | 'light' | 'orange';
+	type?: 'button' | 'submit' | 'reset';
+	class?: string;
+	ariaLabel?: string;
+	target?: string;
+	rel?: string;
+}
+
+const {
+	href,
+	variant = 'dark',
+	type = 'button',
+	class: className = '',
+	ariaLabel,
+	target,
+	rel
+} = Astro.props;
+
+const baseStyles =
+	variant === 'dark'
+		? 'bg-[#1a1c1c] text-[#faf9f5] hover:bg-[#262626]'
+		: variant === 'orange'
+			? 'bg-[#ea6c11] text-[#faf9f5] hover:bg-[#c45600]'
+			: 'bg-[#f4f3ee] text-[#1a1c1c] border border-[#c6c6c6] hover:bg-[#efeee6]';
+---
+
+{
+	href ? (
+		<a
+			href={href}
+			aria-label={ariaLabel}
+			target={target}
+			rel={rel}
+			class:list={['framer-btn h-12 px-6 text-[15px] font-semibold no-underline', baseStyles, className]}
+		>
+			<span class='corner-tl' aria-hidden='true' />
+			<span class='corner-tr' aria-hidden='true' />
+			<span class='corner-bl' aria-hidden='true' />
+			<span class='corner-br' aria-hidden='true' />
+			<span><slot /></span>
+			<span class='arrow-wrap' aria-hidden='true'>
+				<svg class='arrow-default' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>
+					<path d='M7 17 17 7' />
+					<path d='M7 7h10v10' />
+				</svg>
+				<svg class='arrow-hover text-[#ea6c11]' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>
+					<path d='M7 17 17 7' />
+					<path d='M7 7h10v10' />
+				</svg>
+			</span>
+		</a>
+	) : (
+		<button
+			type={type}
+			aria-label={ariaLabel}
+			class:list={['framer-btn h-12 px-6 text-[15px] font-semibold', baseStyles, className]}
+		>
+			<span class='corner-tl' aria-hidden='true' />
+			<span class='corner-tr' aria-hidden='true' />
+			<span class='corner-bl' aria-hidden='true' />
+			<span class='corner-br' aria-hidden='true' />
+			<span><slot /></span>
+			<span class='arrow-wrap' aria-hidden='true'>
+				<svg class='arrow-default' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>
+					<path d='M7 17 17 7' />
+					<path d='M7 7h10v10' />
+				</svg>
+				<svg class='arrow-hover text-[#ea6c11]' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'>
+					<path d='M7 17 17 7' />
+					<path d='M7 7h10v10' />
+				</svg>
+			</span>
+		</button>
+	)
+}

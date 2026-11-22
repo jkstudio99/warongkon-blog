@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { EXPERTISE_DATA } from "@src/data/portfolio";
+---
+
+<section aria-label="Expertise and tools" class="w-full bg-[#141414] py-20 lg:py-24 text-[#faf9f5]">
+	<div class="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 xl:px-16">
+		<!-- Top row: Heading left, 3x3 icon tiles right -->
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+			<div class="lg:col-span-6">
+				<p class="font-mono text-[12px] font-semibold uppercase tracking-[2px] text-[#909191]">
+					{EXPERTISE_DATA.eyebrow}
+				</p>
+				<h2 class="framer-h2 mt-3 text-[#faf9f5]">
+					{EXPERTISE_DATA.headingLine1}
+					<br />
+					{EXPERTISE_DATA.headingLine2}
+				</h2>
+			</div>
+
+			<div class="lg:col-span-6 flex lg:justify-end">
+				<div class="grid w-full max-w-[380px] grid-cols-3 gap-3.5">
+					{
+						EXPERTISE_DATA.gridIcons.map((tool) => (
+							<div
+								title={tool.name}
+								class="flex h-24 items-center justify-center rounded-xl border border-[#2a2a2a] bg-[#1f1f1f] p-3 transition-colors duration-200 hover:border-[#ea6c11]/70 hover:bg-[#262626]"
+							>
+								<Image
+									src={tool.src}
+									alt={tool.name}
+									width={64}
+									height={64}
+									loading="eager"
+									class="h-14 w-14 object-contain"
+								/>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</div>
+
+		<!-- Bottom 3 detail cards -->
+		<div class="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
+			{
+				EXPERTISE_DATA.cards.map((card) => (
+					<article class="rounded-xl border border-[#2a2a2a] bg-[#1c1c1c] p-7 transition-colors duration-200 hover:border-[#40403e] hover:bg-[#222]">
+						<div class="flex h-16 w-16 items-center justify-center rounded-xl border border-[#333] bg-[#262626] p-2.5">
+							<Image src={card.iconSrc} alt={card.iconAlt} width={48} height={48} loading="eager" class="h-11 w-11 object-contain" />
+						</div>
+						<h3 class="mt-5 font-serif text-[20px] font-medium text-[#faf9f5]">
+							{card.title}
+						</h3>
+						<p class="mt-2.5 text-[14px] leading-[1.65] text-[#b3b3b3]">
+							{card.description}
+						</p>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,103 @@
+---
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "@src/components/FormattedDate.astro";
+import { slugify } from "@src/utils";
+import FramerButton from "./FramerButton.astro";
+
+type BlogPost = CollectionEntry<"blog">;
+
+interface Props {
+	posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+
+const topicLinks = [
+	{ label: "AI & LLM", href: "/tags/ai/" },
+	{ label: "Architecture", href: "/tags/architecture/" },
+	{ label: ".NET & C#", href: "/tags/dotnet/" },
+	{ label: "Hardware & Infra", href: "/tags/hardware/" },
+	{ label: "Thailand & SEA", href: "/tags/thailand/" },
+	{ label: "Games & Spatial", href: "/tags/games/" },
+];
+---
+
+<section aria-label="Latest tech articles" class="w-full border-y border-[#e2e2e2] bg-[#f4f3ee] py-16 lg:py-20">
+	<div class="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-10 xl:px-16">
+		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+			<div class="max-w-[700px]">
+				<p class="framer-eyebrow">Tech Blog &amp; Engineering Notes</p>
+				<h2 class="framer-h2 mt-3 text-[#1a1c1c]">
+					บทความเทคโนโลยีล่าสุด (Latest Articles)
+				</h2>
+				<p class="mt-3 text-[15px] sm:text-[16px] leading-[1.65] text-[#5d5f5f] font-thai">
+					เจาะลึกข่าวสาร AI ระดับโลก, Software Engineering, System Design, C# / ASP.NET Core และเทรนด์เทคโนโลยีไทย–อาเซียน โดย Warongkon Fukthongyoo
+				</p>
+			</div>
+
+			<div class="shrink-0">
+				<FramerButton href="/posts/" variant="dark">
+					All Articles
+				</FramerButton>
+			</div>
+		</div>
+
+		<!-- Topic quick links -->
+		<div class="mt-7 flex flex-wrap gap-2">
+			{
+				topicLinks.map((topic) => (
+					<a
+						href={topic.href}
+						class="rounded-full border border-[#1a1c1c]/25 bg-[#faf9f5] px-3.5 py-1.5 text-[12px] font-medium text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
+					>
+						{topic.label}
+					</a>
+				))
+			}
+		</div>
+
+		<!-- Latest article cards -->
+		<div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+			{
+				posts.map((post) => (
+					<article class="group flex flex-col justify-between rounded-xl border border-[#e2e2e2] bg-[#faf9f5] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#c6c6c6]">
+						<div>
+							<div class="flex items-center justify-between gap-2 text-[12px] font-mono text-[#5d5f5f]">
+								<FormattedDate date={post.data.pubDate} />
+								<span class="text-[#ea6c11]">↗</span>
+							</div>
+
+							<h3 class="mt-3 font-thai text-[18px] font-bold leading-[1.45] text-[#1a1c1c]">
+								<a
+									href={`/${post.slug}/`}
+									class="no-underline text-inherit transition-colors group-hover:text-[#ea6c11]"
+								>
+									{post.data.title}
+								</a>
+							</h3>
+
+							{post.data.description && (
+								<p class="mt-2.5 line-clamp-2 font-thai text-[14px] leading-[1.6] text-[#5d5f5f]">
+									{post.data.description}
+								</p>
+							)}
+						</div>
+
+						{post.data.tags && post.data.tags.length > 0 && (
+							<div class="mt-5 flex flex-wrap gap-1.5 border-t border-[#e2e2e2] pt-4">
+								{post.data.tags.slice(0, 2).map((tag: string) => (
+									<a
+										href={`/tags/${slugify(tag)}/`}
+										class="rounded-full bg-[#efeee6] px-2.5 py-0.5 text-[11px] font-medium text-[#454747] no-underline transition-colors hover:bg-[#ea6c11]/15 hover:text-[#ea6c11]"
+									>
+										{tag}
+									</a>
+								))}
+							</div>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

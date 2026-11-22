@@ -1,51 +1,110 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'selector',
-	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
-	theme: {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  theme: {
     container: {
-			center: true,
+      center: true,
       padding: {
-        DEFAULT: '1rem',
-        sm: '1.25rem',
-        lg: '2rem',
+        DEFAULT: '1.5rem',
+        sm: '1.5rem',
+        md: '2rem',
+        lg: '4rem',
       },
-			screens: {
-				xl: '1180px',
-        '2xl': '1280px',
-			}
-		},
-		extend: {
+      screens: {
+        xl: '1280px',
+        '2xl': '1440px',
+      },
+    },
+    extend: {
+      colors: {
+        cream: '#faf9f5',
+        surface: '#f4f3ee',
+        'surface-muted': '#efeee6',
+        ink: '#1a1c1c',
+        'ink-body': '#40403e',
+        'ink-secondary': '#454747',
+        'ink-muted': '#5d5f5f',
+        'ink-subtle': '#909191',
+        charcoal: '#141414',
+        'dark-card': '#262626',
+        'border-light': '#e2e2e2',
+        'border-mid': '#c6c6c6',
+        'brand-orange': '#ea6c11',
+        'brand-orange-dark': '#c45600',
+        'brand-orange-deep': '#9d4400',
+        'brand-orange-tint': 'rgba(234, 108, 17, 0.1)',
+        'avail-green': '#00a825',
+        'avail-halo': '#b8ffb5',
+      },
       fontFamily: {
-        sans: ['Sarabun', 'Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        serif: ['Merriweather', 'Sarabun', 'Georgia', 'serif'],
+        sans: [
+          '"Merriweather Sans"',
+          'Inter',
+          'Sarabun',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"Segoe UI"',
+          'Roboto',
+          'Arial',
+          'sans-serif',
+        ],
+        display: ['"Space Grotesk"', 'Inter', 'Sarabun', 'sans-serif'],
+        mono: ['"Fragment Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       typography: {
         DEFAULT: {
           css: {
             maxWidth: '100%',
             fontSize: '1.1rem',
-            lineHeight: '1.7',
-            letterSpacing: '-0.011em',
-            '--tw-prose-body': '#3f3f46',
-            '--tw-prose-headings': '#18181b',
-            '--tw-prose-bold': '#18181b',
-            '--tw-prose-links': '#18181b',
+            lineHeight: '1.78',
+            letterSpacing: '-0.008em',
+            '--tw-prose-body': '#40403e',
+            '--tw-prose-headings': '#1a1c1c',
+            '--tw-prose-bold': '#1a1c1c',
+            '--tw-prose-links': '#1a1c1c',
+            '--tw-prose-quotes': '#1a1c1c',
+            '--tw-prose-quote-borders': '#ea6c11',
+            '--tw-prose-code': '#1a1c1c',
+            '--tw-prose-pre-bg': '#141414',
+            '--tw-prose-pre-code': '#faf9f5',
+            '--tw-prose-hr': '#e2e2e2',
             h1: {
+              fontFamily: 'Merriweather, Sarabun, Georgia, serif',
               fontWeight: '700',
               letterSpacing: '-0.025em',
+              color: '#1a1c1c',
             },
             h2: {
+              fontFamily: 'Merriweather, Sarabun, Georgia, serif',
               fontWeight: '600',
               letterSpacing: '-0.02em',
               marginTop: '2.5rem',
+              color: '#1a1c1c',
+            },
+            h3: {
+              fontFamily: 'Merriweather, Sarabun, Georgia, serif',
+              fontWeight: '600',
+              color: '#1a1c1c',
+            },
+            a: {
+              textDecorationColor: '#ea6c11',
+              textUnderlineOffset: '4px',
+              transition: 'color 0.2s ease',
+              '&:hover': {
+                color: '#ea6c11',
+              },
             },
             p: {
               marginBottom: '1.5rem',
-            }
-          }
-        }
-      }
+            },
+          },
+        },
+      },
     },
-	},
-	plugins: [require('@tailwindcss/typography')],
-}
+  },
+  plugins: [require('@tailwindcss/typography')],
+};

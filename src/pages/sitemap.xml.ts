@@ -1,19 +1,20 @@
-import type { APIRoute } from 'astro';
-import { getCollection } from 'astro:content';
-import { slugify } from '../utils';
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
+import { slugify } from "../utils";
+import { ALL_WORKS } from "../data/works";
 
 function escapeXml(value: string): string {
 	return value
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&apos;');
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&apos;");
 }
 
 export const GET: APIRoute = async ({ site }) => {
-	const siteOrigin = (site ? site.toString() : 'https://warongkon-blog.vercel.app').replace(/\/+$/, '');
-	const posts = (await getCollection('blog')).sort(
+	const siteOrigin = (site ? site.toString() : "https://warongkon-blog.vercel.app").replace(/\/+$/, "");
+	const posts = (await getCollection("blog")).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 
@@ -43,36 +44,18 @@ export const GET: APIRoute = async ({ site }) => {
 	}
 
 	const urls: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
-		{
-			loc: `${siteOrigin}/`,
+		{ loc: `${siteOrigin}/`, lastmod: latestPostDate, changefreq: "daily", priority: "1.0" },
+		{ loc: `${siteOrigin}/works/`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.8" },
+		...ALL_WORKS.map((work) => ({
+			loc: `${siteOrigin}/works/${work.slug}/`,
 			lastmod: latestPostDate,
-			changefreq: 'daily',
-			priority: '1.0'
-		},
-		{
-			loc: `${siteOrigin}/posts/`,
-			lastmod: latestPostDate,
-			changefreq: 'daily',
-			priority: '0.9'
-		},
-		{
-			loc: `${siteOrigin}/about/`,
-			lastmod: latestPostDate,
-			changefreq: 'monthly',
-			priority: '0.8'
-		},
-		{
-			loc: `${siteOrigin}/projects/`,
-			lastmod: latestPostDate,
-			changefreq: 'monthly',
-			priority: '0.8'
-		},
-		{
-			loc: `${siteOrigin}/tags/`,
-			lastmod: latestPostDate,
-			changefreq: 'weekly',
-			priority: '0.7'
-		}
+			changefreq: "monthly",
+			priority: "0.8",
+		})),
+		{ loc: `${siteOrigin}/posts/`, lastmod: latestPostDate, changefreq: "daily", priority: "0.9" },
+		{ loc: `${siteOrigin}/about/`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.8" },
+		{ loc: `${siteOrigin}/projects/`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.8" },
+		{ loc: `${siteOrigin}/tags/`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.7" },
 	];
 
 	for (const post of posts) {
@@ -80,8 +63,8 @@ export const GET: APIRoute = async ({ site }) => {
 		urls.push({
 			loc: `${siteOrigin}/${post.slug}/`,
 			lastmod: postDate,
-			changefreq: 'monthly',
-			priority: '0.9'
+			changefreq: "monthly",
+			priority: "0.9",
 		});
 	}
 
@@ -90,8 +73,8 @@ export const GET: APIRoute = async ({ site }) => {
 		urls.push({
 			loc: `${siteOrigin}/tags/${tagSlug}/`,
 			lastmod: stat.lastmod.toISOString(),
-			changefreq: 'weekly',
-			priority: '0.6'
+			changefreq: "weekly",
+			priority: "0.6",
 		});
 	}
 
@@ -102,14 +85,12 @@ export const GET: APIRoute = async ({ site }) => {
 			(u) =>
 				`  <url><loc>${escapeXml(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`
 		),
-		'</urlset>',
-		''
-	].join('\n');
+		"</urlset>",
+		"",
+	].join("\n");
 
 	return new Response(xml, {
 		status: 200,
-		headers: {
-			'Content-Type': 'application/xml; charset=utf-8'
-		}
+		headers: { "Content-Type": "application/xml; charset=utf-8" },
 	});
 };
