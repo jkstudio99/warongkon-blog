@@ -44,8 +44,10 @@ const selectedWorksCards = await Promise.all(
 	})
 );
 
-const [optimizedPortrait, ...resolvedFlags] = await Promise.all([
+const [optimizedPortrait, heroPortrait480, heroPortrait760, ...resolvedFlags] = await Promise.all([
 	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 640, quality: 80 }),
+	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 480, quality: 80 }),
+	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 760, quality: 80 }),
 	...BENTO_DATA.countryFlags.map(async (flag) => {
 		const opt = await getImage({ src: flag.src, format: "webp", width: 72 });
 		return {
@@ -115,7 +117,19 @@ const homeFaqSchema = {
 	description={HOME_DESCRIPTION}
 	schema={[homeCollectionSchema, homeFaqSchema, homeBreadcrumbSchema]}
 >
-	<HeroSection />
+	<link
+		slot="head"
+		rel="preload"
+		as="image"
+		imagesrcset={`${heroPortrait480.src} 480w, ${heroPortrait760.src} 760w`}
+		imagesizes="(max-width: 809px) 46vw, (max-width: 1199px) 55vw, 380px"
+		media="(min-width: 810px)"
+		fetchpriority="high"
+	/>
+	<HeroSection
+		portraitSrc={heroPortrait760.src}
+		portraitSrcSet={`${heroPortrait480.src} 480w, ${heroPortrait760.src} 760w`}
+	/>
 	<DisciplineTicker />
 	<ServicesSection />
 	<section aria-label="Selected Works" class="w-full bg-[#faf9f5]">

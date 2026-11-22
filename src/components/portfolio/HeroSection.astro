@@ -1,18 +1,17 @@
 ---
-import { getImage } from "astro:assets";
 import { existsSync } from "node:fs";
-import { HERO_DATA, PORTFOLIO_ASSETS } from "@src/data/portfolio";
+import { HERO_DATA } from "@src/data/portfolio";
 import HeroTypingWord from "@src/components/islands/HeroTypingWord.tsx";
 import HeroPixelReveal from "@src/components/islands/HeroPixelReveal.tsx";
 import FramerButton from "./FramerButton.astro";
 
 const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.url)) ? "/resume.pdf" : HERO_DATA.ctaHref;
 
-const [img480, img760] = await Promise.all([
-  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 480, format: "webp", quality: 80 }),
-  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 760, format: "webp", quality: 80 }),
-]);
-const srcSet = `${img480.src} 480w, ${img760.src} 760w`;
+export interface Props {
+  portraitSrc: string;
+  portraitSrcSet: string;
+}
+const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
 ---
 <section aria-label="Introduction" class="w-full bg-[#faf9f5]">
   <div class="portfolio-hero mx-auto max-w-[1440px]">
@@ -32,7 +31,7 @@ const srcSet = `${img480.src} 480w, ${img760.src} 760w`;
       <div class="hero-portrait">
         <HeroPixelReveal
           client:load
-          src={img760.src}
+          src={portraitSrc}
           srcSet={srcSet}
           sizes="(max-width: 809px) 46vw, (max-width: 1199px) 55vw, 380px"
           alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer"
