@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Pagination from "../../components/Pagination.astro";
+import { ArrowLeft } from "lucide-react";
 import EditorialPostCard from "../../components/blog/EditorialPostCard.astro";
 import { BLOG_TOPIC_LINKS } from "../../utils/blog";
 
@@ -110,7 +111,7 @@ const breadcrumbSchema = {
 						href="/posts/"
 						class="inline-flex shrink-0 items-center gap-1.5 border border-[#c6c6c6] bg-[#f4f3ee] px-4 py-2.5 font-mono text-[12px] font-semibold text-[#1a1c1c] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#9d4400]"
 					>
-						<span aria-hidden="true">←</span>
+						<ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
 						<span>กลับหน้าแรก Blog</span>
 					</a>
 				</div>

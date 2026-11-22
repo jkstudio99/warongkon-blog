@@ -3,6 +3,7 @@ import FormattedDate from "@src/components/FormattedDate.astro";
 import PostCover from "./PostCover.astro";
 import { slugify } from "@src/utils";
 import { getPostBeat, getReadingTimeMinutes, type BlogPost } from "@src/utils/blog";
+import { ArrowUpRight } from "lucide-react";
 
 interface Props {
 	post: BlogPost;
@@ -65,7 +66,7 @@ const HeadingTag = headingLevel;
 			<HeadingTag class="mt-3 font-thai text-[18px] font-bold leading-[1.42] tracking-normal text-[#1a1c1c]">
 				<a
 					href={`/${post.slug}/`}
-					class="text-inherit no-underline transition-colors duration-200 group-hover:text-[#c45600]"
+					class="text-inherit no-underline transition-colors duration-200 group-hover:text-[#9d4400]"
 				>
 					{post.data.title}
 				</a>
@@ -88,7 +89,7 @@ const HeadingTag = headingLevel;
 					{post.data.tags.slice(0, 2).map((tag: string) => (
 						<a
 							href={`/tags/${slugify(tag)}/`}
-							class="rounded-sm border border-[#e2e2e2] bg-[#f4f3ee] px-2 py-0.5 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#c45600]"
+							class="rounded-sm border border-[#e2e2e2] bg-[#f4f3ee] px-2 py-0.5 font-mono text-[11px] font-medium text-[#454747] no-underline transition-colors hover:border-[#ea6c11] hover:text-[#9d4400]"
 						>
 							{tag}
 						</a>
@@ -105,7 +106,12 @@ const HeadingTag = headingLevel;
 			aria-label={`Read — อ่านบทความ ${post.data.title}`}
 		>
 			<span>Read</span>
-			<span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+			<ArrowUpRight
+				size={12}
+				strokeWidth={1.75}
+				aria-hidden="true"
+				className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+			/>
 		</a>
 	</div>
 </article>

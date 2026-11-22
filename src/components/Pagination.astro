@@ -1,4 +1,6 @@
 ---
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
 interface Props {
 	currentPage: number;
 	totalPages: number;
@@ -45,15 +47,17 @@ const visiblePages = getVisiblePages(currentPage, totalPages);
 			<div class="flex flex-wrap items-center gap-1.5">
 				{currentPage > 1 ? (
 					<a
-						class="inline-flex min-h-11 items-center border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
+						class="inline-flex min-h-11 items-center gap-1.5 border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
 						href={getPageHref(currentPage - 1)}
 						rel="prev"
 					>
-						&larr; Prev
+						<ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+						Prev
 					</a>
 				) : (
-					<span class="inline-flex min-h-11 items-center border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
-						&larr; Prev
+					<span class="inline-flex min-h-11 items-center gap-1.5 border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
+						<ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+						Prev
 					</span>
 				)}
 				{visiblePages.map((item) =>
@@ -79,15 +83,17 @@ const visiblePages = getVisiblePages(currentPage, totalPages);
 				)}
 				{currentPage < totalPages ? (
 					<a
-						class="inline-flex min-h-11 items-center border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
+						class="inline-flex min-h-11 items-center gap-1.5 border border-[#c6c6c6] bg-[#faf9f5] px-4 py-2 font-mono text-[13px] font-semibold text-[#1a1c1c] no-underline transition-colors duration-200 hover:border-[#ea6c11] hover:bg-[#ea6c11]/10 hover:text-[#9d4400]"
 						href={getPageHref(currentPage + 1)}
 						rel="next"
 					>
-						Next &rarr;
+						Next
+						<ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
 					</a>
 				) : (
-					<span class="inline-flex min-h-11 items-center border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
-						Next &rarr;
+					<span class="inline-flex min-h-11 items-center gap-1.5 border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-2 font-mono text-[13px] font-semibold text-[#909191]">
+						Next
+						<ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
 					</span>
 				)}
 			</div>
