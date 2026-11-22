@@ -1,8 +1,15 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
+// Google Tag Manager container GTM-MXH6LZZS is the single analytics entry
+// point for the site. The GA4 stream below is configured as a Google tag
+// inside that container; the site must not load gtag.js on its own, or every
+// pageview would be counted twice.
+export const GTM_CONTAINER_ID = 'GTM-MXH6LZZS';
+
 // GA4 web stream "Warongkon Portfolio" (property 565464453). Public by design:
 // it is served to every visitor, so it lives in the repo, not in a secret.
+// It is kept here so the GTM container and the site agree on one destination.
 export const GA_MEASUREMENT_ID = 'G-RF6ELFYLFX';
 
 export const SITE_TITLE = 'Warongkon';
