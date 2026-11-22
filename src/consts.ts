@@ -1,9 +1,9 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-// Google Tag Manager container. Public by design (it is served to every
-// visitor); kept here so previews and production share one source of truth.
-export const GTM_CONTAINER_ID = 'GTM-MXH6LZZS';
+// GA4 web stream "Warongkon Portfolio" (property 565464453). Public by design:
+// it is served to every visitor, so it lives in the repo, not in a secret.
+export const GA_MEASUREMENT_ID = 'G-RF6ELFYLFX';
 
 export const SITE_TITLE = 'Warongkon';
 export const SITE_TAGLINE =

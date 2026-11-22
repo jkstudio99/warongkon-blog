@@ -2,13 +2,13 @@
 import BaseHead, { type Props as BaseHeadProps } from "./components/BaseHead.astro";
 import Header from "./components/Header.astro";
 import Footer from "./components/Footer.astro";
-import { loadEnv } from "vite";
-import { GTM_CONTAINER_ID } from "@src/consts";
+import { GA_MEASUREMENT_ID } from "@src/consts";
 
 export type Props = BaseHeadProps;
 
-const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
-const gtmContainerId = GTM_CONTAINER_ID;
+// One analytics path only: the GA4 web stream is loaded directly here so a
+// GTM container and this tag can never double-count the same pageview.
+const gaMeasurementId = GA_MEASUREMENT_ID;
 const props = Astro.props;
 ---
 
@@ -18,28 +18,18 @@ const props = Astro.props;
 		<BaseHead {...props} />
 		<slot name="head" />
 		{
-			gtmContainerId && (
-				<script
-					is:inline
-					set:html={`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmContainerId}');`}
-				/>
+			gaMeasurementId && (
+				<>
+					<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} />
+					<script
+						is:inline
+						set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}');`}
+					/>
+				</>
 			)
 		}
 	</head>
 	<body class="bg-[#faf9f5] text-[#1a1c1c] font-sans antialiased selection:bg-[#ea6c11] selection:text-[#faf9f5]">
-		{
-			gtmContainerId && (
-				<noscript>
-					<iframe
-						src={`https://www.googletagmanager.com/ns.html?id=${gtmContainerId}`}
-						height="0"
-						width="0"
-						style="display:none;visibility:hidden"
-						title="Google Tag Manager"
-					/>
-				</noscript>
-			)
-		}
 		<a
 			href="#main-content"
 			class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[1000] focus:px-4 focus:py-2 focus:bg-[#1a1c1c] focus:text-[#faf9f5] focus:rounded-md focus:font-medium"
@@ -51,25 +41,5 @@ const props = Astro.props;
 			<slot />
 		</main>
 		<Footer />
-		{
-			GTAG_MEASUREMENT_ID && (
-				<>
-					<script
-						is:inline
-						type="text/partytown"
-						async
-						src={"https://www.googletagmanager.com/gtag/js?id=" + GTAG_MEASUREMENT_ID}
-					/>
-					<script is:inline type="text/partytown" define:vars={{ GTAG_MEASUREMENT_ID }}>
-						window.dataLayer = window.dataLayer || [];
-						function gtag() {
-							dataLayer.push(arguments);
-						}
-						gtag("js", new Date());
-						gtag("config", GTAG_MEASUREMENT_ID);
-					</script>
-				</>
-			)
-		}
 	</body>
 </html>
