@@ -47,13 +47,7 @@ const selectedWorksCards = await Promise.all(
 	})
 );
 
-const [optimizedPortrait, heroPortrait480, heroPortrait760, heroPortrait1024, bentoPortrait960, bentoPortrait1254, ...resolvedFlags] = await Promise.all([
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 640, quality: 84 }),
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 480, quality: 86 }),
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 760, quality: 86 }),
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 1024, quality: 86 }),
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 960, quality: 86 }),
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 1254, quality: 86 }),
+const resolvedFlags = await Promise.all([
 	...BENTO_DATA.countryFlags.map(async (flag) => {
 		const opt = await getImage({ src: flag.src, format: "webp", width: 72 });
 		return {
@@ -127,14 +121,12 @@ const homeFaqSchema = {
 		slot="head"
 		rel="preload"
 		as="image"
-		imagesrcset={`${heroPortrait480.src} 480w, ${heroPortrait760.src} 760w, ${heroPortrait1024.src} 1024w`}
-		imagesizes="(max-width: 1199px) 50vw, 480px"
+		href={PORTFOLIO_ASSETS.portrait.src}
 		media="(min-width: 810px)"
 		fetchpriority="high"
 	/>
 	<HeroSection
-		portraitSrc={heroPortrait1024.src}
-		portraitSrcSet={`${heroPortrait480.src} 480w, ${heroPortrait760.src} 760w, ${heroPortrait1024.src} 1024w`}
+		portraitSrc={PORTFOLIO_ASSETS.portrait.src}
 	/>
 	<DisciplineTicker />
 	<ServicesSection />
@@ -144,8 +136,7 @@ const homeFaqSchema = {
 	<ExpertiseSection />
 	<BentoInteractive
 		client:visible
-		portraitSrc={optimizedPortrait.src}
-		portraitSrcSet={`${optimizedPortrait.src} 640w, ${bentoPortrait960.src} 960w, ${bentoPortrait1254.src} 1254w`}
+		portraitSrc={PORTFOLIO_ASSETS.portrait.src}
 		countryFlags={resolvedFlags}
 		designProcessSteps={BENTO_DATA.designProcessSteps}
 	/>

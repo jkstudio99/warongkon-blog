@@ -9,7 +9,7 @@ const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.
 
 export interface Props {
   portraitSrc: string;
-  portraitSrcSet: string;
+  portraitSrcSet?: string;
 }
 const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
 ---
@@ -23,7 +23,7 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
             {HERO_DATA.headlinePrefix}<br />{HERO_DATA.headlineSecondLine}<span class="block h-[1.2em] leading-[1.2] overflow-hidden whitespace-nowrap" style="contain: layout style;"><HeroTypingWord client:load words={HERO_DATA.typingWords} /></span>
           </h1>
         </div>
-        <p class="hero-bio" data-gsap-hero-text>{HERO_DATA.bio}</p>
+        <p class="hero-bio" aria-label={HERO_DATA.bio}><span aria-hidden="true">{HERO_DATA.bio.split(' ').map((word, index) => <><span class="hero-bio-word" style={`--word-index:${index}`}>{word}</span>{' '}</>)}</span></p>
         <div data-gsap-hero-text><FramerButton href={resumeHref} target="_blank" rel="noopener noreferrer">{HERO_DATA.ctaLabel}</FramerButton></div>
       </div>
     </div>
@@ -42,7 +42,7 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
       <div class="hero-metrics" aria-label="Professional experience">
         {HERO_DATA.metrics.map((metric) => (
           <div class="hero-metric" data-gsap-hero-metric>
-            <p class="hero-metric-number">{metric.value}<span>{metric.suffix}</span></p>
+            <p class="hero-metric-number" aria-label={`${metric.value}${metric.suffix}`}><span class="hero-count" data-target={metric.value} aria-hidden="true">{metric.value}</span><span aria-hidden="true">{metric.suffix}</span></p>
             <p class="hero-metric-label">{metric.label}</p>
           </div>
         ))}
@@ -64,7 +64,10 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
   .hero-metric { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:32px; border-left:1px solid #c6c6c6; }
   .hero-metric + .hero-metric { border-top:1px solid #c6c6c6; }
   .hero-metric-number { font-size:48px; line-height:1.2; letter-spacing:-.04em; color:#1a1c1c; }
-  .hero-metric-number span { color:#ea6c11; }
+  .hero-metric-number > span:last-child { color:#ea6c11; }
+  .hero-bio-word { display:inline-block; animation: hero-word-reveal .5s both; animation-delay:calc(.3s + var(--word-index) * 35ms); }
+  @keyframes hero-word-reveal { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .hero-bio-word { animation:none; } }
   .hero-metric-label { font-size:12px; letter-spacing:.16em; font-weight:600; color:#454747; }
   /* Exact Framer bottom pastel gradient overlay washing over portrait & metrics */
   .hero-glow {
@@ -116,3 +119,26 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
     .hero-glow { display:none; }
   }
 </style>
+
+<script>
+  const counters = document.querySelectorAll<HTMLElement>('.hero-count');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target as HTMLElement;
+        const target = Number(element.dataset.target);
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / 1200, 1);
+          element.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        element.textContent = '0';
+        requestAnimationFrame(tick);
+        observer.unobserve(element);
+      }
+    }, { threshold: 0.2 });
+    counters.forEach((counter) => observer.observe(counter));
+  }
+</script>
