@@ -9,6 +9,7 @@ import {
 	type BlogPost,
 } from "@src/utils/blog";
 import FramerButton from "./FramerButton.astro";
+import { ArrowUpRight } from "lucide-react";
 
 interface Props {
 	posts: BlogPost[];
@@ -79,7 +80,7 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 				class="hidden font-mono text-[11.5px] font-semibold uppercase tracking-[1.4px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11] md:inline-flex md:items-center md:gap-1"
 			>
 				<span>Explore Newsroom</span>
-				<span aria-hidden="true">↗</span>
+				<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
 			</a>
 		</div>
 
@@ -154,7 +155,7 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 								class="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold uppercase tracking-[1.4px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
 							>
 								<span>อ่านบทความเต็ม</span>
-								<span class="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+								<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 							</a>
 						</div>
 					</article>
@@ -167,9 +168,10 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 							</span>
 							<a
 								href="/posts/"
-								class="font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11]"
+								class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11]"
 							>
-								View all ↗
+								View all
+								<ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
 							</a>
 						</div>
 
@@ -296,10 +298,11 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 									<span class="text-[#5d5f5f]">{beat.thaiLabel}</span>
 									<a
 										href={`/${post.slug}/`}
-										class="font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
+										class="inline-flex items-center gap-1 font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] no-underline transition-colors group-hover:text-[#c45600]"
 										aria-label={`Read — อ่านบทความ ${post.data.title}`}
 									>
-										Read ↗
+										Read
+										<ArrowUpRight size={11} strokeWidth={1.75} aria-hidden="true" />
 									</a>
 								</div>
 							</article>

@@ -1,5 +1,6 @@
 ---
 import Author from "../Author.astro";
+import { ArrowUpRight } from "lucide-react";
 ---
 
 <div class="about-the-author border border-[#c6c6c6] bg-[#f4f3ee] p-5">
@@ -21,7 +22,7 @@ import Author from "../Author.astro";
 			class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-[#1a1c1c] no-underline transition-colors hover:text-[#ea6c11]"
 		>
 			<span>Full Profile &amp; Works</span>
-			<span aria-hidden="true">↗</span>
+			<ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
 		</a>
 	</div>
 </div>

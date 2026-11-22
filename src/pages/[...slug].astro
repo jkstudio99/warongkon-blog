@@ -12,6 +12,7 @@ import { slugify } from "../utils";
 import { getPostBeat, getReadingTimeMinutes } from "../utils/blog";
 import { SITE_TITLE, SITE_AUTHOR } from "../consts";
 import { loadEnv } from "vite";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 const { GISCUS_REPO, GISCUS_REPO_ID, GISCUS_CATEGORY, GISCUS_CATEGORY_ID } = loadEnv(
 	process.env.NODE_ENV || "production",
@@ -309,7 +310,7 @@ const breadcrumbSchema = {
 										</a>
 									</div>
 									<p class="mt-0.5 font-mono text-[11px] text-[#5d5f5f]">
-										{SITE_AUTHOR.jobTitle} · {beat.thaiLabel}
+										{SITE_AUTHOR.jobTitle} · หมวดหมู่: {beat.thaiLabel}
 									</p>
 								</div>
 							</div>
@@ -430,8 +431,9 @@ const breadcrumbSchema = {
 										href={`/${prevPost.slug}/`}
 										class="group flex flex-col justify-between bg-[#faf9f5] p-6 no-underline transition-colors hover:bg-[#f4f3ee]"
 									>
-										<span class="font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
-											&larr; บทความก่อนหน้า (Previous)
+										<span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
+											<ArrowLeft size={13} strokeWidth={1.75} aria-hidden="true" />
+											บทความก่อนหน้า (Previous)
 										</span>
 										<span class="mt-2 font-thai text-[1.02rem] font-bold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
 											{prevPost.data.title}
@@ -445,8 +447,9 @@ const breadcrumbSchema = {
 										href={`/${nextPost.slug}/`}
 										class="group flex flex-col justify-between border-t border-[#c6c6c6] bg-[#faf9f5] p-6 text-left no-underline transition-colors hover:bg-[#f4f3ee] sm:border-t-0 sm:text-right"
 									>
-										<span class="font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
-											บทความถัดไป (Next) &rarr;
+										<span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.4px] text-[#5d5f5f]">
+											บทความถัดไป (Next)
+											<ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
 										</span>
 										<span class="mt-2 font-thai text-[1.02rem] font-bold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
 											{nextPost.data.title}
@@ -474,9 +477,10 @@ const breadcrumbSchema = {
 									</div>
 									<a
 										href="/posts/"
-										class="font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-[#454747] no-underline transition-colors hover:text-[#ea6c11]"
+										class="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-[#454747] no-underline transition-colors hover:text-[#ea6c11]"
 									>
-										ดูทั้งหมด ↗
+										ดูทั้งหมด
+										<ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
 									</a>
 								</div>
 								<div class="grid gap-5 sm:grid-cols-2">
@@ -571,9 +575,10 @@ const breadcrumbSchema = {
 									</h2>
 									<a
 										href="/posts/"
-										class="font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
+										class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
 									>
-										All ↗
+										All
+										<ArrowUpRight size={11} strokeWidth={1.75} aria-hidden="true" />
 									</a>
 								</div>
 								<div class="divide-y divide-[#e2e2e2]">
