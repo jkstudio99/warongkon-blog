@@ -13,42 +13,61 @@ const enterEnd = (moveMs * 100) / (count * interval);
 const exitStart = 100 / count;
 const exitEnd = exitStart + enterEnd;
 
-// One keyframe set per word count keeps the cycle exact without any JS.
+// Motion is transform-only on purpose: no opacity means the word stays at full
+// contrast the whole time it is on screen, and visibility keeps the words that
+// are parked outside the clip out of accessibility checks.
 const css = `
 @keyframes footer-cycle {
-	0% { opacity: 0; transform: translateY(100%); }
-	${enterEnd.toFixed(2)}% { opacity: 1; transform: translateY(0); }
-	${exitStart.toFixed(2)}% { opacity: 1; transform: translateY(0); }
-	${exitEnd.toFixed(2)}% { opacity: 0; transform: translateY(-100%); }
-	100% { opacity: 0; transform: translateY(-100%); }
+	0% { transform: translateY(105%); visibility: hidden; }
+	0.01% { visibility: visible; }
+	${enterEnd.toFixed(2)}% { transform: translateY(0); }
+	${exitStart.toFixed(2)}% { transform: translateY(0); }
+	${exitEnd.toFixed(2)}% { transform: translateY(-105%); visibility: hidden; }
+	100% { transform: translateY(105%); visibility: hidden; }
 }
-.footer-cycle { position: relative; display: inline-grid; white-space: nowrap; vertical-align: bottom; }
+.footer-cycle {
+	position: relative;
+	display: inline-grid;
+	white-space: nowrap;
+	vertical-align: bottom;
+	overflow: hidden;
+	padding-block: 0.14em;
+	margin-block: -0.14em;
+}
 .footer-cycle__word {
 	grid-area: 1 / 1;
 	color: #fff;
-	opacity: 0;
-	transform: translateY(100%);
+	transform: translateY(105%);
+	visibility: hidden;
 	animation: footer-cycle ${cycleSeconds}s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-	.footer-cycle__word { animation: none; opacity: 0; transform: none; }
-	.footer-cycle__word--first { opacity: 1; }
+	.footer-cycle__word { animation: none; transform: none; visibility: hidden; }
+	.footer-cycle__word--first { visibility: visible; }
 }
 `;
+
+const oneWord = count === 1;
 ---
 
 <span class="footer-cycle" aria-live="off">
 	<span class="sr-only">{words[0]}</span>
 	{
-		words.map((word, index) => (
-			<span
-				class:list={["footer-cycle__word", index === 0 && "footer-cycle__word--first"]}
-				aria-hidden="true"
-				style={`animation-delay:${index * interval}ms`}
-			>
-				{word}
+		oneWord ? (
+			<span class="footer-cycle__word footer-cycle__word--first" aria-hidden="true">
+				{words[0]}
 			</span>
-		))
+		) : (
+			words.map((word, index) => (
+				<span
+					class:list={["footer-cycle__word", index === 0 && "footer-cycle__word--first"]}
+					aria-hidden="true"
+					style={`animation-delay:${index * interval}ms`}
+				>
+					{word}
+				</span>
+			))
+		)
 	}
 </span>
 
