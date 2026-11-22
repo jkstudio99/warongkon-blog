@@ -2,6 +2,7 @@
 import BaseHead, { type Props as BaseHeadProps } from "./components/BaseHead.astro";
 import Header from "./components/Header.astro";
 import Footer from "./components/Footer.astro";
+import Analytics from "@vercel/analytics/astro";
 import { GTM_CONTAINER_ID } from "@src/consts";
 
 export type Props = BaseHeadProps;
@@ -52,5 +53,6 @@ const props = Astro.props;
 			<slot />
 		</main>
 		<Footer />
+		<Analytics />
 	</body>
 </html>
