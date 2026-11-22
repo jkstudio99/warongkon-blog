@@ -21,15 +21,15 @@ export function initFramerGsapAnimations() {
   if (heroCopy.length) {
     gsap.fromTo(
       heroCopy,
-      { y: 24, opacity: 0.01 },
-      { y: 0, opacity: 1, duration: 0.6, stagger: 0.07, ease: "power3.out", clearProps: "transform" }
+      { y: 24 },
+      { y: 0, duration: 0.6, stagger: 0.07, ease: "power3.out", clearProps: "transform" }
     );
   }
   if (heroMetrics.length) {
     gsap.fromTo(
       heroMetrics,
-      { y: 20, opacity: 0.01 },
-      { y: 0, opacity: 1, duration: 0.55, stagger: 0.09, delay: 0.12, ease: "power2.out", clearProps: "transform" }
+      { y: 20 },
+      { y: 0, duration: 0.55, stagger: 0.09, delay: 0.12, ease: "power2.out", clearProps: "transform" }
     );
   }
 
@@ -86,10 +86,9 @@ export function initFramerGsapAnimations() {
   if (serviceCards.length) {
     gsap.fromTo(
       serviceCards,
-      { y: 26, opacity: 0.01 },
+      { y: 26 },
       {
         y: 0,
-        opacity: 1,
         duration: 0.55,
         stagger: 0.08,
         ease: "power2.out",
@@ -163,10 +162,9 @@ export function initFramerGsapAnimations() {
   document.querySelectorAll<HTMLElement>("[data-gsap-reveal]").forEach((el) => {
     gsap.fromTo(
       el,
-      { y: 24, opacity: 0.01 },
+      { y: 24 },
       {
         y: 0,
-        opacity: 1,
         duration: 0.6,
         ease: "power2.out",
         clearProps: "transform",

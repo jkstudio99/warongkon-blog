@@ -2,7 +2,6 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
-import partytown from '@astrojs/partytown';
 import react from '@astrojs/react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -187,7 +186,6 @@ export default defineConfig({
 			}
 		}),
 		tailwind(),
-		partytown()
 	],
 	markdown: {
 		extendDefaultPlugins: true,

@@ -8,11 +8,11 @@ import FramerButton from "./FramerButton.astro";
 
 const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.url)) ? "/resume.pdf" : HERO_DATA.ctaHref;
 
-const [img960, img1254] = await Promise.all([
-  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 960, format: "webp", quality: 98 }),
-  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 1254, format: "webp", quality: 98 }),
+const [img480, img760] = await Promise.all([
+  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 480, format: "webp", quality: 80 }),
+  getImage({ src: PORTFOLIO_ASSETS.portrait, width: 760, format: "webp", quality: 80 }),
 ]);
-const srcSet = `${img960.src} 960w, ${img1254.src} 1254w`;
+const srcSet = `${img480.src} 480w, ${img760.src} 760w`;
 ---
 <section aria-label="Introduction" class="w-full bg-[#faf9f5]">
   <div class="portfolio-hero mx-auto max-w-[1440px]">
@@ -32,12 +32,12 @@ const srcSet = `${img960.src} 960w, ${img1254.src} 1254w`;
       <div class="hero-portrait">
         <HeroPixelReveal
           client:load
-          src={img1254.src}
+          src={img760.src}
           srcSet={srcSet}
-          sizes="(max-width: 809px) 680px, 760px"
+          sizes="(max-width: 809px) 46vw, (max-width: 1199px) 55vw, 380px"
           alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer"
-          width={1254}
-          height={1254}
+          width={760}
+          height={760}
         />
       </div>
       <div class="hero-metrics" aria-label="Professional experience">

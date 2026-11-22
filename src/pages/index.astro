@@ -24,7 +24,10 @@ const recentPosts = allPosts.slice(0, 8);
 
 const selectedWorksCards = await Promise.all(
 	HOME_SELECTED_WORKS.map(async (item) => {
-		const optimizedThumb = await getImage({ src: item.thumbnail, format: "webp", width: 960, quality: 96 });
+		const [thumb480, thumb720] = await Promise.all([
+			getImage({ src: item.thumbnail, format: "webp", width: 480, quality: 78 }),
+			getImage({ src: item.thumbnail, format: "webp", width: 720, quality: 78 }),
+		]);
 		return {
 			slug: item.slug,
 			shortTitle: item.shortTitle,
@@ -34,14 +37,15 @@ const selectedWorksCards = await Promise.all(
 			year: item.year,
 			liveUrl: item.liveUrl,
 			cardBg: item.cardBg,
-			thumbnailSrc: optimizedThumb.src,
+			thumbnailSrc: thumb720.src,
+			thumbnailSrcSet: `${thumb480.src} 480w, ${thumb720.src} 720w`,
 			thumbnailAlt: item.thumbnailAlt,
 		};
 	})
 );
 
 const [optimizedPortrait, ...resolvedFlags] = await Promise.all([
-	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 960, quality: 95 }),
+	getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width: 640, quality: 80 }),
 	...BENTO_DATA.countryFlags.map(async (flag) => {
 		const opt = await getImage({ src: flag.src, format: "webp", width: 72 });
 		return {
