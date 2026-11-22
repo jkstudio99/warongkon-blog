@@ -47,6 +47,18 @@ const selectedWorksCards = await Promise.all(
 	})
 );
 
+// The portrait never renders wider than 480 CSS px, so ship 2x/3x-ready
+// variants instead of the full 1254px PNG (843 KB). Quality 95 keeps the
+// photo visually identical while cutting the download by roughly 80%.
+const portraitWidths = [480, 720, 960];
+const portraitVariants = await Promise.all(
+	portraitWidths.map((width) =>
+		getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width, quality: 95 })
+	)
+);
+const portraitSrcSet = portraitVariants.map((image, index) => `${image.src} ${portraitWidths[index]}w`).join(", ");
+const portraitSrc = portraitVariants[portraitVariants.length - 1].src;
+
 const resolvedFlags = await Promise.all([
 	...BENTO_DATA.countryFlags.map(async (flag) => {
 		const opt = await getImage({ src: flag.src, format: "webp", width: 72 });
@@ -121,22 +133,26 @@ const homeFaqSchema = {
 		slot="head"
 		rel="preload"
 		as="image"
-		href={PORTFOLIO_ASSETS.portrait.src}
+		href={portraitSrc}
+		imagesrcset={portraitSrcSet}
+		imagesizes="(max-width: 1199px) 50vw, 480px"
 		media="(min-width: 810px)"
 		fetchpriority="high"
 	/>
 	<HeroSection
-		portraitSrc={PORTFOLIO_ASSETS.portrait.src}
+		portraitSrc={portraitSrc}
+		portraitSrcSet={portraitSrcSet}
 	/>
 	<DisciplineTicker />
 	<ServicesSection />
-	<section aria-label="Selected Works" class="w-full bg-[#faf9f5]">
+	<section aria-label="Selected Works" class="cv-auto w-full bg-[#faf9f5]">
 		<SelectedWorksShowcase items={selectedWorksCards} />
 	</section>
 	<ExpertiseSection />
 	<BentoInteractive
 		client:visible
-		portraitSrc={PORTFOLIO_ASSETS.portrait.src}
+		portraitSrc={portraitSrc}
+		portraitSrcSet={portraitSrcSet}
 		countryFlags={resolvedFlags}
 		designProcessSteps={BENTO_DATA.designProcessSteps}
 	/>

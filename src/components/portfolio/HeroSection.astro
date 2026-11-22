@@ -23,7 +23,7 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
             {HERO_DATA.headlinePrefix}<br />{HERO_DATA.headlineSecondLine}<span class="block h-[1.2em] leading-[1.2] overflow-hidden whitespace-nowrap" style="contain: layout style;"><HeroTypingWord client:load words={HERO_DATA.typingWords} /></span>
           </h1>
         </div>
-        <p class="hero-bio" aria-label={HERO_DATA.bio}><span aria-hidden="true">{HERO_DATA.bio.split(' ').map((word, index) => <><span class="hero-bio-word" style={`--word-index:${index}`}>{word}</span>{' '}</>)}</span></p>
+        <p class="hero-bio"><span aria-hidden="true">{HERO_DATA.bio.split(' ').map((word, index) => <><span class="hero-bio-word" style={`--word-index:${index}`}>{word}</span>{' '}</>)}</span><span class="sr-only">{HERO_DATA.bio}</span></p>
         <div data-gsap-hero-text><FramerButton href={resumeHref} target="_blank" rel="noopener noreferrer">{HERO_DATA.ctaLabel}</FramerButton></div>
       </div>
     </div>
@@ -39,10 +39,10 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
           height={1024}
         />
       </div>
-      <div class="hero-metrics" aria-label="Professional experience">
+      <div class="hero-metrics" role="group" aria-label="Professional experience">
         {HERO_DATA.metrics.map((metric) => (
           <div class="hero-metric" data-gsap-hero-metric>
-            <p class="hero-metric-number" aria-label={`${metric.value}${metric.suffix}`}><span class="hero-count" data-target={metric.value} aria-hidden="true">{metric.value}</span><span aria-hidden="true">{metric.suffix}</span></p>
+            <p class="hero-metric-number"><span class="hero-count" data-target={metric.value} aria-hidden="true">{metric.value}</span><span aria-hidden="true">{metric.suffix}</span><span class="sr-only">{metric.value}{metric.suffix}</span></p>
             <p class="hero-metric-label">{metric.label}</p>
           </div>
         ))}

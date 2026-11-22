@@ -113,6 +113,11 @@ export default defineConfig({
 	site: SITE_URL,
 	trailingSlash: 'always',
 	outDir: './dist',
+	build: {
+		// Inline the (17 KB) stylesheet so first paint never waits on a
+		// render-blocking CSS request. Pages are static and cached at the edge.
+		inlineStylesheets: 'always',
+	},
 	integrations: [
 		react(),
 		mdx(),

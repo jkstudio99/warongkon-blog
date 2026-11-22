@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AvaImage from "../assets/portfolio/profile2.png";
 import { ABOUT_DATA } from "../data/portfolio";
@@ -13,6 +13,18 @@ const exportedSkills = [
 ];
 const fullTime = ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() !== "cocosymbiosis");
 const freelance = [...ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() === "cocosymbiosis"), ...ABOUT_DATA.freelanceExperience];
+
+// The portrait renders at 213-219px on desktop and full width on phones
+// (up to ~360px, 3x screens need ~1080px). Serve sharp WebP variants at
+// quality 95 instead of the 843 KB source PNG.
+const portraitWidths = [320, 640, 1080];
+const portraitVariants = await Promise.all(
+	portraitWidths.map((width) =>
+		getImage({ src: AvaImage, format: "webp", width, quality: 95 })
+	)
+);
+const portraitSrcSet = portraitVariants.map((image, index) => `${image.src} ${portraitWidths[index]}w`).join(", ");
+const portraitSrc = portraitVariants[portraitVariants.length - 1].src;
 
 const title = "Warongkon Fukthongyoo — Senior Digital Designer | Resume & About";
 const description =
@@ -49,7 +61,7 @@ const breadcrumbSchema = {
  <div class="about-page">
   <header class="about-intro">
    <div class="about-intro-card">
-    <img src={AvaImage.src} alt="Warongkon Fukthongyoo" width="1254" height="1254" loading="eager" decoding="async" class="about-portrait" />
+    <img src={portraitSrc} srcset={portraitSrcSet} sizes="(max-width: 809px) 100vw, (max-width: 1199px) 213px, 219px" alt="Warongkon Fukthongyoo" width="1080" height="1080" loading="eager" fetchpriority="high" decoding="async" class="about-portrait" />
     <div class="about-intro-heading">
      <RevealText as="h1" text="This is Warongkon Fukthongyoo." />
      <RevealText as="p" text={ABOUT_DATA.role} delay={140} />

@@ -481,3 +481,11 @@ input, textarea { caret-color:#9d4400; }
     transition: none;
   }
 }
+
+/* Below-the-fold sections skip layout and paint work until they approach the
+   viewport. contain-intrinsic-size reserves an estimated box so scrolling and
+   the scrollbar stay stable while the content is skipped. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}

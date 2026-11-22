@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import Ava from "@src/assets/portfolio/profile2.png";
 import { SITE_AUTHOR } from "@src/consts";
 
@@ -8,6 +8,14 @@ interface Props {
 	picSize: PicSize;
 }
 const { picSize } = Astro.props;
+
+const displayPx = picSize === "sm" ? 48 : picSize === "md" ? 74 : 96;
+const avatarWidths = [96, 192, 288];
+const avatarVariants = await Promise.all(
+	avatarWidths.map((width) => getImage({ src: Ava, format: "webp", width, quality: 95 }))
+);
+const avatarSrcSet = avatarVariants.map((image, index) => `${image.src} ${avatarWidths[index]}w`).join(", ");
+const avatarSrc = avatarVariants[avatarVariants.length - 1].src;
 ---
 
 <div class="not-prose flex items-center gap-4 leading-tight">
@@ -20,7 +28,7 @@ const { picSize } = Astro.props;
 			{ "w-[96px] h-[96px]": picSize === "lg" },
 		]}
 	>
-		<Image src={Ava} width={288} height={288} format="png" alt={SITE_AUTHOR.name} class="h-full w-full object-cover object-top" />
+		<img src={avatarSrc} srcset={avatarSrcSet} sizes={`${displayPx}px`} width={displayPx} height={displayPx} alt={SITE_AUTHOR.name} class="h-full w-full object-cover object-top" />
 	</a>
 	<div>
 		<a
