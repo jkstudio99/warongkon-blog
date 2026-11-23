@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Menu, X } from 'lucide-react';
 
 interface NavLinkItem {
 	label: string;
@@ -14,48 +15,36 @@ interface MobileNavDrawerProps {
 export default function MobileNavDrawer({ links, currentPath }: MobileNavDrawerProps) {
 	const [open, setOpen] = useState(false);
 	const triggerRef = useRef<HTMLButtonElement>(null);
-	const closeRef = useRef<HTMLButtonElement>(null);
-	const dialogRef = useRef<HTMLDialogElement>(null);
+	const panelRef = useRef<HTMLElement>(null);
 
 	useEffect(() => {
 		if (!open) return;
-		const prevOverflow = document.body.style.overflow;
-		document.body.style.overflow = 'hidden';
-		// The native modal makes the rest of the document inert. A body portal
-		// keeps it outside the sticky header's backdrop-filter containing block.
-		dialogRef.current?.showModal();
-		closeRef.current?.focus();
 
 		const onKeyDown = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') {
-				e.preventDefault();
 				setOpen(false);
-			} else if (e.key === 'Tab') {
-				const focusable = dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex="0"]');
-				if (!focusable?.length) return;
-				const first = focusable[0];
-				const last = focusable[focusable.length - 1];
-				if (e.shiftKey && document.activeElement === first) {
-					e.preventDefault();
-					last.focus();
-				} else if (!e.shiftKey && document.activeElement === last) {
-					e.preventDefault();
-					first.focus();
-				}
+				triggerRef.current?.focus();
 			}
 		};
+		const onPointerDown = (e: PointerEvent) => {
+			const target = e.target as Node;
+			if (panelRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
+			setOpen(false);
+		};
+		// The panel is fixed under the 60px header, so it must close when the
+		// desktop navigation takes over at the same 810px breakpoint.
 		const desktop = window.matchMedia('(min-width: 810px)');
 		const onDesktop = () => {
 			if (desktop.matches) setOpen(false);
 		};
+
+		document.addEventListener('keydown', onKeyDown);
+		document.addEventListener('pointerdown', onPointerDown);
 		desktop.addEventListener('change', onDesktop);
-		window.addEventListener('keydown', onKeyDown);
 		return () => {
-			document.body.style.overflow = prevOverflow;
-			window.removeEventListener('keydown', onKeyDown);
+			document.removeEventListener('keydown', onKeyDown);
+			document.removeEventListener('pointerdown', onPointerDown);
 			desktop.removeEventListener('change', onDesktop);
-			// Restore only when the trigger is still visible (not after resizing).
-			if (triggerRef.current?.getClientRects().length) triggerRef.current.focus();
 		};
 	}, [open]);
 
@@ -64,104 +53,56 @@ export default function MobileNavDrawer({ links, currentPath }: MobileNavDrawerP
 			<button
 				ref={triggerRef}
 				type='button'
-				onClick={() => setOpen(true)}
-				aria-label='Open navigation menu'
+				onClick={() => setOpen((value) => !value)}
+				aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
 				aria-expanded={open}
-				aria-controls='mobile-nav-drawer'
+				aria-controls='mobile-nav-panel'
 				className='inline-flex h-10 w-10 items-center justify-center border-0 bg-transparent text-[#5d5f5f] transition-colors hover:text-[#1a1c1c]'
 			>
-				<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round'>
-					<line x1='3' y1='9' x2='21' y2='9' />
-					<line x1='3' y1='15' x2='21' y2='15' />
-				</svg>
+				{open ? <X size={22} strokeWidth={1.5} aria-hidden='true' /> : <Menu size={24} strokeWidth={1.5} aria-hidden='true' />}
 			</button>
 
 			{open &&
 				createPortal(
-					<dialog
-						ref={dialogRef}
-						id='mobile-nav-drawer'
-						aria-modal='true'
+					<nav
+						ref={panelRef}
+						id='mobile-nav-panel'
 						aria-label='Mobile navigation'
-						onCancel={(event) => {
-							event.preventDefault();
-							setOpen(false);
-						}}
-						onClose={() => setOpen(false)}
-						className='fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-y-auto border-0 bg-[#faf9f5] p-0 text-[#1a1c1c]'
+						className='fixed inset-x-0 top-[60px] z-40 border-x border-b border-[#c6c6c6] bg-[#faf9f5] min-[810px]:hidden'
 					>
-						<div className='flex min-h-full flex-col'>
-							<div className='flex h-[60px] items-center justify-between border-b border-[#e2e2e2] px-6'>
+						<ul className='flex flex-col'>
+							{links.map((item) => {
+								const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
+								return (
+									<li key={item.href} className='border-b border-[#e2e2e2]'>
+										<a
+											href={item.href}
+											aria-current={isActive ? 'page' : undefined}
+											onClick={() => setOpen(false)}
+											className={`flex h-[60px] items-center justify-center text-[16px] leading-[24px] no-underline transition-colors ${
+												isActive ? 'text-[#c45600]' : 'text-[#1a1c1c] hover:text-[#c45600]'
+											}`}
+										>
+											{item.label}
+										</a>
+									</li>
+								);
+							})}
+							<li>
 								<a
-									href='/'
+									href='/#contact-form'
 									onClick={() => setOpen(false)}
-									className='font-serif text-[22px] font-medium tracking-tight text-[#1a1c1c] no-underline'
+									className='flex h-[60px] items-center justify-center gap-2.5 text-[16px] leading-[24px] text-[#1a1c1c] no-underline transition-colors hover:text-[#c45600]'
 								>
-									Warongkon
+									<span className='relative flex h-2.5 w-2.5' aria-hidden='true'>
+										<span className='avail-halo-ring absolute inline-flex h-full w-full rounded-full bg-[#00a825]' />
+										<span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00a825]' />
+									</span>
+									Available for freelance &amp; full-time
 								</a>
-								<button
-									ref={closeRef}
-									type='button'
-									onClick={() => setOpen(false)}
-									aria-label='Close navigation menu'
-									className='inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e2e2e2] text-[#1a1c1c] hover:bg-[#f4f3ee]'
-								>
-									<svg
-										width='20'
-										height='20'
-										viewBox='0 0 24 24'
-										fill='none'
-										stroke='currentColor'
-										strokeWidth='1.75'
-										strokeLinecap='round'
-									>
-										<line x1='6' y1='6' x2='18' y2='18' />
-										<line x1='18' y1='6' x2='6' y2='18' />
-									</svg>
-								</button>
-							</div>
-
-							<div className='flex flex-1 flex-col justify-between px-6 py-8'>
-								<ul className='flex flex-col divide-y divide-[#e2e2e2] border-y border-[#e2e2e2]'>
-									{links.map((item) => {
-										const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-										return (
-											<li key={item.href}>
-												<a
-													href={item.href}
-													aria-current={isActive ? 'page' : undefined}
-													onClick={() => setOpen(false)}
-													className={`flex items-center justify-between py-5 font-serif text-2xl font-medium no-underline transition-colors ${
-														isActive ? 'text-[#ea6c11]' : 'text-[#1a1c1c] hover:text-[#ea6c11]'
-													}`}
-												>
-													<span>{item.label}</span>
-													<span aria-hidden='true' className='text-base text-[#909191]'>
-														↗
-													</span>
-												</a>
-											</li>
-										);
-									})}
-								</ul>
-
-								<div className='space-y-4 pt-8'>
-									<a
-										href='/#contact-form'
-										onClick={() => setOpen(false)}
-										className='flex w-full items-center justify-center gap-2.5 rounded-md border border-[#e2e2e2] bg-[#f4f3ee] px-4 py-3.5 text-sm font-medium text-[#1a1c1c] no-underline'
-									>
-										<span className='relative flex h-2.5 w-2.5'>
-											<span className='avail-halo-ring absolute inline-flex h-full w-full rounded-full bg-[#00a825]' />
-											<span className='relative inline-flex h-2.5 w-2.5 rounded-full bg-[#00a825]' />
-										</span>
-										Available for freelance &amp; full-time
-									</a>
-									<p className='text-center text-xs text-[#5d5f5f]'>Bangkok, Thailand · warongkon.gen@gmail.com</p>
-								</div>
-							</div>
-						</div>
-					</dialog>,
+							</li>
+						</ul>
+					</nav>,
 					document.body
 				)}
 		</div>

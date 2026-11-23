@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Project } from "../pages/projects/projects";
 import { kFormatter } from "../utils";
 import GithubBlack from "@src/assets/img/github-mark.svg";
@@ -56,11 +57,12 @@ const { projects } = Astro.props;
 				<div class="mt-5 flex justify-end gap-4 border-t border-[#e2e2e2] pt-4 text-[13px] font-semibold">
 					{project.postLink && (
 						<a
-							class="text-[#1a1c1c] no-underline hover:text-[#ea6c11]"
+							class="inline-flex items-center gap-1.5 text-[#1a1c1c] no-underline hover:text-[#ea6c11]"
 							href={project.postLink}
 							aria-label={`Read article about ${project.name}`}
 						>
-							Article →
+							Article
+							<ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
 						</a>
 					)}
 					{project.demoLink && (
@@ -71,7 +73,8 @@ const { projects } = Astro.props;
 							rel={project.demoLinkRel || "noopener noreferrer"}
 							aria-label={`View demo of ${project.name}`}
 						>
-							Demo ↗
+							Demo
+							<ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
 						</a>
 					)}
 				</div>

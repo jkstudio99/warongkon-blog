@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { CharBlurReveal } from "./FramerTextReveal";
 
 export interface WorksGridCardItem {
@@ -126,7 +127,7 @@ function WorkShowcaseCard({
             className="inline-flex items-center gap-1 text-[14px] font-medium text-[#ab4700] no-underline hover:text-[#ea6c11] hover:underline underline-offset-4"
           >
             <span>{item.liveLabel || "Visit live site"}</span>
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
           </a>
         </div>
       )}
