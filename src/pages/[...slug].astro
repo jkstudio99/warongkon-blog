@@ -540,7 +540,7 @@ const breadcrumbSchema = {
 
 			<!-- Editorial Right Rail (NewsFlash-inspired Sidebar) -->
 			<aside
-				class="hidden lg:sticky lg:top-[72px] lg:col-span-4 lg:flex lg:max-h-[calc(100vh-84px)] lg:flex-col lg:self-start lg:overflow-hidden"
+				class="hidden lg:col-span-4 lg:flex lg:flex-col lg:self-start"
 				aria-label="Article sidebar"
 			>
 				{
@@ -554,7 +554,7 @@ const breadcrumbSchema = {
 				{
 					recentDispatches && recentDispatches.length > 0 && (
 						<section
-							class="article-rail-scroll min-h-0 border-t border-[#c6c6c6] p-5 xl:p-6 lg:flex-auto lg:overflow-y-auto"
+							class="border-t border-[#c6c6c6] p-5 xl:p-6"
 							aria-label="Recent dispatches"
 						>
 							<div class="mb-3.5 flex items-center justify-between">
@@ -612,30 +612,6 @@ const breadcrumbSchema = {
 	</div>
 </BaseLayout>
 
-<style>
-	.article-rail-scroll {
-		scrollbar-width: thin;
-		scrollbar-color: #c6c6c6 transparent;
-		background:
-			linear-gradient(#faf9f5 30%, rgba(250, 249, 245, 0)) top / 100% 14px no-repeat local,
-			linear-gradient(rgba(250, 249, 245, 0), #faf9f5 70%) bottom / 100% 14px no-repeat local,
-			radial-gradient(farthest-side at 50% 0, rgba(26, 28, 28, 0.12), transparent) top / 100% 6px no-repeat scroll,
-			radial-gradient(farthest-side at 50% 100%, rgba(26, 28, 28, 0.12), transparent) bottom / 100% 6px no-repeat scroll;
-	}
-
-	.article-rail-scroll::-webkit-scrollbar {
-		width: 4px;
-	}
-
-	.article-rail-scroll::-webkit-scrollbar-track {
-		background: transparent;
-	}
-
-	.article-rail-scroll::-webkit-scrollbar-thumb {
-		background: #c6c6c6;
-		border-radius: 4px;
-	}
-</style>
 
 <script is:inline>
 	(() => {
