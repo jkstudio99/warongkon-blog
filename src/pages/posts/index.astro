@@ -183,7 +183,7 @@ const breadcrumbSchema = {
 								aria-autocomplete="list"
 								autocomplete="off"
 								placeholder={`ค้นหาทั้ง ${allPosts.length} บทความ…`}
-								class="w-full border border-[#8a8c8c] bg-[#faf9f5] py-2 pr-10 pl-9 font-thai text-[14px] text-[#1a1c1c] transition-colors placeholder:text-[#6f7171] focus:border-[#9d4400] focus:outline-none focus:ring-1 focus:ring-[#9d4400]"
+								class="post-search-input w-full border border-[#8a8c8c] bg-[#faf9f5] py-2 pr-10 pl-9 font-thai text-[14px] text-[#1a1c1c] transition-colors placeholder:text-[#6f7171] focus:border-[#9d4400] focus:outline-none focus:ring-1 focus:ring-[#9d4400]"
 							/>
 							<button
 								type="button"
@@ -789,4 +789,13 @@ const breadcrumbSchema = {
 			}
 		})();
 	</script>
+
+	<style>
+		.post-search-input::-webkit-search-cancel-button,
+		.post-search-input::-webkit-search-decoration {
+			display: none;
+			-webkit-appearance: none;
+			appearance: none;
+		}
+	</style>
 </BaseLayout>

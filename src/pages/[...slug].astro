@@ -7,6 +7,8 @@ import FormattedDate from "../components/FormattedDate.astro";
 import AboutTheAuthor from "../components/widgets/AboutTheAuthor.astro";
 import TableOfContent from "../components/widgets/TableOfContent.astro";
 import PostCover from "../components/blog/PostCover.astro";
+import ShareButton from "../components/blog/ShareButton.astro";
+import ShareArticle from "../components/blog/ShareArticle.astro";
 import profilePortrait from "../assets/portfolio/profile2.png";
 import { slugify } from "../utils";
 import { getPostBeat, getReadingTimeMinutes } from "../utils/blog";
@@ -54,7 +56,7 @@ export async function getStaticPaths() {
 
 		const recentDispatches = posts
 			.filter((candidate: BlogPost) => candidate.slug !== post.slug)
-			.slice(0, 4);
+			.slice(0, 3);
 
 		return {
 			params: { slug: post.slug },
@@ -217,29 +219,7 @@ const breadcrumbSchema = {
 				</ol>
 			</nav>
 
-			<button
-				type="button"
-				id="copy-article-link"
-				data-url={canonicalUrl}
-				class="inline-flex shrink-0 items-center gap-1.5 border border-[#c6c6c6] bg-[#faf9f5] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] transition-colors hover:border-[#ea6c11] hover:text-[#ea6c11]"
-			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					width="12"
-					height="12"
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-					<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-				</svg>
-				<span data-copy-label>Copy Link</span>
-			</button>
+			<ShareButton url={canonicalUrl} title={title} />
 		</div>
 
 		<!-- Main 2-column Newsroom Layout -->
@@ -414,6 +394,8 @@ const breadcrumbSchema = {
 								)
 							}
 
+							<ShareArticle url={canonicalUrl} title={title} />
+
 							<div class="mt-8 lg:hidden">
 								<AboutTheAuthor />
 							</div>
@@ -557,74 +539,103 @@ const breadcrumbSchema = {
 			</div>
 
 			<!-- Editorial Right Rail (NewsFlash-inspired Sidebar) -->
-			<aside class="hidden lg:col-span-4 lg:block" aria-label="Article sidebar">
-				<div class="sticky top-[60px] divide-y divide-[#c6c6c6]">
-					{
-						hasHeadings && (
-							<div class="p-6 xl:p-7">
-								<TableOfContent headings={headings} />
+			<aside
+				class="hidden lg:sticky lg:top-[72px] lg:col-span-4 lg:flex lg:max-h-[calc(100vh-84px)] lg:flex-col lg:self-start lg:overflow-hidden"
+				aria-label="Article sidebar"
+			>
+				{
+					hasHeadings && (
+						<div class="shrink-0 p-5 xl:p-6">
+							<TableOfContent headings={headings} />
+						</div>
+					)
+				}
+
+				{
+					recentDispatches && recentDispatches.length > 0 && (
+						<section
+							class="article-rail-scroll min-h-0 border-t border-[#c6c6c6] p-5 xl:p-6 lg:flex-auto lg:overflow-y-auto"
+							aria-label="Recent dispatches"
+						>
+							<div class="mb-3.5 flex items-center justify-between">
+								<h2 class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+									Recent Dispatches
+								</h2>
+								<a
+									href="/posts/"
+									class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
+								>
+									All
+									<ArrowUpRight size={11} strokeWidth={1.75} aria-hidden="true" />
+								</a>
 							</div>
-						)
-					}
-
-					{
-						recentDispatches && recentDispatches.length > 0 && (
-							<section class="p-6 xl:p-7" aria-label="Recent dispatches">
-								<div class="mb-4 flex items-center justify-between">
-									<h2 class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
-										Recent Dispatches
-									</h2>
-									<a
-										href="/posts/"
-										class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
-									>
-										All
-										<ArrowUpRight size={11} strokeWidth={1.75} aria-hidden="true" />
-									</a>
-								</div>
-								<div class="divide-y divide-[#e2e2e2]">
-									{recentDispatches.map((item: BlogPost) => {
-										const itemBeat = getPostBeat(item);
-										return (
-											<a
-												href={`/${item.slug}/`}
-												class="group flex items-start gap-3 py-3.5 no-underline first:pt-0 last:pb-0"
-											>
-												<div class="w-[76px] shrink-0 overflow-hidden border border-[#c6c6c6] bg-[#efeee6]">
-													<PostCover
-														coverImage={item.data.coverImage}
-														alt={item.data.title}
-														width={240}
-														class="aspect-[4/3] w-full"
-														fallbackLabel={itemBeat.label}
-													/>
+							<div class="divide-y divide-[#e2e2e2]">
+								{recentDispatches.map((item: BlogPost) => {
+									const itemBeat = getPostBeat(item);
+									return (
+										<a
+											href={`/${item.slug}/`}
+											class="group flex items-start gap-3 py-2.5 no-underline first:pt-0 last:pb-0"
+										>
+											<div class="w-[60px] shrink-0 overflow-hidden border border-[#c6c6c6] bg-[#efeee6]">
+												<PostCover
+													coverImage={item.data.coverImage}
+													alt={item.data.title}
+													width={240}
+													class="aspect-[4/3] w-full"
+													fallbackLabel={itemBeat.label}
+												/>
+											</div>
+											<div class="min-w-0 flex-1">
+												<div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[1px] text-[#5d5f5f]">
+													<span class="font-semibold text-[#9d4400]">{itemBeat.label}</span>
+													<span aria-hidden="true">·</span>
+													<FormattedDate date={item.data.pubDate} />
 												</div>
-												<div class="min-w-0 flex-1">
-													<div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[1px] text-[#5d5f5f]">
-														<span class="font-semibold text-[#9d4400]">{itemBeat.label}</span>
-														<span aria-hidden="true">·</span>
-														<FormattedDate date={item.data.pubDate} />
-													</div>
-													<span class="mt-1 line-clamp-2 block font-thai text-[0.9rem] font-semibold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
-														{item.data.title}
-													</span>
-												</div>
-											</a>
-										);
-									})}
-								</div>
-							</section>
-						)
-					}
+												<span class="mt-1 line-clamp-2 block font-thai text-[0.84rem] font-semibold leading-[1.45] text-[#1a1c1c] transition-colors group-hover:text-[#ea6c11]">
+													{item.data.title}
+												</span>
+											</div>
+										</a>
+									);
+								})}
+							</div>
+						</section>
+					)
+				}
 
-					<div class="p-6 xl:p-7">
-						<AboutTheAuthor />
-					</div>
+				<div class="shrink-0 border-t border-[#c6c6c6] p-5 xl:p-6">
+					<AboutTheAuthor variant="compact" />
 				</div>
 			</aside>
 		</div>
 	</div>
 </BaseLayout>
+
+<style>
+	.article-rail-scroll {
+		scrollbar-width: thin;
+		scrollbar-color: #c6c6c6 transparent;
+		background:
+			linear-gradient(#faf9f5 30%, rgba(250, 249, 245, 0)) top / 100% 14px no-repeat local,
+			linear-gradient(rgba(250, 249, 245, 0), #faf9f5 70%) bottom / 100% 14px no-repeat local,
+			radial-gradient(farthest-side at 50% 0, rgba(26, 28, 28, 0.12), transparent) top / 100% 6px no-repeat scroll,
+			radial-gradient(farthest-side at 50% 100%, rgba(26, 28, 28, 0.12), transparent) bottom / 100% 6px no-repeat scroll;
+	}
+
+	.article-rail-scroll::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	.article-rail-scroll::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	.article-rail-scroll::-webkit-scrollbar-thumb {
+		background: #c6c6c6;
+		border-radius: 4px;
+	}
+</style>
 
 <script is:inline>
 	(() => {
@@ -632,7 +643,6 @@ const breadcrumbSchema = {
 		const articleRoot = document.getElementById("article-content-root");
 		const anchors = document.querySelectorAll(".prose h2[id], .prose h3[id]");
 		const links = document.querySelectorAll("nav.toc ul li a");
-		const copyBtn = document.getElementById("copy-article-link");
 
 		const anchorList = Array.from(anchors);
 		const linkList = Array.from(links);
@@ -693,25 +703,6 @@ const breadcrumbSchema = {
 		function remeasure() {
 			measureReadingUi();
 			scheduleReadingUi();
-		}
-
-		if (copyBtn) {
-			copyBtn.addEventListener("click", async () => {
-				const url = copyBtn.getAttribute("data-url") || window.location.href;
-				const label = copyBtn.querySelector("[data-copy-label]");
-				try {
-					await navigator.clipboard.writeText(url);
-					if (label) {
-						const prev = label.textContent;
-						label.textContent = "Copied ✓";
-						setTimeout(() => {
-							label.textContent = prev || "Copy Link";
-						}, 1800);
-					}
-				} catch {
-					// Fallback ignored silently
-				}
-			});
 		}
 
 		window.addEventListener("scroll", scheduleReadingUi, { passive: true });

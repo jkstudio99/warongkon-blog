@@ -1,0 +1,103 @@
+---
+import { Share } from "lucide-react";
+
+interface Props {
+	url: string;
+	title: string;
+	/** compact = utility bar, bar = full-width share panel */
+	variant?: "compact" | "bar";
+}
+
+const { url, title, variant = "compact" } = Astro.props;
+const isBar = variant === "bar";
+---
+
+<button
+	type="button"
+	data-share-button
+	data-url={url}
+	data-title={title}
+	class:list={[
+		"share-button inline-flex shrink-0 items-center justify-center border border-[#c6c6c6] bg-[#faf9f5] font-mono font-semibold uppercase text-[#1a1c1c] transition-[color,background-color,border-color,transform] duration-150 hover:border-[#ea6c11] hover:text-[#ea6c11] active:scale-[0.97]",
+		isBar ? "h-9 gap-2 px-3.5 text-[11px] tracking-[1.2px]" : "h-[26px] min-w-[92px] gap-1.5 px-3 text-[11px] tracking-[1.2px]",
+	]}
+>
+	<Share size={isBar ? 13 : 12} strokeWidth={2} aria-hidden="true" />
+	<span data-share-label aria-live="polite">Share</span>
+</button>
+
+<style>
+	.share-button.is-copied,
+	.share-button.is-copied:hover {
+		border-color: #9d4400;
+		background-color: #9d4400;
+		color: #faf9f5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.share-button {
+			transition: none;
+		}
+
+		.share-button:active {
+			transform: none;
+		}
+	}
+</style>
+
+<script>
+	const copyLink = async (value: string) => {
+		try {
+			await navigator.clipboard.writeText(value);
+			return true;
+		} catch {
+			const field = document.createElement("textarea");
+			field.value = value;
+			field.setAttribute("readonly", "");
+			field.style.position = "fixed";
+			field.style.opacity = "0";
+			document.body.appendChild(field);
+			field.select();
+			let copied = false;
+			try {
+				copied = document.execCommand("copy");
+			} catch {
+				copied = false;
+			}
+			field.remove();
+			return copied;
+		}
+	};
+
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-share-button]");
+	for (const button of buttons) {
+		button.addEventListener("click", async () => {
+			const url = button.dataset.url || window.location.href;
+			const title = button.dataset.title || document.title;
+			const label = button.querySelector<HTMLElement>("[data-share-label]");
+
+			if (navigator.share) {
+				try {
+					await navigator.share({ title, url });
+					return;
+				} catch (error) {
+					// The reader closed the system share sheet: leave the button as is.
+					if (error instanceof DOMException && error.name === "AbortError") return;
+				}
+			}
+
+			if (!(await copyLink(url))) return;
+			button.classList.add("is-copied");
+			if (label) label.textContent = "Copied";
+
+			const timer = Number(button.dataset.resetTimer || 0);
+			if (timer) window.clearTimeout(timer);
+			button.dataset.resetTimer = String(
+				window.setTimeout(() => {
+					button.classList.remove("is-copied");
+					if (label) label.textContent = "Share";
+				}, 2000)
+			);
+		});
+	}
+</script>

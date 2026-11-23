@@ -3,13 +3,13 @@ import { getImage } from "astro:assets";
 import Ava from "@src/assets/portfolio/profile2.png";
 import { SITE_AUTHOR } from "@src/consts";
 
-type PicSize = "sm" | "md" | "lg";
+type PicSize = "xs" | "sm" | "md" | "lg";
 interface Props {
 	picSize: PicSize;
 }
 const { picSize } = Astro.props;
 
-const displayPx = picSize === "sm" ? 48 : picSize === "md" ? 74 : 96;
+const displayPx = picSize === "xs" ? 58 : picSize === "sm" ? 48 : picSize === "md" ? 74 : 96;
 const avatarWidths = [96, 192, 288];
 const avatarVariants = await Promise.all(
 	avatarWidths.map((width) => getImage({ src: Ava, format: "webp", width, quality: 95 }))
@@ -23,6 +23,7 @@ const avatarSrc = avatarVariants[avatarVariants.length - 1].src;
 		href="/about/"
 		class:list={[
 			"shrink-0 overflow-hidden rounded-full border border-[#c6c6c6]",
+			{ "w-[58px] h-[58px]": picSize === "xs" },
 			{ "w-12 h-12": picSize === "sm" },
 			{ "w-[74px] h-[74px]": picSize === "md" },
 			{ "w-[96px] h-[96px]": picSize === "lg" },
