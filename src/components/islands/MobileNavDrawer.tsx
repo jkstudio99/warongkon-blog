@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavLinkItem {
 	label: string;
@@ -79,11 +79,17 @@ export default function MobileNavDrawer({ links, currentPath }: MobileNavDrawerP
 											href={item.href}
 											aria-current={isActive ? 'page' : undefined}
 											onClick={() => setOpen(false)}
-											className={`flex h-[60px] items-center justify-center text-[16px] leading-[24px] no-underline transition-colors ${
+											className={`flex h-[60px] items-center justify-between px-6 text-[16px] leading-[24px] no-underline transition-colors ${
 												isActive ? 'text-[#c45600]' : 'text-[#1a1c1c] hover:text-[#c45600]'
 											}`}
 										>
-											{item.label}
+											<span>{item.label}</span>
+											<ArrowUpRight
+												size={16}
+												strokeWidth={1.5}
+												aria-hidden='true'
+												className={isActive ? 'shrink-0 text-[#c45600]' : 'shrink-0 text-[#909191]'}
+											/>
 										</a>
 									</li>
 								);
