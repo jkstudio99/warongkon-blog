@@ -7,43 +7,49 @@ interface Props {
 
 const { words, interval = 1500 } = Astro.props;
 const count = Math.max(1, words.length);
-const cycleSeconds = (count * interval) / 1000;
-const moveMs = 900;
-const enterEnd = (moveMs * 100) / (count * interval);
-const exitStart = 100 / count;
-const exitEnd = exitStart + enterEnd;
+const cycleMs = count * interval;
+// The reference (rfe.framer.website) crossfades each word for ~800ms with a
+// critically damped spring, then holds it for the rest of its slot.
+const enterMs = 800;
+const enterEnd = (enterMs / cycleMs) * 100;
+const exitStart = (interval / cycleMs) * 100;
+const exitEnd = ((interval + enterMs) / cycleMs) * 100;
+// Sampled from the reference spring so the CSS easing matches it frame for frame.
+const spring = 'linear(0 0%, 0.076 5%, 0.229 10%, 0.3929 15%, 0.5395 20%, 0.6598 25%, 0.7535 30%, 0.824 35%, 0.8759 40%, 0.9133 45%, 0.9399 50%, 0.9586 55%, 0.9717 60%, 0.9807 65%, 0.9869 70%, 0.9912 75%, 0.994 80%, 0.996 85%, 0.9973 90%, 0.9982 95%, 1 100%)';
 
-// Motion is transform-only on purpose: no opacity means the word stays at full
-// contrast the whole time it is on screen, and visibility keeps the words that
-// are parked outside the clip out of accessibility checks.
+// Start on a settled word so the heading is never blank on first paint.
+const startOffset = -enterMs;
+
+// Motion is opacity + filter + transform only. The words sit on top of each
+// other, so the outgoing and incoming words crossfade exactly like the source:
+// both dip 50px and rise back while the blur resolves.
 const css = `
 @keyframes footer-cycle {
-	0% { transform: translateY(105%); visibility: hidden; }
-	0.01% { visibility: visible; }
-	${enterEnd.toFixed(2)}% { transform: translateY(0); }
-	${exitStart.toFixed(2)}% { transform: translateY(0); }
-	${exitEnd.toFixed(2)}% { transform: translateY(-105%); visibility: hidden; }
-	100% { transform: translateY(105%); visibility: hidden; }
+	0% { opacity: 0; filter: blur(5px); transform: translateY(50px); animation-timing-function: ${spring}; }
+	${enterEnd.toFixed(3)}% { opacity: 1; filter: blur(0); transform: translateY(0); animation-timing-function: linear; }
+	${exitStart.toFixed(3)}% { opacity: 1; filter: blur(0); transform: translateY(0); animation-timing-function: linear; }
+	${(exitStart + 0.01).toFixed(3)}% { opacity: 1; filter: blur(0); transform: translateY(50px); animation-timing-function: ${spring}; }
+	${exitEnd.toFixed(3)}% { opacity: 0; filter: blur(5px); transform: translateY(0); animation-timing-function: linear; }
+	100% { opacity: 0; filter: blur(5px); transform: translateY(0); }
 }
 .footer-cycle {
 	position: relative;
 	display: inline-grid;
 	white-space: nowrap;
 	vertical-align: bottom;
-	overflow: hidden;
-	padding-block: 0.14em;
-	margin-block: -0.14em;
 }
 .footer-cycle__word {
 	grid-area: 1 / 1;
 	color: #fff;
-	transform: translateY(105%);
-	visibility: hidden;
-	animation: footer-cycle ${cycleSeconds}s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+	opacity: 0;
+	filter: blur(5px);
+	transform: translateY(50px);
+	animation: footer-cycle ${cycleMs}ms linear infinite;
+	will-change: opacity, filter, transform;
 }
 @media (prefers-reduced-motion: reduce) {
-	.footer-cycle__word { animation: none; transform: none; visibility: hidden; }
-	.footer-cycle__word--first { visibility: visible; }
+	.footer-cycle__word { animation: none; opacity: 0; filter: none; transform: none; }
+	.footer-cycle__word--first { opacity: 1; }
 }
 `;
 
@@ -62,7 +68,7 @@ const oneWord = count === 1;
 				<span
 					class:list={["footer-cycle__word", index === 0 && "footer-cycle__word--first"]}
 					aria-hidden="true"
-					style={`animation-delay:${index * interval}ms`}
+					style={`animation-delay:${startOffset + index * interval}ms`}
 				>
 					{word}
 				</span>
