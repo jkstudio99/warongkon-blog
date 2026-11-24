@@ -86,6 +86,7 @@ const {
 const { Content, headings } = await post.render();
 
 let ogImageUrl = "/og-default.png";
+let storyCoverUrl = "/og-default.png";
 if (coverImage && coverImage.format !== "svg") {
 	try {
 		const optimizedOg = await getImage({
@@ -95,8 +96,17 @@ if (coverImage && coverImage.format !== "svg") {
 			quality: 82,
 		});
 		ogImageUrl = optimizedOg.src;
+		// The story card is exported at 2160px wide, so it needs a larger source than the OG card.
+		const optimizedStory = await getImage({
+			src: coverImage,
+			width: 1920,
+			format: "jpg",
+			quality: 90,
+		});
+		storyCoverUrl = optimizedStory.src;
 	} catch {
 		ogImageUrl = "/og-default.png";
+		storyCoverUrl = "/og-default.png";
 	}
 }
 
@@ -108,7 +118,7 @@ const effectiveTitle = /warongkon/i.test(baseSeoTitle)
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/${post.slug}/`;
 // Keep the story card same-origin: a cross-origin cover would taint the canvas and block export.
-const storyImageUrl = ogImageUrl;
+const storyImageUrl = storyCoverUrl;
 const storyKicker = new Intl.DateTimeFormat("en-GB", {
 	day: "2-digit",
 	month: "short",

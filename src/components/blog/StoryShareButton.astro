@@ -78,6 +78,9 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 
 	const W = 1080;
 	const H = 1920;
+	// Draw and export at 2×. Instagram re-encodes every upload to 1080×1920;
+	// giving it more pixels than it needs keeps text and the cover crisp after that pass.
+	const SCALE = 2;
 	const PALETTE = {
 		paper: "#faf9f5",
 		ink: "#1a1c1c",
@@ -97,55 +100,122 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 			img.src = src;
 		});
 
+	// Thai has no spaces between words: split by dictionary word boundaries and join
+	// parts without inserting spaces, so lines break between words instead of mid-word.
+	const wordSegmenter =
+		typeof Intl !== "undefined" && "Segmenter" in Intl
+			? new Intl.Segmenter("th", { granularity: "word" })
+			: null;
+
+	const toChunks = (text: string) =>
+		text
+			.trim()
+			.split(/\s+/)
+			.filter(Boolean)
+			.map((word) => {
+				if (!wordSegmenter || !/[\u0E00-\u0E7F]/.test(word) || word.length <= 3) {
+					return [word];
+				}
+				const parts = [...wordSegmenter.segment(word)]
+					.filter((part) => part.isWordLike)
+					.map((part) => part.segment);
+				return parts.length > 1 ? parts : [word];
+			});
+
+	const measure = (ctx: CanvasRenderingContext2D, text: string) => ctx.measureText(text).width;
+
 	const wrapLines = (
 		ctx: CanvasRenderingContext2D,
 		text: string,
 		maxWidth: number,
 		maxLines: number
 	) => {
-		const words = text.split(/\s+/).filter(Boolean);
+		const chunks = toChunks(text);
 		const lines: string[] = [];
 		let current = "";
 
-		const pushWord = (word: string) => {
-			const candidate = current ? `${current} ${word}` : word;
-			if (ctx.measureText(candidate).width <= maxWidth) {
-				current = candidate;
-				return;
-			}
+		const flush = () => {
 			if (current) lines.push(current);
-			// A single unbroken token (Thai has no spaces) is split by character.
 			current = "";
-			for (const char of word) {
-				const next = current + char;
-				if (ctx.measureText(next).width <= maxWidth) {
-					current = next;
-				} else {
-					lines.push(current);
-					current = char;
-				}
-			}
 		};
 
-		for (const word of words) pushWord(word);
-		if (current) lines.push(current);
+		for (const parts of chunks) {
+			const candidate = current ? `${current} ${parts[0]}` : parts[0];
+			if (measure(ctx, candidate) <= maxWidth) {
+				current = candidate;
+				for (const part of parts.slice(1)) {
+					const next = current + part;
+					if (measure(ctx, next) <= maxWidth) current = next;
+					else {
+						flush();
+						current = part;
+					}
+				}
+				continue;
+			}
+			flush();
+			// The chunk alone already overflows a fresh line: break it at word (or character) boundaries.
+			let line = "";
+			for (const part of parts) {
+				if (measure(ctx, line + part) <= maxWidth) {
+					line += part;
+					continue;
+				}
+				for (const char of part) {
+					if (measure(ctx, line + char) <= maxWidth) line += char;
+					else {
+						lines.push(line);
+						line = char;
+					}
+				}
+			}
+			current = line;
+		}
+		flush();
 
 		if (lines.length <= maxLines) return lines;
 		const kept = lines.slice(0, maxLines);
 		let last = kept[maxLines - 1];
-		while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) {
+		while (last.length > 1 && measure(ctx, `${last}…`) > maxWidth) {
 			last = last.slice(0, -1);
 		}
 		kept[maxLines - 1] = `${last}…`;
 		return kept;
 	};
 
+	// Re-wrap at a slightly narrower measure so the last line is not a lonely word.
+	const balanceLines = (
+		ctx: CanvasRenderingContext2D,
+		text: string,
+		maxWidth: number,
+		maxLines: number
+	) => {
+		let best = wrapLines(ctx, text, maxWidth, maxLines);
+		if (best.length < 2) return best;
+		const slack = (list: string[]) =>
+			list.reduce((sum, line) => sum + (maxWidth - measure(ctx, line)) ** 2, 0);
+		let bestSlack = slack(best);
+		for (let ratio = 0.94; ratio >= 0.72; ratio -= 0.02) {
+			const attempt = wrapLines(ctx, text, maxWidth * ratio, maxLines);
+			if (attempt.length !== best.length) continue;
+			const attemptSlack = slack(attempt);
+			if (attemptSlack < bestSlack) {
+				best = attempt;
+				bestSlack = attemptSlack;
+			}
+		}
+		return best;
+	};
+
 	const drawCard = async (data: StoryData, options: { withImage?: boolean } = {}) => {
 		const canvas = document.createElement("canvas");
-		canvas.width = W;
-		canvas.height = H;
+		canvas.width = W * SCALE;
+		canvas.height = H * SCALE;
 		const ctx = canvas.getContext("2d");
 		if (!ctx) throw new Error("no canvas context");
+		ctx.scale(SCALE, SCALE);
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = "high";
 
 		await document.fonts.ready;
 		await Promise.all([
@@ -197,21 +267,21 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 		let titleSize = 64;
 		let lineHeight = 82;
 		ctx.font = "700 64px Merriweather, Sarabun, Georgia, serif";
-		let lines = wrapLines(ctx, data.title, W - pad * 2, 6);
+		let lines = balanceLines(ctx, data.title, W - pad * 2, 6);
 		const widowed = (list: string[]) =>
-			list.length > 1 && ctx.measureText(list[list.length - 1]).width < (W - pad * 2) * 0.22;
+			list.length > 1 && measure(ctx, list[list.length - 1]) < (W - pad * 2) * 0.22;
 		for (const size of [58, 52]) {
 			if (lines.length <= 4 && !widowed(lines)) break;
 			titleSize = size;
 			lineHeight = Math.round(size * 1.26);
 			ctx.font = `700 ${size}px Merriweather, Sarabun, Georgia, serif`;
-			lines = wrapLines(ctx, data.title, W - pad * 2, 6);
+			lines = balanceLines(ctx, data.title, W - pad * 2, 6);
 		}
 
 		let excerptLines: string[] = [];
 		if (data.excerpt) {
 			ctx.font = "400 36px Merriweather Sans, Sarabun, sans-serif";
-			excerptLines = wrapLines(ctx, data.excerpt, W - pad * 2, 3);
+			excerptLines = balanceLines(ctx, data.excerpt, W - pad * 2, 3);
 		}
 		const excerptHeight = excerptLines.length ? 26 + excerptLines.length * 52 : 0;
 
@@ -315,7 +385,7 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 				if (label) label.textContent = "Saved";
 				if (hint) {
 					hint.hidden = false;
-					hint.textContent = "บันทึกภาพ 1080×1920 แล้ว และคัดลอกลิงก์ไว้ — เปิด Instagram แล้วเพิ่มลงสตอรี่ได้เลย";
+					hint.textContent = "บันทึกภาพ 2160×3840 (คมชัด 2×) แล้ว และคัดลอกลิงก์ไว้ — เปิด Instagram แล้วเพิ่มลงสตอรี่ได้เลย";
 				}
 			};
 
