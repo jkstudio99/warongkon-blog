@@ -1,12 +1,19 @@
 ---
 import ShareButton from "./ShareButton.astro";
+import StoryShareButton from "./StoryShareButton.astro";
 
 interface Props {
 	url: string;
 	title: string;
+	/** Absolute cover URL, drawn into the 1080×1920 story card. */
+	storyImage?: string;
+	/** Small label printed above the story card title. */
+	kicker?: string;
+	/** Summary line drawn under the story card title. */
+	excerpt?: string;
 }
 
-const { url, title } = Astro.props;
+const { url, title, storyImage, kicker, excerpt } = Astro.props;
 const enc = encodeURIComponent;
 
 const links = [
@@ -78,6 +85,7 @@ const links = [
 				</a>
 			))
 		}
+		<StoryShareButton url={url} title={title} image={storyImage} kicker={kicker} excerpt={excerpt} />
 		<ShareButton url={url} title={title} variant="bar" />
 	</div>
 </section>

@@ -1,0 +1,369 @@
+---
+interface Props {
+	url: string;
+	title: string;
+	/** Absolute URL of the article cover, used as the story card background. */
+	image?: string;
+	/** Short kicker printed above the title, e.g. the publish date. */
+	kicker?: string;
+	/** One or two lines of summary under the title. */
+	excerpt?: string;
+}
+
+const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
+---
+
+<button
+	type="button"
+	data-story-share
+	data-url={url}
+	data-title={title}
+	data-image={image}
+	data-kicker={kicker}
+	data-excerpt={excerpt}
+	class="story-share inline-flex h-9 shrink-0 items-center gap-2 border border-[#c6c6c6] bg-[#faf9f5] px-3.5 font-mono text-[11px] font-semibold uppercase tracking-[1.2px] text-[#1a1c1c] transition-[color,background-color,border-color,transform] duration-150 hover:border-[#ea6c11] hover:text-[#ea6c11] focus-visible:border-[#ea6c11] focus-visible:text-[#ea6c11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ea6c11] active:scale-[0.97]"
+>
+	<svg
+		xmlns="http://www.w3.org/2000/svg"
+		width="13"
+		height="13"
+		viewBox="0 0 24 24"
+		fill="currentColor"
+		fill-rule="evenodd"
+		clip-rule="evenodd"
+		aria-hidden="true"
+		class="shrink-0"
+	>
+		<path
+			d="M7.4 2h9.2A5.4 5.4 0 0 1 22 7.4v9.2a5.4 5.4 0 0 1-5.4 5.4H7.4A5.4 5.4 0 0 1 2 16.6V7.4A5.4 5.4 0 0 1 7.4 2Zm4.6 5.4a4.6 4.6 0 1 0 0 9.2 4.6 4.6 0 0 0 0-9.2Zm0 2a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2Zm5.3-3.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"
+		></path>
+	</svg>
+	<span data-story-label aria-live="polite">IG Story</span>
+</button>
+
+<p data-story-hint hidden class="font-thai order-last mt-3 basis-full text-[0.78rem] leading-snug text-[#5d5f5f]"></p>
+
+<style>
+	.story-share.is-busy {
+		opacity: 0.65;
+		pointer-events: none;
+	}
+
+	.story-share.is-done,
+	.story-share.is-done:hover {
+		border-color: #9d4400;
+		background-color: #9d4400;
+		color: #faf9f5;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.story-share {
+			transition: none;
+		}
+
+		.story-share:active {
+			transform: none;
+		}
+	}
+</style>
+
+<script>
+	type StoryData = {
+		url: string;
+		title: string;
+		image?: string;
+		kicker: string;
+		excerpt?: string;
+	};
+
+	const W = 1080;
+	const H = 1920;
+	const PALETTE = {
+		paper: "#faf9f5",
+		ink: "#1a1c1c",
+		muted: "#5d5f5f",
+		rule: "#c6c6c6",
+		accent: "#ea6c11",
+		deep: "#9d4400",
+	};
+
+	const loadImage = (src: string) =>
+		new Promise<HTMLImageElement | null>((resolve) => {
+			if (!src) return resolve(null);
+			const img = new Image();
+			img.crossOrigin = "anonymous";
+			img.onload = () => resolve(img);
+			img.onerror = () => resolve(null);
+			img.src = src;
+		});
+
+	const wrapLines = (
+		ctx: CanvasRenderingContext2D,
+		text: string,
+		maxWidth: number,
+		maxLines: number
+	) => {
+		const words = text.split(/\s+/).filter(Boolean);
+		const lines: string[] = [];
+		let current = "";
+
+		const pushWord = (word: string) => {
+			const candidate = current ? `${current} ${word}` : word;
+			if (ctx.measureText(candidate).width <= maxWidth) {
+				current = candidate;
+				return;
+			}
+			if (current) lines.push(current);
+			// A single unbroken token (Thai has no spaces) is split by character.
+			current = "";
+			for (const char of word) {
+				const next = current + char;
+				if (ctx.measureText(next).width <= maxWidth) {
+					current = next;
+				} else {
+					lines.push(current);
+					current = char;
+				}
+			}
+		};
+
+		for (const word of words) pushWord(word);
+		if (current) lines.push(current);
+
+		if (lines.length <= maxLines) return lines;
+		const kept = lines.slice(0, maxLines);
+		let last = kept[maxLines - 1];
+		while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) {
+			last = last.slice(0, -1);
+		}
+		kept[maxLines - 1] = `${last}…`;
+		return kept;
+	};
+
+	const drawCard = async (data: StoryData, options: { withImage?: boolean } = {}) => {
+		const canvas = document.createElement("canvas");
+		canvas.width = W;
+		canvas.height = H;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) throw new Error("no canvas context");
+
+		await document.fonts.ready;
+		await Promise.all([
+			document.fonts.load("700 64px Merriweather"),
+			document.fonts.load("400 34px 'Merriweather Sans'"),
+			document.fonts.load("400 28px 'Fragment Mono'"),
+			document.fonts.load("400 34px Sarabun"),
+		]).catch(() => undefined);
+
+		ctx.fillStyle = PALETTE.paper;
+		ctx.fillRect(0, 0, W, H);
+
+		const pad = 76;
+		const safeTop = 240;
+
+		// Kicker
+		ctx.fillStyle = PALETTE.accent;
+		ctx.fillRect(pad, safeTop, 44, 44);
+		ctx.fillStyle = PALETTE.ink;
+		ctx.font = "400 28px 'Fragment Mono', ui-monospace, monospace";
+		ctx.textBaseline = "middle";
+		ctx.fillText(data.kicker.toUpperCase(), pad + 64, safeTop + 23);
+
+		// Cover
+		const image = options.withImage === false ? null : await loadImage(data.image || "");
+		const coverTop = safeTop + 110;
+		const coverH = 560;
+		ctx.save();
+		if (image) {
+			const scale = Math.max(W / image.width, coverH / image.height);
+			const dw = image.width * scale;
+			const dh = image.height * scale;
+			ctx.beginPath();
+			ctx.rect(0, coverTop, W, coverH);
+			ctx.clip();
+			ctx.drawImage(image, (W - dw) / 2, coverTop + (coverH - dh) / 2, dw, dh);
+		} else {
+			ctx.fillStyle = PALETTE.ink;
+			ctx.fillRect(0, coverTop, W, coverH);
+			ctx.fillStyle = PALETTE.accent;
+			ctx.fillRect(pad, coverTop + coverH - 92, 120, 12);
+		}
+		ctx.restore();
+
+		// Title sits just above the footer so a short headline does not leave a hole mid-card.
+		const footY = H - 320;
+		ctx.fillStyle = PALETTE.ink;
+		ctx.textBaseline = "top";
+		let titleSize = 64;
+		let lineHeight = 82;
+		ctx.font = "700 64px Merriweather, Sarabun, Georgia, serif";
+		let lines = wrapLines(ctx, data.title, W - pad * 2, 6);
+		const widowed = (list: string[]) =>
+			list.length > 1 && ctx.measureText(list[list.length - 1]).width < (W - pad * 2) * 0.22;
+		for (const size of [58, 52]) {
+			if (lines.length <= 4 && !widowed(lines)) break;
+			titleSize = size;
+			lineHeight = Math.round(size * 1.26);
+			ctx.font = `700 ${size}px Merriweather, Sarabun, Georgia, serif`;
+			lines = wrapLines(ctx, data.title, W - pad * 2, 6);
+		}
+
+		let excerptLines: string[] = [];
+		if (data.excerpt) {
+			ctx.font = "400 36px Merriweather Sans, Sarabun, sans-serif";
+			excerptLines = wrapLines(ctx, data.excerpt, W - pad * 2, 3);
+		}
+		const excerptHeight = excerptLines.length ? 26 + excerptLines.length * 52 : 0;
+
+		const titleTop = Math.max(
+			coverTop + coverH + 72,
+			footY - 64 - (lines.length * lineHeight + excerptHeight)
+		);
+
+		ctx.fillStyle = PALETTE.ink;
+		ctx.font = `700 ${titleSize}px Merriweather, Sarabun, Georgia, serif`;
+		let y = titleTop;
+		for (const line of lines) {
+			ctx.fillText(line, pad, y);
+			y += lineHeight;
+		}
+
+		if (excerptLines.length) {
+			y += 26;
+			ctx.fillStyle = PALETTE.muted;
+			ctx.font = "400 36px Merriweather Sans, Sarabun, sans-serif";
+			for (const line of excerptLines) {
+				ctx.fillText(line, pad, y);
+				y += 52;
+			}
+		}
+
+		// Foot
+		ctx.fillStyle = PALETTE.rule;
+		ctx.fillRect(pad, footY, W - pad * 2, 2);
+
+		ctx.fillStyle = PALETTE.deep;
+		ctx.font = "400 34px Sarabun, 'Merriweather Sans', sans-serif";
+		ctx.fillText("อ่านบทความเต็มที่", pad, footY + 40);
+
+		const host = (() => {
+			try {
+				return new URL(data.url).host.replace(/^www\./, "");
+			} catch {
+				return "warongkon.dev";
+			}
+		})();
+		ctx.fillStyle = PALETTE.ink;
+		ctx.font = "400 30px 'Fragment Mono', ui-monospace, monospace";
+		ctx.fillText(host.toUpperCase(), pad, footY + 96);
+
+		ctx.fillStyle = PALETTE.accent;
+		ctx.fillRect(W - pad - 44, footY + 84, 44, 44);
+
+		return canvas;
+	};
+
+	const toBlob = (canvas: HTMLCanvasElement) =>
+		new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+
+	const fileNameFor = (data: StoryData) => {
+		try {
+			const path = new URL(data.url).pathname.replace(/^\/|\/$/g, "");
+			return `${path || "warongkon"}-story.png`;
+		} catch {
+			return "warongkon-story.png";
+		}
+	};
+
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-story-share]");
+
+	for (const button of buttons) {
+		const hint = (() => {
+			let node = button.nextElementSibling as HTMLElement | null;
+			while (node && !node.hasAttribute("data-story-hint")) node = node.nextElementSibling as HTMLElement | null;
+			return node;
+		})();
+
+		button.addEventListener("click", async () => {
+			const label = button.querySelector<HTMLElement>("[data-story-label]");
+			const data: StoryData = {
+				url: button.dataset.url || window.location.href,
+				title: button.dataset.title || document.title,
+				image: button.dataset.image || undefined,
+				kicker: button.dataset.kicker || "DISPATCH",
+				excerpt: button.dataset.excerpt || undefined,
+			};
+
+			button.classList.add("is-busy");
+			if (label) label.textContent = "Preparing";
+
+			try {
+				const canvas = await drawCard(data);
+				let blob = await toBlob(canvas);
+				if (!blob) {
+					// A cover served from another origin taints the canvas; fall back to a plain card.
+					const fallbackCanvas = await drawCard(data, { withImage: false });
+					blob = await toBlob(fallbackCanvas);
+				}
+				if (!blob) throw new Error("canvas export failed");
+				const file = new File([blob], fileNameFor(data), { type: "image/png" });
+
+				const canShareFiles =
+					typeof navigator.canShare === "function" &&
+					navigator.canShare({ files: [file] }) &&
+					typeof navigator.share === "function";
+
+				if (canShareFiles) {
+					try {
+						await navigator.share({
+							files: [file],
+							title: data.title,
+							text: data.title,
+						});
+						if (label) label.textContent = "Shared";
+					} catch (error) {
+						if (error instanceof DOMException && error.name === "AbortError") {
+							if (label) label.textContent = "IG Story";
+							return;
+						}
+						throw error;
+					}
+				} else {
+					const href = URL.createObjectURL(blob);
+					const link = document.createElement("a");
+					link.href = href;
+					link.download = file.name;
+					document.body.appendChild(link);
+					link.click();
+					link.remove();
+					window.setTimeout(() => URL.revokeObjectURL(href), 4000);
+
+					await navigator.clipboard.writeText(data.url).catch(() => undefined);
+					if (label) label.textContent = "Saved";
+					if (hint) {
+						hint.hidden = false;
+						hint.textContent = "บันทึกภาพ 1080×1920 แล้ว และคัดลอกลิงก์ไว้ — เปิด Instagram แล้วเพิ่มลงสตอรี่ได้เลย";
+					}
+				}
+
+				button.classList.add("is-done");
+				window.setTimeout(() => {
+					button.classList.remove("is-done");
+					if (label && label.textContent !== "IG Story") label.textContent = "IG Story";
+				}, 2600);
+			} catch {
+				if (label) label.textContent = "Copy link";
+				await navigator.clipboard.writeText(data.url).catch(() => undefined);
+				if (hint) {
+					hint.hidden = false;
+					hint.textContent = "สร้างภาพไม่สำเร็จในเบราว์เซอร์นี้ — คัดลอกลิงก์บทความให้แล้ว ใช้ปุ่ม Share เพื่อส่งต่อได้";
+				}
+				window.setTimeout(() => {
+					if (label) label.textContent = "IG Story";
+				}, 2600);
+			} finally {
+				button.classList.remove("is-busy");
+			}
+		});
+	}
+</script>

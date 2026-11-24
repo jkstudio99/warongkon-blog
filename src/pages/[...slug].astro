@@ -107,6 +107,15 @@ const effectiveTitle = /warongkon/i.test(baseSeoTitle)
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/${post.slug}/`;
+// Keep the story card same-origin: a cross-origin cover would taint the canvas and block export.
+const storyImageUrl = ogImageUrl;
+const storyKicker = new Intl.DateTimeFormat("en-GB", {
+	day: "2-digit",
+	month: "short",
+	year: "numeric",
+})
+	.format(new Date(pubDate))
+	.toUpperCase();
 const rawBody = post.body || "";
 const wordCount = Math.max(1, rawBody.trim().split(/\s+/).filter(Boolean).length);
 const readingTimeMinutes = getReadingTimeMinutes(rawBody);
@@ -394,7 +403,13 @@ const breadcrumbSchema = {
 								)
 							}
 
-							<ShareArticle url={canonicalUrl} title={title} />
+							<ShareArticle
+								url={canonicalUrl}
+								title={title}
+								storyImage={storyImageUrl}
+								kicker={storyKicker}
+								excerpt={description}
+							/>
 
 							<div class="mt-8 lg:hidden">
 								<AboutTheAuthor />
