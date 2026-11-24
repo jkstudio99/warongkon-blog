@@ -296,6 +296,28 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 
 			button.classList.add("is-busy");
 			if (label) label.textContent = "Preparing";
+			if (hint) {
+				hint.hidden = true;
+				hint.textContent = "";
+			}
+
+			const downloadCard = async (blob: Blob, file: File) => {
+				const href = URL.createObjectURL(blob);
+				const link = document.createElement("a");
+				link.href = href;
+				link.download = file.name;
+				document.body.appendChild(link);
+				link.click();
+				link.remove();
+				window.setTimeout(() => URL.revokeObjectURL(href), 4000);
+
+				await navigator.clipboard.writeText(data.url).catch(() => undefined);
+				if (label) label.textContent = "Saved";
+				if (hint) {
+					hint.hidden = false;
+					hint.textContent = "บันทึกภาพ 1080×1920 แล้ว และคัดลอกลิงก์ไว้ — เปิด Instagram แล้วเพิ่มลงสตอรี่ได้เลย";
+				}
+			};
 
 			try {
 				const canvas = await drawCard(data);
@@ -308,43 +330,35 @@ const { url, title, image, kicker = "DISPATCH", excerpt } = Astro.props;
 				if (!blob) throw new Error("canvas export failed");
 				const file = new File([blob], fileNameFor(data), { type: "image/png" });
 
-				const canShareFiles =
+				// Share the file only on touch devices. Desktop Chrome also exposes
+				// navigator.share, but rejects file shares or opens an OS sheet where a
+				// download is expected, so desktop always goes through the download path.
+				const prefersShare =
 					typeof navigator.canShare === "function" &&
 					navigator.canShare({ files: [file] }) &&
-					typeof navigator.share === "function";
+					typeof navigator.share === "function" &&
+					window.matchMedia("(pointer: coarse)").matches;
 
-				if (canShareFiles) {
+				let shared = false;
+				if (prefersShare) {
 					try {
 						await navigator.share({
 							files: [file],
 							title: data.title,
 							text: data.title,
 						});
+						shared = true;
 						if (label) label.textContent = "Shared";
 					} catch (error) {
 						if (error instanceof DOMException && error.name === "AbortError") {
 							if (label) label.textContent = "IG Story";
 							return;
 						}
-						throw error;
-					}
-				} else {
-					const href = URL.createObjectURL(blob);
-					const link = document.createElement("a");
-					link.href = href;
-					link.download = file.name;
-					document.body.appendChild(link);
-					link.click();
-					link.remove();
-					window.setTimeout(() => URL.revokeObjectURL(href), 4000);
-
-					await navigator.clipboard.writeText(data.url).catch(() => undefined);
-					if (label) label.textContent = "Saved";
-					if (hint) {
-						hint.hidden = false;
-						hint.textContent = "บันทึกภาพ 1080×1920 แล้ว และคัดลอกลิงก์ไว้ — เปิด Instagram แล้วเพิ่มลงสตอรี่ได้เลย";
+						// Anything else (no activation, unsupported payload): keep the
+						// promise of the button and hand the PNG to the download path.
 					}
 				}
+				if (!shared) await downloadCard(blob, file);
 
 				button.classList.add("is-done");
 				window.setTimeout(() => {
