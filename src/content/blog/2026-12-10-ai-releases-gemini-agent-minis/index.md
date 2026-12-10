@@ -1,13 +1,13 @@
 ---
-title: "Google เปิด Gemini agent ให้ธุรกิจทั่วโลก พร้อมมินิเอเจนต์และโมเดล Claude"
-seoTitle: "Google เปิด Gemini agent ให้ธุรกิจทั่วโลก พร้อมมินิเอเจนต์และโมเดล Claude"
-description: "Google เริ่มทยอยเปิด Gemini agent ให้องค์กรทุกขนาดทั่วโลกวันที่ 9 ธันวาคม 2026 พร้อม minis ในพรีวิว และให้แอดมินเลือกใช้ Claude ได้"
+title: "Google เปิดตัว Gemini agent ให้ธุรกิจทั่วโลก พร้อมมินิเอเจนต์และตัวเลือกโมเดล Claude"
+seoTitle: "Google เปิดตัว Gemini agent ให้ธุรกิจทั่วโลก พร้อมมินิเอเจนต์และตัวเลือกโมเดล Claude"
+description: "Google เปิดตัว Gemini agent ให้องค์กรทุกขนาดทั่วโลกเมื่อวันที่ 9 ธันวาคม 2026 พร้อม minis ในพรีวิว และให้แอดมินเลือกใช้โมเดล Claude ได้"
 pubDate: "2026-12-10"
 tags: ["AI Releases"]
 coverImage: "./cover.png"
 ---
 
-Google เริ่มทยอยเปิดให้องค์กรทุกขนาดเข้าถึง Gemini agent ทั่วโลกตั้งแต่วันที่ 9 ธันวาคม 2026 หลังเปิดให้ลูกค้ากลุ่มแรกใช้เมื่อเดือนตุลาคม เอเจนต์ตัวนี้รับเป้าหมายแล้วทำงานหลายขั้นตอนเอง ตั้งแต่ค้นข้อมูลและวิเคราะห์ไปจนถึงเขียนโค้ดหรือสร้างสื่อ โดยใช้บริบทขององค์กร ความจำ และทักษะที่บันทึกไว้ร่วมกัน [บล็อก Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) และ [บล็อก Sundar Pichai](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+Google เปิดตัว Gemini agent สำหรับองค์กรทุกขนาดเมื่อวันที่ 9 ธันวาคม 2026 หลังให้ลูกค้ากลุ่มแรกใช้ตั้งแต่เดือนตุลาคม เอเจนต์ตัวนี้รับเป้าหมายแล้วทำงานหลายขั้นตอนเอง ตั้งแต่ค้นข้อมูลและวิเคราะห์ไปจนถึงเขียนโค้ดหรือสร้างสื่อ โดยใช้บริบทขององค์กร ความจำ และทักษะที่บันทึกไว้ร่วมกัน [บล็อก Google Cloud](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent) และ [บล็อก Sundar Pichai](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
 
 การเปิดรอบนี้เป็นแบบทยอย ไม่ได้เปิดพร้อมกันทุกบัญชี ผู้ใช้จะเห็น Gemini agent ในเว็บและแอปมือถือ iOS กับ Android ก่อน แอปเดสก์ท็อปจะตามมา ส่วนลูกค้า Google Workspace รายเดิมจะเริ่มเห็นในบัญชีภายในสัปดาห์ถัดๆ ไป และองค์กรที่ต้องการใช้เร็วขึ้นสามารถสมัครโปรแกรม Gemini Beta
 
