@@ -1,6 +1,6 @@
 ---
-title: "OpenAI กับ Mazda ใช้ Astra ใน Codex ออกแบบชิ้นส่วนรถ ลดแรงต้าน 9.3% ในการจำลอง"
-seoTitle: "OpenAI กับ Mazda ใช้ Astra ใน Codex ออกแบบชิ้นส่วนรถ ลดแรงต้าน 9.3% ในการจำลอง"
+title: "OpenAI จับมือ Mazda ใช้ Astra ใน Codex ออกแบบชิ้นส่วนรถ ลดแรงต้าน 9.3% ในการจำลอง"
+seoTitle: "OpenAI จับมือ Mazda ใช้ Astra ใน Codex ออกแบบชิ้นส่วนรถ ลดแรงต้าน 9.3% ในการจำลอง"
 description: "OpenAI เผยงานวิจัยร่วมกับ Mazda วันที่ 9 ธันวาคม 2026 ใช้ Astra ใน Codex ออกแบบกันชนและแผงหน้ารถ ลดแรงต้านได้ 9.3% ในการจำลอง"
 pubDate: "2026-12-10"
 tags: ["Global AI"]

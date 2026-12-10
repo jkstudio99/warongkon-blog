@@ -1,6 +1,6 @@
 ---
-title: "Twin Peaks กลับมาเป็นเกมสืบสวนสยองขวัญ เผยตัวอย่างแรกที่ Day of the Devs"
-seoTitle: "Twin Peaks กลับมาเป็นเกมสืบสวนสยองขวัญ เผยตัวอย่างแรกที่ Day of the Devs"
+title: "Twin Peaks กลับมาเป็นเกมสืบสวนสยองขวัญ เปิดตัวที่ Day of the Devs พร้อมตัวอย่างแรก"
+seoTitle: "Twin Peaks กลับมาเป็นเกมสืบสวนสยองขวัญ เปิดตัวที่ Day of the Devs พร้อมตัวอย่างแรก"
 description: "PM Studios และ Observer Interactive เปิดตัว Twin Peaks: The Game วันที่ 9 ธันวาคม 2026 เตรียมลง PS5, Xbox Series, Switch 2 และ Steam"
 pubDate: "2026-12-10"
 tags: ["Games Consumer"]

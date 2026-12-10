@@ -1,6 +1,6 @@
 ---
-title: "Google เผยคำค้นมาแรงของไทยปี 2026 ฟุตบอลโลกนำ Gemini ที่ 2 Claude ที่ 8"
-seoTitle: "Google เผยคำค้นมาแรงของไทยปี 2026 ฟุตบอลโลกนำ Gemini ที่ 2 Claude ที่ 8"
+title: "Google เผยคำค้นมาแรงของคนไทยปี 2026 ฟุตบอลโลกครองอันดับ 1"
+seoTitle: "Google เผยคำค้นมาแรงของคนไทยปี 2026 ฟุตบอลโลกครองอันดับ 1"
 description: "Google Thailand เปิด Year in Search 2026 วันที่ 9 ธันวาคม 2026 ฟุตบอลโลก 2026 เป็นคำค้นที่มาแรงที่สุด ส่วน Gemini อยู่อันดับ 2 และ Claude อันดับ 8"
 pubDate: "2026-12-10"
 tags: ["Thailand SEA"]
