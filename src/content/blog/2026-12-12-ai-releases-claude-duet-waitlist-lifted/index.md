@@ -1,13 +1,13 @@
 ---
-title: "Anthropic เปิด Claude Duet พ้นช่วงทดลองวิจัย ยกเลิกคิวรอในกว่า 150 ประเทศ"
-seoTitle: "Anthropic เปิด Claude Duet พ้นช่วงทดลองวิจัย ยกเลิกคิวรอในกว่า 150 ประเทศ"
-description: "Anthropic เปิด Claude Duet วันที่ 10 ธันวาคม 2026 ให้สมาชิก Pro, Max, Ultra และ Team ใช้เอเจนต์ทำงานเชิงรุกโดยไม่ต้องรอคิว ส่วน Enterprise ยังเป็น private beta"
+title: "Anthropic เปิดตัว Claude Duet หลังจบช่วงทดลองวิจัย ยกเลิกคิวรอ 150 กว่าประเทศ"
+seoTitle: "Anthropic เปิดตัว Claude Duet หลังจบช่วงทดลองวิจัย ยกเลิกคิวรอ 150 กว่าประเทศ"
+description: "Anthropic เปิดตัว Claude Duet วันที่ 10 ธันวาคม 2026 ให้สมาชิก Pro, Max, Ultra และ Team ใช้เอเจนต์ทำงานเชิงรุกโดยไม่ต้องรอคิว ส่วน Enterprise ยังเป็น private beta"
 pubDate: "2026-12-12"
 tags: ["AI Releases"]
 coverImage: "./cover.png"
 ---
 
-Anthropic เปิด Claude Duet พ้นช่วง research preview เมื่อวันที่ 10 ธันวาคม 2026 พร้อมยกเลิกคิวรอสำหรับสมาชิก Pro, Max, Ultra และ Team ในกว่า 150 ประเทศ แอปเอเจนต์ทำงานเชิงรุกนี้รองรับ iOS, Android, Mac และเว็บ ส่วนแผน Enterprise ยังต้องขอเข้าร่วม private beta [ประกาศ Anthropic](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
+Anthropic เปิดตัว Claude Duet พ้นช่วง research preview เมื่อวันที่ 10 ธันวาคม 2026 พร้อมยกเลิกคิวรอสำหรับสมาชิก Pro, Max, Ultra และ Team ในกว่า 150 ประเทศ แอปเอเจนต์ทำงานเชิงรุกนี้รองรับ iOS, Android, Mac และเว็บ ส่วนแผน Enterprise ยังต้องขอเข้าร่วม private beta [ประกาศ Anthropic](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
 
 คู่มือบริการระบุประเทศไทยในรายชื่อ 153 ประเทศที่รองรับ โดยสิทธิ์ขึ้นอยู่กับประเทศที่เรียกเก็บเงินของแผนสมาชิก ส่วนเขตเศรษฐกิจยุโรป สหราชอาณาจักร และสวิตเซอร์แลนด์ยังอยู่ระหว่างเพิ่มการรองรับ บัญชี Team ต้องให้เจ้าขององค์กรเปิดใช้งานก่อน และระบบจะเปิดให้อัตโนมัติสำหรับองค์กรที่เข้าเงื่อนไขในวันที่ 17 ธันวาคม 2026 หากเจ้าของไม่ได้เลือกปิดไว้
 
