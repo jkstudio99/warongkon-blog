@@ -1019,9 +1019,14 @@ describe('3. Content Hygiene, Semantic HTML5, Internal Linking, Tag Taxonomy & C
 // 4. Portfolio & Blog V2 Integration Checks (Works, Latest Articles, Zero CDN Hotlinks)
 // ============================================================================
 describe('4. Portfolio & Blog V2 Integration Checks', () => {
-	test('V2-1: /works/ and all 7 /works/[slug]/ portfolio pages exist with complete metadata, JSON-LD, and 0 broken internal links', () => {
+	test('V2-1: /works/ and all /works/[slug]/ portfolio pages exist with complete metadata, JSON-LD, and 0 broken internal links', () => {
 		const workRoutes = [
 			'works/index.html',
+			'works/lunio-taiwan-ecommerce/index.html',
+			'works/luniolife-taiwan-ecommerce/index.html',
+			'works/agentic-design-delivery/index.html',
+			'works/lunio-design-system/index.html',
+			'works/dash-diet-plus/index.html',
 			'works/gofit-app/index.html',
 			'works/dropstock/index.html',
 			'works/umind-app/index.html',
@@ -1066,6 +1071,49 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 				const targetPath = hasExt ? path.join(DIST_DIR, pathname) : path.join(DIST_DIR, pathname, 'index.html');
 				assert.ok(fs.existsSync(targetPath), `${relPath} has broken link href="${rawHref}"`);
 			}
+		}
+	});
+
+	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
+		const caseSlugs = [
+			'lunio-taiwan-ecommerce',
+			'agentic-design-delivery',
+			'lunio-design-system',
+			'gofit-app',
+			'dash-diet-plus',
+			'umind-app',
+			'dropstock',
+			'desket-ticketwise',
+			'luniolife-taiwan-ecommerce'
+		];
+		const hiddenSlugs = ['pulse-festival', 'liceria-co', 'nomad-reel', 'flowpay-fintech'];
+		const sitemapXml = readDistFile('sitemap.xml');
+		const listing = readDistFile('works/index.html');
+		const sectionIds = ['overview', 'discover', 'define', 'ideate', 'design', 'validate', 'deliver', 'outcome', 'reflection'];
+		const titles = new Set();
+
+		for (const slug of caseSlugs) {
+			const html = readDistFile(`works/${slug}/index.html`);
+			assert.ok(!(getMetaByName(html, 'robots') || '').toLowerCase().includes('noindex'), `${slug} must be indexable`);
+			assert.ok(sitemapXml.includes(`${SITE_URL}/works/${slug}/`), `${slug} must be in sitemap.xml`);
+			assert.ok(listing.includes(`/works/${slug}/`), `/works/ must link to ${slug}`);
+			let last = -1;
+			for (const id of sectionIds) {
+				const at = html.indexOf(`<section id="${id}"`);
+				assert.ok(at > last, `${slug} must contain section #${id} in framework order`);
+				last = at;
+			}
+			titles.add(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
+			for (const img of findTags(html, 'img')) {
+				assert.ok('alt' in img.attrs, `${slug} has an <img> without alt: ${img.attrs.src}`);
+			}
+		}
+		assert.equal(titles.size, caseSlugs.length, 'each case study must have its own <h1>');
+
+		for (const slug of hiddenSlugs) {
+			const html = readDistFile(`works/${slug}/index.html`);
+			assert.ok((getMetaByName(html, 'robots') || '').toLowerCase().includes('noindex'), `${slug} must be noindex`);
+			assert.ok(!sitemapXml.includes(`/works/${slug}/`), `${slug} must not be in sitemap.xml`);
 		}
 	});
 

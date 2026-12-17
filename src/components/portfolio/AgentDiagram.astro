@@ -1,0 +1,48 @@
+---
+import type { AgentDiagramData } from '@src/data/case-study-types';
+interface Props { data: AgentDiagramData }
+const { data } = Astro.props;
+const flow = [
+  { label: 'User', items: data.input, tone: 'plain' },
+  { label: 'AI agents', items: data.agent, tone: 'agent' },
+  { label: 'Human review', items: data.review, tone: 'human' },
+  { label: 'Output', items: data.output, tone: 'plain' },
+];
+const support = [
+  { label: 'Tools', items: data.tools },
+  { label: 'Knowledge', items: data.knowledge },
+];
+---
+<figure class="diagram">
+  <figcaption>{data.title}</figcaption>
+  <ol class="flow">
+    {flow.map((step) => (
+      <li class:list={['node', step.tone]}>
+        <strong>{step.label}</strong>
+        <ul>{step.items.map((item) => <li>{item}</li>)}</ul>
+      </li>
+    ))}
+  </ol>
+  <div class="support">
+    {support.map((row) => (
+      <div><strong>{row.label}</strong><span>{row.items.join(' · ')}</span></div>
+    ))}
+  </div>
+  <p class="loop"><span aria-hidden="true">↺</span> {data.feedback}</p>
+</figure>
+<style>
+.diagram{margin:30px 0;padding:28px;border:1px solid #c6c6c6;background:#f4f3ee}
+figcaption{font-size:14px;color:#5d5f5f;margin-bottom:20px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.node{position:relative;background:#faf9f5;border:1px solid #c6c6c6;padding:18px}
+.node:not(:last-child)::after{content:'→';position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#ab4700;font-size:18px;line-height:1}
+.node strong,.support strong{display:block;font-size:15px;color:#1a1c1c}
+.node ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.node ul li{font-size:14px;line-height:1.4;color:#454747;margin:0}
+.agent{background:#1a1c1c;border-color:#1a1c1c}.agent strong{color:#fff}.agent ul li{color:#e2e2e2}
+.human{background:#ffede6;border-color:#ea6c11}
+.support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:24px;padding-top:20px;border-top:1px dashed #909191}
+.support span{display:block;font-size:14px;line-height:1.5;color:#454747;margin-top:4px}
+.loop{margin:20px 0 0;font-size:14px;line-height:1.5;color:#ab4700}
+@media(max-width:1100px){.flow{grid-template-columns:1fr;gap:30px}.node:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-25px;transform:translateX(-50%)}.support{grid-template-columns:1fr}.diagram{padding:20px}}
+</style>

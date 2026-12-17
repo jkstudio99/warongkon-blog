@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '@src/layouts/BaseLayout.astro';
-import DropstockPlaceholder from '@src/components/portfolio/DropstockPlaceholder.astro';
+import CaseStudy from '@src/components/portfolio/CaseStudy.astro';
+import ShowcaseProject from '@src/components/portfolio/ShowcaseProject.astro';
 import { ALL_WORKS, type WorkEntry } from '@src/data/works';
 export function getStaticPaths() { return ALL_WORKS.map(work => ({ params: { slug: work.slug }, props: { work } })); }
 interface Props { work: WorkEntry }
 const { work } = Astro.props;
 const origin = 'https://warongkon.dev';
 const url = `${origin}/works/${work.slug}/`;
-// Each work gets its own title/description so the page never competes with the
-// other case studies; the shared body is still a placeholder, so the page stays
-// noindex until the real case study copy is published.
+// Full case studies are indexable. Creative showcase pages are short galleries,
+// so they stay out of the index.
 const title = `${work.title} | Warongkon Fukthongyoo`;
 const description = work.summary;
 const coverAlt = 'coverAlt' in work && work.coverAlt ? work.coverAlt : work.thumbnailAlt;
@@ -22,11 +22,11 @@ const schema = [
     description,
     headline: work.title,
     abstract: work.summary,
-    inLanguage: 'th-TH',
+    inLanguage: 'en',
     creator: { '@id': 'https://warongkon.dev/#person' },
     dateCreated: work.year,
     genre: work.category,
-    keywords: work.category,
+    keywords: [...work.categories, ...work.tags].join(', '),
     image: new URL(work.coverImage.src, origin).toString(),
   },
   { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
@@ -36,6 +36,6 @@ const schema = [
   ] },
 ];
 ---
-<BaseLayout title={title} description={description} image={work.coverImage.src} imageAlt={coverAlt} noindex={true} schema={schema}>
-  <DropstockPlaceholder />
+<BaseLayout title={title} description={description} image={work.coverImage.src} imageAlt={coverAlt} noindex={work.kind === 'showcase'} schema={schema}>
+  {work.kind === 'case-study' ? <CaseStudy work={work} /> : <ShowcaseProject work={work} />}
 </BaseLayout>

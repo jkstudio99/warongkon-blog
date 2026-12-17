@@ -9,7 +9,7 @@ import waveFallbackImg from "@src/assets/portfolio/noxsEIoC9E7QRrQcSBwa0gHRVU.pn
 
 const title = "Selected Works & Case Studies | Warongkon Fukthongyoo";
 const description =
-  "UX/UI case studies and full-stack web platforms by Warongkon Fukthongyoo — Lunio Taiwan, Lunio Life, Gofit, DropStock, Umind, Desket, Pulse Festival and more.";
+  "Case studies in software, e-commerce, design systems and AI-assisted delivery by Warongkon Fukthongyoo, covering research, product design and front-end development.";
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/works/`;
@@ -29,6 +29,11 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
         thumbnailAlt: study.thumbnailAlt,
         liveUrl: study.liveUrl,
         liveLabel: study.liveLabel,
+        role: study.role,
+        year: study.year,
+        tags: study.tags,
+        categories: study.categories,
+        featured: study.featured,
         ctaLabel: "View Case Study",
       };
     })
@@ -44,6 +49,11 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
         thumbnailSrc: thumbs[thumbs.length - 1].src,
         thumbnailSrcSet: thumbs.map((image, i) => `${image.src} ${widths[i]}w`).join(", "),
         thumbnailAlt: item.thumbnailAlt,
+        role: item.role,
+        year: item.year,
+        tags: item.tags,
+        categories: item.categories,
+        featured: false,
         ctaLabel: "View Project",
       };
     })

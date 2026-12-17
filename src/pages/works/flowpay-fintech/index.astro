@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '@src/layouts/BaseLayout.astro';
-import DropstockPlaceholder from '@src/components/portfolio/DropstockPlaceholder.astro';
-// Placeholder case study: unique metadata, kept out of the index until the real
-// FlowPay write-up replaces the shared placeholder body.
-const title = 'FlowPay — Fintech Product Design | Warongkon Fukthongyoo';
-const description =
-	'FlowPay fintech product design case study by Warongkon Fukthongyoo — UX/UI, design system and responsive interface work for a payments product.';
+// The URL is kept so old links still work. The concept has no case study, so the
+// page stays out of the index and points to the current work.
+const title = 'FlowPay concept | Warongkon Fukthongyoo';
+const description = 'FlowPay was an early fintech layout concept. See current software, AI and e-commerce case studies by Warongkon Fukthongyoo.';
 ---
 <BaseLayout title={title} description={description} noindex={true}>
-  <DropstockPlaceholder />
+  <section class="retired" lang="en">
+    <h1>FlowPay is no longer shown</h1>
+    <p>It was a layout concept, not a finished project. The case studies below cover work that was designed, built or tested.</p>
+    <a href="/works/">See all case studies</a>
+  </section>
 </BaseLayout>
+<style>
+.retired{max-width:1440px;min-height:60vh;margin:auto;border-inline:1px solid #c6c6c6;background:#faf9f5;padding:120px 64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+h1{font-family:Merriweather,serif;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:#000}
+p{font-size:18px;line-height:1.55;color:#454747;margin:24px 0 32px;max-width:640px}
+a{color:#ab4700;font-size:18px;font-weight:600;text-underline-offset:4px}
+@media(max-width:809px){.retired{padding:72px 24px}h1{font-size:34px}p{font-size:16px}}
+</style>

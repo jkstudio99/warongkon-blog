@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { CharBlurReveal } from "./FramerTextReveal";
@@ -12,6 +12,11 @@ export interface WorksGridCardItem {
   thumbnailAlt: string;
   liveUrl?: string;
   liveLabel?: string;
+  role: string;
+  year: string;
+  tags: string[];
+  categories: string[];
+  featured: boolean;
   ctaLabel: string;
 }
 
@@ -37,9 +42,11 @@ function DiagonalArrowIcon() {
 function WorkShowcaseCard({
   item,
   index,
+  lead = false,
 }: {
   item: WorksGridCardItem;
   index: number;
+  lead?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -54,25 +61,25 @@ function WorkShowcaseCard({
         duration: 0.65,
         delay: prefersReduced ? 0 : (index % 2) * 0.08,
       }}
-      className="group relative flex min-w-0 flex-col border border-[#c6c6c6] bg-[#f4f3ee] p-[23px] transition-colors duration-300 hover:border-[#ea6c11] max-md:p-[16px]"
+      className={`group relative flex min-w-0 flex-col border border-[#c6c6c6] bg-[#f4f3ee] p-[23px] transition-colors duration-300 hover:border-[#ea6c11] max-md:p-[16px] ${lead ? "xl:col-span-2" : ""}`}
     >
       <a
         href={`/works/${item.slug}/`}
         className="block flex-1 text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c45600]"
       >
         {/* Outer thumbnail wrap allows the 4 corner square pins to expand -6px outward cleanly */}
-        <div className="relative aspect-[1.63] w-full bg-[#efeee6]">
+        <div className={`relative aspect-[1.63] w-full bg-[#efeee6] ${lead ? "xl:aspect-[2.2]" : ""}`}>
           <div className="relative h-full w-full overflow-hidden">
             <img
               src={item.thumbnailSrc}
               srcSet={item.thumbnailSrcSet}
-              sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1199px) 45vw, 620px"
+              sizes={lead ? "(max-width: 767px) calc(100vw - 64px), (max-width: 1279px) 650px, 1150px" : "(max-width: 767px) calc(100vw - 64px), (max-width: 1279px) 650px, 560px"}
               alt={item.thumbnailAlt}
               width={760}
               height={466}
               loading={index < 2 ? "eager" : "lazy"}
               decoding="async"
-              className="block h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transform-none"
+              className="block h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transform-none"
             />
 
             {/* Framer .framer-hai5t6 curtain sliding down on hover */}
@@ -110,12 +117,22 @@ function WorkShowcaseCard({
           />
         </div>
 
-        <h2 className="mt-[22px] mb-[10px] font-serif text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#1a1c1c] max-lg:text-[20px] max-md:mt-[18px] max-md:text-[18px]">
+        <h3 className="mt-[22px] mb-[10px] font-serif text-[24px] font-medium leading-[1.3] tracking-[-0.02em] text-[#1a1c1c] max-lg:text-[20px] max-md:mt-[18px] max-md:text-[18px]">
           {item.title}
-        </h2>
+        </h3>
         <p className="line-clamp-2 text-[16px] leading-[1.5] text-[#454747] max-md:text-[14px]">
           {item.summary}
         </p>
+        <p className="mt-[14px] text-[14px] leading-[1.5] text-[#5d5f5f]">
+          {item.role}, {item.year}
+        </p>
+        <ul aria-label="Technology and methods" className="mt-[12px] flex flex-wrap gap-[6px]">
+          {item.tags.map((tag) => (
+            <li key={tag} className="border border-[#c6c6c6] bg-[#faf9f5] px-[10px] py-[4px] text-[13px] leading-[1.4] text-[#454747]">
+              {tag}
+            </li>
+          ))}
+        </ul>
       </a>
 
       {item.liveUrl && (
@@ -135,25 +152,83 @@ function WorkShowcaseCard({
   );
 }
 
+const ALL = "All work";
+// Software, AI and product work comes before graphic work.
+const CATEGORY_ORDER = [
+  "Software Product",
+  "AI & Automation",
+  "E-commerce",
+  "Design System",
+  "UX/UI & Mobile",
+  "Graphic & Creative",
+];
+
+function WorkGroup({ heading, items, className = "", lead = false }: { heading: string; items: WorksGridCardItem[]; className?: string; lead?: boolean }) {
+  return (
+    <div className={className}>
+      <h2 className="mb-[28px] font-serif text-[36px] font-medium leading-[1.2] tracking-[-0.035em] text-[#1a1c1c] max-md:mb-[20px] max-md:text-[28px]">
+        {heading}
+      </h2>
+      <div className="grid grid-cols-2 gap-[24px] max-xl:grid-cols-1 max-xl:gap-[28px]">
+        {items.map((item, idx) => (
+          <WorkShowcaseCard key={item.slug} item={item} index={idx} lead={lead && idx === 0} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function WorksGridInteractive({
   caseStudies,
   showcaseItems,
 }: WorksGridInteractiveProps) {
+  const [category, setCategory] = useState(ALL);
+  const everything = [...caseStudies, ...showcaseItems];
+  const filters = [ALL, ...CATEGORY_ORDER.filter((name) => everything.some((item) => item.categories.includes(name)))];
+  const isAll = category === ALL;
+  const matches = everything.filter((item) => item.categories.includes(category));
+  const featured = caseStudies.filter((item) => item.featured);
+  const more = caseStudies.filter((item) => !item.featured);
+
   return (
     <>
-      {/* All Case Studies 1440px Blueprint Frame */}
-      <section aria-label="All Case Studies" className="w-full bg-[#faf9f5]">
-        <div className="mx-auto max-w-[1440px] border-x border-[#c6c6c6] px-[68px] py-[100px] max-xl:px-[32px] max-xl:pt-[64px] max-xl:pb-[100px] max-md:px-[16px] max-md:pt-[32px] max-md:pb-[64px]">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-2 gap-[24px] max-xl:max-w-[700px] max-xl:grid-cols-1 max-xl:gap-[28px]">
-            {caseStudies.map((study, idx) => (
-              <WorkShowcaseCard key={study.slug} item={study} index={idx} />
-            ))}
+      <section aria-label="Case studies" lang="en" className="w-full bg-[#faf9f5]">
+        <div className="mx-auto max-w-[1440px] border-x border-[#c6c6c6] px-[68px] pt-[64px] pb-[100px] max-xl:px-[32px] max-md:px-[16px] max-md:pt-[32px] max-md:pb-[64px]">
+          <div className="mx-auto max-w-[1200px] max-xl:max-w-[700px]">
+            <div role="group" aria-label="Filter by category" className="mb-[48px] flex flex-wrap gap-[8px] max-md:mb-[32px]">
+              {filters.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={category === name}
+                  onClick={() => setCategory(name)}
+                  className={`min-h-[44px] border px-[16px] text-[15px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c45600] ${
+                    category === name
+                      ? "border-[#1a1c1c] bg-[#1a1c1c] text-white"
+                      : "border-[#c6c6c6] bg-transparent text-[#454747] hover:border-[#ea6c11] hover:text-[#ab4700]"
+                  }`}
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+            <p className="sr-only" aria-live="polite">
+              {isAll ? `${everything.length} projects` : `${matches.length} projects in ${category}`}
+            </p>
+            {isAll ? (
+              <>
+                <WorkGroup heading="Featured projects" items={featured} lead />
+                <WorkGroup heading="More case studies" items={more} className="mt-[96px] max-md:mt-[64px]" />
+              </>
+            ) : (
+              <WorkGroup key={category} heading={category} items={matches} />
+            )}
           </div>
         </div>
       </section>
 
       {/* Multidisciplinary Showcase 1440px Blueprint Frame */}
-      <section aria-labelledby="showcase-heading" className="w-full bg-[#faf9f5]">
+      {isAll && <section aria-labelledby="showcase-heading" lang="en" className="w-full bg-[#faf9f5]">
         <div className="mx-auto max-w-[1440px] border-x border-t border-[#c6c6c6] px-[32px] py-[64px] max-md:px-[16px] max-md:py-[48px]">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-[32px] max-md:gap-[24px]">
             <header className="flex flex-col gap-[12px]">
@@ -168,7 +243,7 @@ export default function WorksGridInteractive({
                 />
               </h2>
               <p className="font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#5d5f5f] max-lg:text-[24px] max-md:text-[20px]">
-                Logo Designing | Video Editing | Package Designing
+                Posters, brand identity, packaging and video
               </p>
             </header>
 
@@ -179,7 +254,7 @@ export default function WorksGridInteractive({
             </div>
           </div>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

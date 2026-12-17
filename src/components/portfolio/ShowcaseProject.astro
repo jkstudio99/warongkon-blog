@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import ContactSection from '@src/components/portfolio/ContactSection.astro';
+import { MULTIDISCIPLINARY_SHOWCASE } from '@src/data/works';
+import type { ShowcaseItem } from '@src/data/case-study-types';
+interface Props { work: ShowcaseItem }
+const { work } = Astro.props;
+const more = MULTIDISCIPLINARY_SHOWCASE.filter((w) => w.slug !== work.slug);
+---
+<article class="show" lang="en">
+  <header><p class="kicker">{work.category}</p><h1>{work.title}</h1><p>{work.summary}</p>
+    <dl><div><dt>Role</dt><dd>{work.role}</dd></div><div><dt>Year</dt><dd>{work.year}</dd></div><div><dt>Project</dt><dd>{work.client}</dd></div><div><dt>Tools</dt><dd>{work.tools}</dd></div></dl>
+  </header>
+  <Image class="cover" src={work.coverImage} alt={work.thumbnailAlt} widths={[640, 960, 1440].filter((w) => w <= work.coverImage.width)} sizes="(max-width: 1440px) 100vw, 1440px" loading="eager" />
+  <div class="text"><section><h2>Brief</h2><p>{work.brief}</p></section><section><h2>Approach</h2><p>{work.approach}</p></section></div>
+  <div class="gallery">{work.gallery.map((i) => <Image src={i.src} alt={i.alt} widths={[480, 800, 1200].filter((w) => w <= i.src.width)} sizes="(max-width: 809px) 100vw, 660px" loading="lazy" />)}</div>
+  <nav aria-label="More creative work"><a href="/works/">All work</a>{more.map((w) => <a href={`/works/${w.slug}/`}>{w.title}</a>)}</nav>
+</article>
+<ContactSection />
+<style>
+.show{max-width:1440px;margin:auto;border-inline:1px solid #c6c6c6;background:#faf9f5;color:#1a1c1c}
+header{padding:88px 64px 56px}h1{font-family:Merriweather,serif;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:#000;max-width:900px;text-wrap:balance}
+header>p{font-size:18px;line-height:1.5;color:#5d5f5f;margin-top:24px;max-width:700px}header .kicker{font-size:15px;color:#ab4700;margin:0 0 20px}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:48px 0 0}dt{font-size:14px;color:#5d5f5f}dd{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.4}
+.cover{display:block;width:100%;height:auto}.text{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px}
+h2{font-family:Merriweather,serif;font-size:30px;line-height:1.2;margin:0 0 16px}.text p{font-size:18px;line-height:1.55;color:#454747}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 64px 64px}.gallery img{width:100%;height:auto;display:block}
+nav{border-top:1px solid #c6c6c6;padding:32px 64px;display:flex;flex-wrap:wrap;gap:12px 32px}nav a{color:#ab4700;font-size:16px;text-underline-offset:4px}
+@media(max-width:809px){header{padding:48px 24px 32px}h1{font-size:34px}header>p{font-size:16px}dl{grid-template-columns:1fr 1fr}.text{grid-template-columns:1fr;gap:32px;padding:40px 24px}.text p{font-size:16px}.gallery{grid-template-columns:1fr;padding:0 24px 40px}nav{padding:24px}}
+</style>

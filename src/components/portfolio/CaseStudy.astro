@@ -1,0 +1,139 @@
+---
+/**
+ * Reusable case study page. Content lives in src/data/cases/*; to add a project,
+ * write a CaseStudyItem, add it to CASE_STUDIES and this template renders it.
+ */
+import { Image } from 'astro:assets';
+import AgentDiagram from '@src/components/portfolio/AgentDiagram.astro';
+import ContactSection from '@src/components/portfolio/ContactSection.astro';
+import { getWorkBySlug } from '@src/data/works';
+import type { CaseStudyItem, WorkEntry } from '@src/data/case-study-types';
+interface Props { work: CaseStudyItem }
+const { work } = Astro.props;
+const related = work.related.map(getWorkBySlug).filter((w): w is WorkEntry => Boolean(w));
+const meta = [
+  ['Role', work.role], ['Year', work.year], ['Context', work.context], ['Team', work.team], ['Tools', work.tools],
+];
+---
+<article class="case" lang="en">
+  <header class="case-hero">
+    <div class="intro"><p class="kicker">{work.categories.join(' · ')}</p><h1>{work.title}</h1><p>{work.summary}</p></div>
+    <dl class="meta">
+      {meta.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      {work.liveUrl && <div><dt>Live</dt><dd><a href={work.liveUrl} target="_blank" rel="noopener noreferrer">{work.liveLabel ?? 'Visit live site'}</a></dd></div>}
+    </dl>
+  </header>
+  <Image class="cover" src={work.coverImage} alt={work.coverAlt} widths={[640, 960, 1440, 1920].filter((w) => w <= work.coverImage.width)} sizes="(max-width: 1440px) 100vw, 1440px" loading="eager" fetchpriority="high" quality={84} />
+  <div class="case-body">
+    <aside><nav class="toc" aria-label="Table of contents"><small>Contents</small>{work.sections.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav></aside>
+    <div class="content">
+      {work.sections.map((s) => (
+        <section id={s.id}>
+          <h2>{s.title}</h2>
+          {s.blocks.map((b) => {
+            switch (b.type) {
+              case 'p': return <p>{b.text}</p>;
+              case 'h3': return <h3>{b.text}</h3>;
+              case 'list': return b.ordered
+                ? <ol>{b.items.map((i) => <li>{i}</li>)}</ol>
+                : <ul>{b.items.map((i) => <li>{i}</li>)}</ul>;
+              case 'callout': return <div class="highlight"><strong>{b.label}</strong><p>{b.text}</p></div>;
+              case 'note': return <p class="note">{b.text}</p>;
+              case 'stats': return (
+                <figure class="stats-wrap">
+                  <dl class="stats">{b.items.map((i) => <div><dt>{i.label}</dt><dd>{i.value}</dd></div>)}</dl>
+                  <figcaption>Source: {b.source}</figcaption>
+                </figure>
+              );
+              case 'cards': return <dl class="cards">{b.items.map((i) => <div><dt>{i.title}</dt><dd>{i.text}</dd></div>)}</dl>;
+              case 'steps': return <ol class="steps">{b.items.map((i) => <li><strong>{i.title}</strong>{i.text && <span>{i.text}</span>}</li>)}</ol>;
+              case 'table': return (
+                <div class="table-scroll" role="region" aria-label={b.caption} tabindex="0">
+                  <table>
+                    <caption>{b.caption}</caption>
+                    <thead><tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                    <tbody>{b.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+                  </table>
+                </div>
+              );
+              case 'images': return (
+                <div class:list={['images', b.cols === 2 && 'two']}>
+                  {b.items.map((i) => (
+                    <figure>
+                      <Image src={i.src} alt={i.alt} widths={[480, 800, 1200, 1800].filter((w) => w <= i.src.width)} sizes={b.cols === 2 ? '(max-width: 809px) 100vw, 500px' : '(max-width: 809px) 100vw, 1012px'} quality={82} loading="lazy" />
+                      {i.caption && <figcaption>{i.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              );
+              case 'diagram': return <AgentDiagram data={b.data} />;
+            }
+          })}
+        </section>
+      ))}
+    </div>
+  </div>
+  <section class="recent" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related projects</h2>
+    <div>
+      {related.map((w) => (
+        <a href={`/works/${w.slug}/`}>
+          <Image src={w.thumbnail} alt="" width={650} />
+          <h3>{w.title}</h3><p>{w.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</article>
+<ContactSection />
+<style>
+.case{max-width:1440px;margin:auto;border-inline:1px solid #c6c6c6;background:#faf9f5;color:#1a1c1c}
+.case-hero{display:grid;grid-template-columns:65% 35%;min-height:440px;border-bottom:1px solid #c6c6c6}
+.intro{padding:88px 64px;display:flex;justify-content:center;flex-direction:column;border-right:1px solid #c6c6c6}
+.intro h1{font-family:Merriweather,serif;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:#000;text-wrap:balance}
+.intro p{font-size:18px;line-height:1.5;color:#5d5f5f;margin-top:28px;max-width:700px}
+.intro .kicker{font-size:15px;color:#ab4700;margin:0 0 20px}
+.meta{padding:48px 64px;margin:0;display:grid;gap:20px;align-content:center}
+.meta dt{font-size:14px;color:#5d5f5f}.meta dd{margin:4px 0 0;font-size:17px;line-height:1.4;font-weight:600}
+.meta a{color:#ab4700;text-underline-offset:4px}
+.cover{display:block;width:100%;height:auto;border-bottom:1px solid #c6c6c6}
+.case-body{display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside{border-right:1px solid #c6c6c6}
+.toc{position:sticky;top:90px;padding:48px 32px 48px 48px;display:flex;flex-direction:column;gap:12px}
+.toc small{font-size:14px;color:#5d5f5f;margin-bottom:6px}
+.toc a{font-size:15px;line-height:1.35;color:#5d5f5f;text-decoration:none}.toc a:hover{color:#ab4700}
+.toc a:focus-visible,.recent a:focus-visible,.meta a:focus-visible{outline:2px solid #c45600;outline-offset:4px}
+.content{padding:64px;min-width:0}
+.content>section{scroll-margin-top:80px;margin-bottom:80px}.content>section:last-child{margin-bottom:0}
+h2{font-family:Merriweather,serif;font-size:36px;line-height:1.2;letter-spacing:-.035em;margin:0 0 20px}
+.content h3{font-size:24px;line-height:1.3;font-weight:600;margin:40px 0 14px}
+.content p,.content>section>ul>li,.content>section>ol:not(.steps)>li{font-size:18px;line-height:1.55;color:#454747;max-width:760px}
+.content p+p{margin-top:18px}
+.content>section>ul,.content>section>ol:not(.steps){padding-left:24px;margin:24px 0;display:grid;gap:8px}
+.content>section>ul{list-style:disc}.content>section>ol:not(.steps){list-style:decimal}
+.highlight{background:#ffede6;padding:28px 32px;border-radius:8px;margin:24px 0}
+.highlight strong{display:block;font-size:15px;color:#ab4700;margin-bottom:8px}
+.highlight p{font-family:Merriweather,serif;font-size:22px;line-height:1.5;color:#1a1c1c}
+.content .note{font-size:16px;color:#5d5f5f;margin-top:24px;padding-top:16px;border-top:1px solid #c6c6c6}
+.stats-wrap{margin:30px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;background:#f0eee9;padding:24px}
+.stats dd{margin:0;font-family:Merriweather,serif;font-size:40px;line-height:1.2}.stats dt{font-size:16px;line-height:1.4;color:#454747;margin-top:8px}
+figcaption{font-size:15px;line-height:1.5;margin-top:10px;color:#5d5f5f}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;margin:28px 0;background:#c6c6c6;border:1px solid #c6c6c6}
+.cards div{background:#faf9f5;padding:24px}.cards dt{font-size:18px;font-weight:600;line-height:1.35}.cards dd{margin:10px 0 0;font-size:16px;line-height:1.55;color:#454747}
+.steps{list-style:none;counter-reset:s;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #1a1c1c}
+.steps li{counter-increment:s;padding:18px 18px 0 0}.steps li::before{content:counter(s);display:block;font-family:Merriweather,serif;font-size:22px;color:#ab4700;margin-bottom:10px}
+.steps strong{display:block;font-size:17px;line-height:1.35}.steps span{display:block;font-size:15px;line-height:1.45;color:#5d5f5f;margin-top:6px}
+.table-scroll{overflow-x:auto;margin:28px 0}table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+caption{text-align:left;font-size:15px;color:#5d5f5f;padding-bottom:12px}th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid #d9d8d2}
+th{font-weight:600;border-bottom-color:#1a1c1c}td{color:#454747}td:first-child{color:#1a1c1c}
+.images{display:grid;gap:32px;margin:30px 0}.images.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.images figure{margin:0}.images img{display:block;width:100%;height:auto;border:1px solid #e2e0d9}
+.recent{border-top:1px solid #c6c6c6;padding:64px}
+.recent>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.recent a{color:inherit;text-decoration:none}.recent img{width:100%;height:auto;aspect-ratio:1.63;object-fit:cover;border:1px solid #e2e0d9}
+.recent h3{font-family:Merriweather,serif;font-size:20px;line-height:1.35;margin-top:18px}.recent a:hover h3{color:#ab4700}.recent p{color:#5d5f5f;margin-top:10px;font-size:16px;line-height:1.5}
+@media(max-width:1100px){.case-body{grid-template-columns:minmax(0,1fr)}aside{display:none}.case-hero{grid-template-columns:1fr}.intro{border-right:0;border-bottom:1px solid #c6c6c6}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:809px){.intro{padding:48px 24px}.intro h1{font-size:34px}.intro p{font-size:16px}.meta{padding:32px 24px}.meta dd{font-size:16px}.content{padding:40px 24px}.content>section{margin-bottom:64px}h2{font-size:30px}.content h3{font-size:21px}.content p,.content>section>ul>li,.content>section>ol:not(.steps)>li{font-size:16px}.highlight{padding:24px}.highlight p{font-size:19px}.stats{grid-template-columns:1fr}.images.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.recent{padding:40px 24px}.recent>div{grid-template-columns:1fr}table{min-width:480px}}
+</style>

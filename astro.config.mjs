@@ -9,6 +9,14 @@ import { autoNewTabExternalLinks } from './src/autoNewTabExternalLinks';
 
 const SITE_URL = process.env.SITE_URL || 'https://warongkon.dev';
 
+// Short creative galleries and the retired concept page are noindex.
+const NOINDEX_WORKS = new Set([
+	'/works/pulse-festival/',
+	'/works/liceria-co/',
+	'/works/nomad-reel/',
+	'/works/flowpay-fintech/'
+]);
+
 function slugifyTag(input) {
 	if (!input) return '';
 	return String(input)
@@ -125,7 +133,7 @@ export default defineConfig({
 			filter: (page) => {
 				const url = new URL(page);
 				const pathname = url.pathname;
-				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404') || pathname === '/blog/' || (pathname.startsWith('/works/') && pathname !== '/works/')) {
+				if (pathname.startsWith('/backoffice') || pathname.startsWith('/404') || pathname === '/blog/' || NOINDEX_WORKS.has(pathname)) {
 					return false;
 				}
 				if (/^\/posts\/\d+\/?$/.test(pathname)) {

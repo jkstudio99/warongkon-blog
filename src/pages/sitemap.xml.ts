@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { slugify } from "../utils";
+import { CASE_STUDIES } from "../data/works";
 
 function escapeXml(value: string): string {
 	return value
@@ -45,6 +46,12 @@ export const GET: APIRoute = async ({ site }) => {
 	const urls: { loc: string; lastmod: string; changefreq: string; priority: string }[] = [
 		{ loc: `${siteOrigin}/`, lastmod: latestPostDate, changefreq: "daily", priority: "1.0" },
 		{ loc: `${siteOrigin}/works/`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.8" },
+		...CASE_STUDIES.map((study) => ({
+			loc: `${siteOrigin}/works/${study.slug}/`,
+			lastmod: latestPostDate,
+			changefreq: "monthly",
+			priority: "0.8",
+		})),
 
 		{ loc: `${siteOrigin}/posts/`, lastmod: latestPostDate, changefreq: "daily", priority: "0.9" },
 		{ loc: `${siteOrigin}/about/`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.8" },

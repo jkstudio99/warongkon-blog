@@ -10,10 +10,10 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'Gofitrunnow.com',
+    name: 'Gofit',
     description:
       'A Master Thesis web application that utilizes gamification to track and motivate users in their running and overall wellness journey.',
-    demoLink: 'https://gofitrunnow.com',
+    demoLink: 'https://warongkon.dev/works/gofit-app/',
     demoLinkRel: 'noopener noreferrer',
     tags: ['Gamification', 'Health', 'Web App']
   },
