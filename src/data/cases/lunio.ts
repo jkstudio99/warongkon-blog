@@ -174,7 +174,7 @@ export const lunioLife: CaseStudyItem = {
     'Product storytelling, e-commerce UI and visual content for a range of home massagers, designed as a sister brand to Lunio.',
   category: 'E-commerce',
   categories: ['E-commerce', 'Graphic & Creative'],
-  featured: false,
+  featured: true,
   year: '2026 – Present',
   role: 'UX/UI Designer, Front-end & Visual Content',
   context: 'Horizon Group, Taiwan market',

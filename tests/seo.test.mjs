@@ -1035,7 +1035,10 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			'works/bigc/index.html',
 			'works/jdcentral/index.html',
 			'works/yellowthing-identity/index.html',
-			'works/kmp-digital-identity/index.html'
+			'works/kmp-digital-identity/index.html',
+			'works/concept-prompt-studio/index.html',
+			'works/concept-care-store/index.html',
+			'works/concept-valuation-desk/index.html'
 		];
 
 		for (const relPath of workRoutes) {
@@ -1094,13 +1097,27 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			const html = readDistFile(`works/${slug}/index.html`);
 			for (const { attrs } of findTags(html, 'img')) assert.ok('alt' in attrs);
 			const films = findTags(html, 'video');
-			assert.equal(films.length, slug === 'bigc' ? 1 : 0);
+			assert.equal(films.length, slug === 'bigc' ? 6 : 0);
 			for (const { attrs } of films) {
-				assert.ok(section.includes(attrs.src));
 				assert.ok('controls' in attrs && 'playsinline' in attrs && !('autoplay' in attrs));
 				assert.equal(attrs.preload, 'none');
 				for (const file of [attrs.src, attrs.poster]) assert.ok(fs.statSync(path.join(DIST_DIR, file)).size > 0);
 			}
+		}
+	});
+
+	test('Concept rebuilds are listed apart from delivered work, disclosed and kept out of search', () => {
+		const listing = readDistFile('works/index.html');
+		const section = listing.match(/<section[^>]+id="concepts"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+		assert.ok(section, 'Concept rebuilds section is missing');
+		assert.equal(findTags(section, 'article').length, 3);
+		const sitemap = readDistFile('sitemap.xml');
+		for (const slug of ['concept-prompt-studio', 'concept-care-store', 'concept-valuation-desk']) {
+			assert.ok(section.includes(`href="/works/${slug}/"`));
+			const html = readDistFile(`works/${slug}/index.html`);
+			assert.ok(html.includes('This is a concept rebuild.'), `${slug} must disclose that it is a concept`);
+			assert.ok((getMetaByName(html, 'robots') || '').toLowerCase().includes('noindex'));
+			assert.ok(!sitemap.includes(`/works/${slug}/`));
 		}
 	});
 

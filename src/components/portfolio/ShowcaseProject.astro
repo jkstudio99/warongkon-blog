@@ -2,35 +2,66 @@
 import { Image } from 'astro:assets';
 import ShowcaseFilm from '@src/components/islands/ShowcaseFilm';
 import ContactSection from '@src/components/portfolio/ContactSection.astro';
-import { MULTIDISCIPLINARY_SHOWCASE } from '@src/data/works';
+import { CONCEPT_REBUILDS, MULTIDISCIPLINARY_SHOWCASE } from '@src/data/works';
 import type { ShowcaseItem } from '@src/data/case-study-types';
 interface Props { work: ShowcaseItem }
 const { work } = Astro.props;
-const more = MULTIDISCIPLINARY_SHOWCASE.filter((w) => w.slug !== work.slug);
+const concept = work.group === 'concept';
+const more = (concept ? CONCEPT_REBUILDS : MULTIDISCIPLINARY_SHOWCASE).filter((w) => w.slug !== work.slug);
+const heroFilm = work.films ? undefined : work.motion;
+const parts = [
+  ...(work.films ? [{ id: 'motion', title: 'Motion design' }] : []),
+  ...(work.sections ?? []),
+];
+const number = (id: string) => String(parts.findIndex((p) => p.id === id) + 1).padStart(2, '0');
 ---
 <article class="show" lang="en">
-  <div class:list={['intro', { film: work.motion }]}>
+  <div class:list={['intro', { film: heroFilm }]}>
   <header><p class="kicker">{work.category}</p><h1>{work.title}</h1><p>{work.summary}</p>
+    {work.notice && <p class="notice">{work.notice}</p>}
     <dl><div><dt>Role</dt><dd>{work.role}</dd></div><div><dt>Year</dt><dd>{work.year}</dd></div><div><dt>Project</dt><dd>{work.client}</dd></div><div><dt>Tools</dt><dd>{work.tools}</dd></div></dl>
   </header>
-  {work.motion ? (
+  {work.films ? null : heroFilm ? (
     <figure>
-      <ShowcaseFilm client:visible title={work.title} film={work.motion} poster={work.coverImage.src} descriptionId="film-description" />
-      <figcaption id="film-description">{work.motion.description}</figcaption>
+      <ShowcaseFilm client:visible title={work.title} film={heroFilm} poster={work.coverImage.src} descriptionId="film-description" />
+      <figcaption id="film-description">{heroFilm.description}</figcaption>
     </figure>
   ) : (
   <Image class="cover" src={work.coverImage} alt={work.thumbnailAlt} widths={[640, 960, 1440].filter((w) => w <= work.coverImage.width)} sizes="(max-width: 1440px) 100vw, 1440px" loading="eager" />
   )}
   </div>
+  {parts.length > 1 && <nav class="jump" aria-label="Sections">{parts.map((p) => <a href={`#${p.id}`}>{number(p.id)} {p.title}</a>)}</nav>}
+  {work.films && (
+    <section class="part" id="motion">
+      <h2><span>{number('motion')}</span> Motion design</h2>
+      <div class="films">{work.films.map((f, n) => <figure>
+        <h3>{f.title}</h3>
+        <ShowcaseFilm client:visible title={f.title} film={f} poster={f.poster.src} descriptionId={`film-${n}`} />
+        <figcaption id={`film-${n}`}>{f.description}</figcaption>
+      </figure>)}</div>
+    </section>
+  )}
   <div class="text"><section><h2>Brief</h2><p>{work.brief}</p></section><section><h2>Approach</h2><p>{work.approach}</p></section></div>
-  <div class="gallery">{work.gallery.map((i) => <figure><Image src={i.src} alt={i.alt} widths={[480, 800, 1200].filter((w) => w <= i.src.width)} sizes="(max-width: 809px) 100vw, 660px" loading="lazy" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}</div>
-  <nav aria-label="More creative work"><a href="/works/#showcase">Back to showcase</a>{more.map((w) => <a href={`/works/${w.slug}/`}>{w.title}</a>)}</nav>
+  {work.gallery.length > 0 && <div class="gallery">{work.gallery.map((i) => <figure><Image src={i.src} alt={i.alt} widths={[480, 800, 1200].filter((w) => w <= i.src.width)} sizes="(max-width: 809px) 100vw, 660px" loading="lazy" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}</div>}
+  {work.sections?.map((s) => (
+    <section class="part" id={s.id}>
+      <h2><span>{number(s.id)}</span> {s.title}</h2>
+      {s.note && <p class="note">{s.note}</p>}
+      {s.groups.map((g) => (
+        <div class="group">
+          {g.title && <h3>{g.title}</h3>}
+          <div class={`grid cols-${g.columns}`}>{g.images.map((i) => <figure><Image src={i.src} alt={i.alt} widths={(g.columns === 1 ? [640, 960, 1440, 1800] : [360, 640, 960]).filter((w) => w <= i.src.width)} sizes={`(max-width: 809px) 50vw, ${Math.round(1312 / g.columns)}px`} loading="lazy" /><figcaption>{i.caption}</figcaption></figure>)}</div>
+        </div>
+      ))}
+    </section>
+  ))}
+  <nav aria-label={concept ? 'More concept rebuilds' : 'More creative work'}><a href={concept ? '/works/#concepts' : '/works/#showcase'}>{concept ? 'Back to concept rebuilds' : 'Back to showcase'}</a>{more.map((w) => <a href={`/works/${w.slug}/`}>{w.title}</a>)}</nav>
 </article>
 <ContactSection />
 <style>
 .show{max-width:1440px;margin:auto;border-inline:1px solid #c6c6c6;background:#faf9f5;color:#1a1c1c}
 header{padding:88px 64px 56px}h1{font-family:Merriweather,serif;font-size:48px;line-height:1.2;letter-spacing:-.04em;color:#000;max-width:900px;text-wrap:balance}
-header>p{font-size:18px;line-height:1.5;color:#5d5f5f;margin-top:24px;max-width:700px}header .kicker{font-size:15px;color:#ab4700;margin:0 0 20px}
+header>p{font-size:18px;line-height:1.5;color:#5d5f5f;margin-top:24px;max-width:700px}header>p.notice{font-size:15px;color:#1a1c1c;border-left:3px solid #c45600;padding:4px 0 4px 16px}header .kicker{font-size:15px;color:#ab4700;margin:0 0 20px}
 dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:48px 0 0}dt{font-size:14px;color:#5d5f5f}dd{margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.4}
 .film{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:64px;gap:48px}
 .film header{padding:0}.film dl{grid-template-columns:1fr 1fr}
@@ -39,8 +70,15 @@ figcaption{font-size:15px;line-height:1.5;color:#5d5f5f;margin-top:12px}
 .cover{display:block;width:100%;height:auto;max-height:800px;object-fit:contain;background:#f4f3ee}
 .text{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px}
 h2{font-family:Merriweather,serif;font-size:30px;line-height:1.2;margin:0 0 16px}.text p{font-size:18px;line-height:1.55;color:#454747}
+.jump{border-top:1px solid #c6c6c6;border-bottom:1px solid #c6c6c6;padding:8px 64px}.jump a{min-height:44px;display:inline-flex;align-items:center}
+.part{padding:64px 64px 0;scroll-margin-top:80px}.part:last-of-type{padding-bottom:64px}
+h2 span{color:#ab4700;margin-right:8px}h3{font-size:18px;font-weight:600;line-height:1.4;margin:0 0 12px}
+.note{font-size:16px;color:#5d5f5f;margin:-4px 0 0}.group{margin-top:40px}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;align-items:start;margin-top:32px}
+.grid{display:grid;gap:28px 16px;align-items:start}.grid img{width:100%;height:auto;display:block;background:#f4f3ee}
+.cols-1{grid-template-columns:minmax(0,900px)}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;align-items:start;padding:0 64px 64px}.gallery img{width:100%;height:auto;display:block}
 nav{border-top:1px solid #c6c6c6;padding:32px 64px;display:flex;flex-wrap:wrap;gap:12px 32px}nav a{color:#ab4700;font-size:16px;text-underline-offset:4px}
 @media(max-width:1000px){.film{grid-template-columns:1fr;padding:48px 24px 0;gap:32px}.film figure{max-width:620px;margin:auto}}
-@media(max-width:809px){header{padding:48px 24px 32px}h1{font-size:34px}header>p{font-size:16px}dl{grid-template-columns:1fr 1fr}.text{grid-template-columns:1fr;gap:32px;padding:40px 24px}.text p{font-size:16px}.gallery{grid-template-columns:1fr;padding:0 24px 40px}nav{padding:24px}}
+@media(max-width:809px){header{padding:48px 24px 32px}h1{font-size:34px}header>p{font-size:16px}dl{grid-template-columns:1fr 1fr}.text{grid-template-columns:1fr;gap:32px;padding:40px 24px}.text p{font-size:16px}.gallery{grid-template-columns:1fr;padding:0 24px 40px}nav{padding:24px}.jump{padding:8px 24px}.part{padding:40px 24px 0}.part:last-of-type{padding-bottom:40px}.films{grid-template-columns:1fr}.cols-3,.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>

@@ -1,4 +1,6 @@
 import type { ShowcaseItem } from '../case-study-types';
+import { bigcFilms, bigcSections } from './showcase-bigc';
+import { jdSections } from './showcase-jd';
 import exness from '@src/assets/portfolio/showcase/exness.webp';
 import exnessPoster from '@src/assets/portfolio/showcase/exness-poster.webp';
 import exnessStoryboard from '@src/assets/portfolio/showcase/exness-storyboard.webp';
@@ -7,24 +9,8 @@ import exnessPartner from '@src/assets/portfolio/showcase/exness-partner.webp';
 import exnessWebinar from '@src/assets/portfolio/showcase/exness-webinar.webp';
 import exnessBlog from '@src/assets/portfolio/showcase/exness-blog.webp';
 import bigcOnlinePoster from '@src/assets/portfolio/showcase/bigc-online-poster.webp';
-import bigcBrand from '@src/assets/portfolio/showcase/bigc-brand.webp';
-import bigcApp from '@src/assets/portfolio/showcase/bigc-app.webp';
-import bigc99 from '@src/assets/portfolio/showcase/bigc-99.webp';
-import bigcThursday from '@src/assets/portfolio/showcase/bigc-thursday.webp';
-import bigc88 from '@src/assets/portfolio/showcase/bigc-88.webp';
-import bigcOneFree from '@src/assets/portfolio/showcase/bigc-onefree.webp';
-import bigcTikTok from '@src/assets/portfolio/showcase/bigc-tiktok.webp';
-import bigcStore from '@src/assets/portfolio/showcase/bigc-store.webp';
-import bigcCubic from '@src/assets/portfolio/showcase/bigc-cubic.webp';
 import jdcentral from '@src/assets/portfolio/showcase/jdcentral.webp';
 import jdcentralCover from '@src/assets/portfolio/showcase/jdcentral-cover.webp';
-import jdcentralBanner from '@src/assets/portfolio/showcase/jdcentral-banner.webp';
-import jdcentralWatch from '@src/assets/portfolio/showcase/jdcentral-watch.webp';
-import jdcentralPayday from '@src/assets/portfolio/showcase/jdcentral-payday.webp';
-import jdcentralAircon from '@src/assets/portfolio/showcase/jdcentral-aircon.webp';
-import jdcentralTefal from '@src/assets/portfolio/showcase/jdcentral-tefal.webp';
-import jdcentralNestle from '@src/assets/portfolio/showcase/jdcentral-nestle.webp';
-import jdcentralLaundry from '@src/assets/portfolio/showcase/jdcentral-laundry.webp';
 import yellowthing from '@src/assets/portfolio/showcase/yellowthing.webp';
 import mark from '@src/assets/portfolio/showcase/yellowthing-mark.webp';
 import pattern from '@src/assets/portfolio/showcase/yellowthing-pattern.webp';
@@ -85,17 +71,9 @@ export const creativeWork: ShowcaseItem[] = [
     },
     brief: 'As Senior Digital Designer at Big C Digital I worked across the group’s brands — Big C, Big C Mini, foodplace and Call Chat Shop — on corporate identity, seasonal campaigns and online-to-offline touchpoints.',
     approach: 'The identity pairs Big C’s green and red with Noto Sans Thai for readable Thai and English. Seasonal campaigns carry one offer from app sliders and Facebook posts to LINE broadcasts and in-store standees, while my motion graphics and presentations brought the same palette to screen.',
-    gallery: [
-      { src: bigcBrand, alt: 'Big C corporate identity board with the green and red logo, PANTONE 375C swatch and foodplace, mini and Prompt typeface lockups', caption: 'Corporate identity' },
-      { src: bigcApp, alt: 'Two phone mockups showing Big C app promotion banners on a dark background', caption: 'Big C app campaign visuals' },
-      { src: bigc99, alt: 'Green Big C Mini 9.9 Shopping Day LINE broadcast with ฿49 coupon', caption: 'Big C Mini 9.9 Shopping Day' },
-      { src: bigcThursday, alt: 'Big C Mini Thursday WOW Facebook artwork with fresh food and ฿20 coupon', caption: 'Big C Mini FreshFood & Thursday WOW' },
-      { src: bigc88, alt: 'Green Big C Hyper 8.8 campaign banner with DDAY70 coupons', caption: 'Big C Hyper 8.8' },
-      { src: bigcOneFree, alt: 'Red and green Big C Call Chat Shop LINE broadcast offering one free item', caption: 'Call Chat Shop LINE broadcast' },
-      { src: bigcTikTok, alt: 'Pink Big C TikTok Live poster with singer Pimrypie', caption: 'Big C × Pimrypie TikTok Live' },
-      { src: bigcStore, alt: 'Big C Mini Call Chat Shop standee photographed beside products in a store', caption: 'In-store standee' },
-      { src: bigcCubic, alt: 'Two printed cubic display mockups for Big C Call Chat Shop on a pale background', caption: 'Foodplace counter display' },
-    ],
+    gallery: [],
+    films: bigcFilms,
+    sections: bigcSections,
   },
   {
     kind: 'showcase',
@@ -114,15 +92,8 @@ export const creativeWork: ShowcaseItem[] = [
     coverImage: jdcentralCover,
     brief: 'JD Central ran a major 9.9 sale across electronics, home appliances and FMCG. I produced the campaign key visual and rolled it out across digital formats and category-level promotions.',
     approach: 'The 9.9 Wow Deals artwork uses a celebratory red-and-yellow palette around up to 90% off. I adapted it to Facebook, LINE, shop-in-shop and capsule placements, then made separate sale posters for electronics, appliances and FMCG brands such as Apple, Samsung, Tefal and Nestlé.',
-    gallery: [
-      { src: jdcentralBanner, alt: 'Electronics 9.9 Wow Deals horizontal banner with laptops, smartwatch and game console on a pink and yellow checkered floor', caption: '9.9 Wow Deals display banner' },
-      { src: jdcentralWatch, alt: 'Apple Watch 6.6 Super Joy campaign card with a ring of watches and a 1,250 baht price', caption: 'Apple Watch 6.6 Super Joy' },
-      { src: jdcentralPayday, alt: 'Blue Electronics Payday banner with a gaming monitor and up to 70% off', caption: 'Electronics Payday' },
-      { src: jdcentralAircon, alt: 'Purple Air Conditioner Mega Sale banner with air conditioners and up to 50% off', caption: 'Air Conditioner Mega Sale' },
-      { src: jdcentralTefal, alt: 'Light pink Tefal sale poster with cookware and up to 70% off', caption: 'Tefal' },
-      { src: jdcentralNestle, alt: 'Dark blue Nestlé home delivery banner with coffee, milk and Milo products', caption: 'Nestlé home delivery' },
-      { src: jdcentralLaundry, alt: 'Turquoise laundry rainy-season banner with Dettol, Downy and Comfort bottles', caption: 'Laundry rainy season' },
-    ],
+    gallery: [],
+    sections: jdSections,
   },
   {
     kind: 'showcase',

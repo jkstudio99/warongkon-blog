@@ -73,8 +73,27 @@ export interface CaseStudyItem {
   related: string[];
 }
 
+export interface ShowcaseFilmItem {
+  title: string;
+  src: string;
+  seconds: number;
+  description: string;
+  poster: ImageMetadata;
+}
+
+export interface ShowcaseSection {
+  id: string;
+  title: string;
+  note?: string;
+  groups: { title?: string; columns: 1 | 2 | 3 | 4; images: CaseImage[] }[];
+}
+
 export interface ShowcaseItem {
   kind: 'showcase';
+  /** 'concept' marks screens made for this portfolio, listed apart from delivered work. */
+  group?: 'concept';
+  /** Disclosure shown under the project header. */
+  notice?: string;
   slug: string;
   title: string;
   summary: string;
@@ -91,6 +110,10 @@ export interface ShowcaseItem {
   brief: string;
   approach: string;
   gallery: CaseImage[];
+  /** Shown first on the project page, ahead of the brief. */
+  films?: ShowcaseFilmItem[];
+  /** Grouped artwork, in the order of the source portfolio. */
+  sections?: ShowcaseSection[];
   motion?: {
     src: string;
     seconds: number;

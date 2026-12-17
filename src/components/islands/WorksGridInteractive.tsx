@@ -25,6 +25,7 @@ export interface WorksGridCardItem {
 interface WorksGridInteractiveProps {
   caseStudies: WorksGridCardItem[];
   showcaseItems: WorksGridCardItem[];
+  conceptItems: WorksGridCardItem[];
 }
 
 function DiagonalArrowIcon() {
@@ -216,6 +217,7 @@ function WorkGroup({ heading, items, className = "", lead = false }: { heading: 
 export default function WorksGridInteractive({
   caseStudies,
   showcaseItems,
+  conceptItems,
 }: WorksGridInteractiveProps) {
   const [category, setCategory] = useState(ALL);
   const everything = [...caseStudies, ...showcaseItems];
@@ -252,7 +254,7 @@ export default function WorksGridInteractive({
             </p>
             {isAll ? (
               <>
-                <WorkGroup heading="Featured projects" items={featured} lead />
+                <WorkGroup heading="Featured projects" items={featured} />
                 <WorkGroup heading="More case studies" items={more} className="mt-[96px] max-md:mt-[64px]" />
               </>
             ) : (
@@ -280,6 +282,30 @@ export default function WorksGridInteractive({
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-12 max-lg:gap-x-5 max-md:grid-cols-1 max-md:gap-y-9">
               {showcaseItems.map((item) => (
+                <CreativeCard key={item.slug} item={item} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>}
+
+      {isAll && <section id="concepts" aria-labelledby="concepts-heading" lang="en" className="w-full scroll-mt-16 bg-[#faf9f5]">
+        <div className="mx-auto max-w-[1440px] border-x border-t border-[#c6c6c6] px-[32px] py-[64px] max-md:px-[16px] max-md:py-[48px]">
+          <div className="mx-auto flex max-w-[1200px] flex-col gap-[32px] max-md:gap-[24px]">
+            <header className="flex flex-col gap-[12px]">
+              <h2
+                id="concepts-heading"
+                className="font-serif text-[48px] font-medium leading-[1.2] tracking-[-0.04em] text-[#1a1c1c] max-lg:text-[38px] max-md:text-[32px]"
+              >
+                Concept rebuilds
+              </h2>
+              <p className="max-w-[720px] text-[17px] leading-normal text-[#454747] max-md:text-[15px]">
+                For work I cannot publish. Brands, screens and data here are new and fictional.
+              </p>
+            </header>
+
+            <div className="grid grid-cols-3 gap-x-6 gap-y-12 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-y-9">
+              {conceptItems.map((item) => (
                 <CreativeCard key={item.slug} item={item} />
               ))}
             </div>

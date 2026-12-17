@@ -4,13 +4,15 @@ import { agenticDelivery, designSystem } from './cases/ai-systems';
 import { dashDiet, gofit, umind } from './cases/health';
 import { desketTicketwise, dropstock } from './cases/platforms';
 
+import { conceptWork } from './cases/concepts';
 import { creativeWork } from './cases/creative';
 
 export type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types';
 
-/** Software, AI and product work first. The first four also appear on the home page. */
+/** The two live Lunio stores sit together, then software, AI and product work. */
 export const CASE_STUDIES: CaseStudyItem[] = [
   lunioTaiwan,
+  lunioLife,
   agenticDelivery,
   designSystem,
   gofit,
@@ -18,14 +20,15 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   umind,
   dropstock,
   desketTicketwise,
-  lunioLife,
 ];
 
 export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = creativeWork;
 
-export const HOME_SELECTED_WORKS: CaseStudyItem[] = CASE_STUDIES.slice(0, 4);
+export const CONCEPT_REBUILDS: ShowcaseItem[] = conceptWork;
 
-export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE];
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, agenticDelivery, designSystem, gofit];
+
+export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE, ...CONCEPT_REBUILDS];
 
 export function getWorkBySlug(slug: string): WorkEntry | undefined {
   return ALL_WORKS.find((item) => item.slug === slug);

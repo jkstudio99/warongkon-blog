@@ -504,7 +504,7 @@ export const ABOUT_DATA = {
         },
         {
           label: 'Localized Engagement & Motion',
-          text: 'Created high-impact graphics and motion content tailored to Thai consumer behavior, significantly boosting engagement and conversion rates on regional social media platforms.',
+          text: 'Created high-impact graphics and motion content tailored to Thai consumer behavior for regional social media platforms.',
         },
         {
           label: 'Regional Brand Adaptation',

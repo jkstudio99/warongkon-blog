@@ -4,7 +4,8 @@ import BaseLayout from "@src/layouts/BaseLayout.astro";
 import ContactSection from "@src/components/portfolio/ContactSection.astro";
 import WaveGradientHero from "@src/components/islands/WaveGradientHero";
 import WorksGridInteractive, { type WorksGridCardItem } from "@src/components/islands/WorksGridInteractive";
-import { ALL_WORKS, CASE_STUDIES, MULTIDISCIPLINARY_SHOWCASE } from "@src/data/works";
+import { ALL_WORKS, CASE_STUDIES, CONCEPT_REBUILDS, MULTIDISCIPLINARY_SHOWCASE } from "@src/data/works";
+import type { ShowcaseItem } from "@src/data/case-study-types";
 import waveFallbackImg from "@src/assets/portfolio/noxsEIoC9E7QRrQcSBwa0gHRVU.png";
 
 const title = "Selected Works & Case Studies | Warongkon Fukthongyoo";
@@ -14,7 +15,26 @@ const description =
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/works/`;
 
-const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
+const toCard = async (item: ShowcaseItem): Promise<WorksGridCardItem> => {
+  const widths = [640, 960, 1280].filter((width) => width < item.thumbnail.width).concat(Math.min(item.thumbnail.width, 1280));
+  const thumbs = await Promise.all(widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 90 })));
+  return {
+    slug: item.slug,
+    title: item.title,
+    summary: item.summary,
+    thumbnailSrc: thumbs[thumbs.length - 1].src,
+    thumbnailSrcSet: thumbs.map((image, i) => `${image.src} ${widths[i]}w`).join(", "),
+    thumbnailAlt: item.thumbnailAlt,
+    role: item.role,
+    year: item.year,
+    tags: item.tags,
+    categories: item.categories,
+    featured: false,
+    ctaLabel: "View Project",
+    showcase: { category: item.category, motion: item.motion },
+  };};
+
+const [waveFallbackOpt, resolvedStudies, resolvedShowcase, resolvedConcepts] = await Promise.all([
   getImage({ src: waveFallbackImg, format: "webp", width: 1440, quality: 92 }),
   Promise.all(
     CASE_STUDIES.map(async (study): Promise<WorksGridCardItem> => {
@@ -38,27 +58,8 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
       };
     })
   ),
-  Promise.all(
-    MULTIDISCIPLINARY_SHOWCASE.map(async (item): Promise<WorksGridCardItem> => {
-      const widths = [640, 960, 1280].filter((width) => width < item.thumbnail.width).concat(Math.min(item.thumbnail.width, 1280));
-      const thumbs = await Promise.all(widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 90 })));
-      return {
-        slug: item.slug,
-        title: item.title,
-        summary: item.summary,
-        thumbnailSrc: thumbs[thumbs.length - 1].src,
-        thumbnailSrcSet: thumbs.map((image, i) => `${image.src} ${widths[i]}w`).join(", "),
-        thumbnailAlt: item.thumbnailAlt,
-        role: item.role,
-        year: item.year,
-        tags: item.tags,
-        categories: item.categories,
-        featured: false,
-        ctaLabel: "View Project",
-        showcase: { category: item.category, motion: item.motion },
-      };
-    })
-  ),
+  Promise.all(MULTIDISCIPLINARY_SHOWCASE.map(toCard)),
+  Promise.all(CONCEPT_REBUILDS.map(toCard)),
 ]);
 
 const collectionSchema = {
@@ -103,6 +104,7 @@ const breadcrumbSchema = {
       client:visible
       caseStudies={resolvedStudies}
       showcaseItems={resolvedShowcase}
+      conceptItems={resolvedConcepts}
     />
     <ContactSection />
   </div>

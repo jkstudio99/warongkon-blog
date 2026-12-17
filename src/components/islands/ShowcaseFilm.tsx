@@ -9,6 +9,8 @@ interface Props {
   descriptionId: string;
 }
 
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
 export default function ShowcaseFilm({ title, film, poster, descriptionId }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   // Keep native playback available before hydration and without JavaScript.
@@ -48,7 +50,7 @@ export default function ShowcaseFilm({ title, film, poster, descriptionId }: Pro
       >
         <span className="flex min-h-[44px] items-center justify-between px-4 text-[14px]">
           <span className="flex items-center gap-2"><Play size={14} fill="currentColor" aria-hidden="true" />Play film</span>
-          <span className="font-mono">0:{film.seconds}</span>
+          <span className="font-mono">{clock(film.seconds)}</span>
         </span>
       </button>
       {!showPoster && <div aria-hidden="true" className="h-[44px] bg-ink text-center text-sm leading-[44px]">Silent film · {film.seconds}s</div>}
