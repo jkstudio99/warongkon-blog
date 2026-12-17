@@ -4,8 +4,11 @@ import growth from '@src/assets/portfolio/cases/loop-growth.png';
 import evidence from '@src/assets/portfolio/cases/loop-evidence.png';
 import code from '@src/assets/portfolio/cases/loop-code.png';
 import after from '@src/assets/portfolio/cases/loop-after.png';
-import tabs from '@src/assets/portfolio/cases/loop-tabs.png';
+import copy from '@src/assets/portfolio/cases/loop-copy.png';
+import reviews from '@src/assets/portfolio/cases/loop-reviews.png';
 import note from '@src/assets/portfolio/cases/loop-note.png';
+import match from '@src/assets/portfolio/cases/loop-match.png';
+import track from '@src/assets/portfolio/cases/loop-track.png';
 import coverLoop from '@src/assets/portfolio/covers/loop.webp';
 
 export const loop: CaseStudyItem = {
@@ -89,10 +92,15 @@ export const loop: CaseStudyItem = {
       { type: 'images', items: [{ src: code, alt: 'Requirement FR-01, show opening times on each branch card, connected to a flow box, a screen, a pass condition and a tracking event', caption: 'A sample requirement. The idea comes from requirement-to-test tracing, which I used in my master’s thesis in web engineering.' }] },
       { type: 'h3', text: 'The part that lives in Figma' },
       { type: 'p', text: 'Steps 4 and 7 depend on small details that are easy to skip while designing. I built a Figma plugin for those, now at version 1.2. It has four tabs, and each answers one question next to the layer I am working on.' },
-      { type: 'images', items: [{ src: tabs, alt: 'Four panels. Reviews ranks returns, delivery time and size from six sample comments. Copy suggests Book a visit instead of Submit. Match shows a primary button at least 44px tall. Track separates booking_submit from booking_confirmed.', caption: 'Reviews ranks what the page must answer first. Copy checks that a button says what will happen. Match picks the component. Track keeps “tapped submit” apart from “booking confirmed”.' }] },
-      { type: 'images', items: [{ src: note, alt: 'A sample product page for a backpack on a phone, with an orange note beside it listing returns, delivery time and size as the three topics to answer first', caption: 'Reviews can leave its answer as a note beside the frame. Redrawn with sample data.' }] },
+      { type: 'images', cols: 2, items: [
+        { src: reviews, alt: 'The Reviews tab ranking three topics from six sample comments, with a suggested answer and place for each', caption: 'Reviews takes one comment per line, with names and contact details removed first. The result can go beside the frame or into the brief.' },
+        { src: copy, alt: 'The Copy tab suggesting alternative button text for the selected layer', caption: 'Copy reads the intent first. Buying, booking a branch and submitting a form get different suggestions, and each suggestion explains itself. It can be edited before it is applied.' },
+        { src: match, alt: 'The Match tab showing a recommended button variant with its tokens, icon, minimum height and a prompt for Figma Make', caption: 'Match suggests a variant from the role of the button, with its tokens, icon and 44px minimum height. It also writes a prompt to paste into Figma Make.' },
+        { src: track, alt: 'The Track tab showing an event name and a small payload ready to copy', caption: 'Track drafts an event with three fields: the event name, the page path and the interface language.' },
+      ] },
+      { type: 'images', items: [{ src: note, alt: 'A mobile product page frame in Figma with an orange note beside it listing three topics the page should answer', caption: 'Reviews can leave its answer as a note beside the frame. This is a recreation with sample data.' }] },
       { type: 'p', text: 'The plugin uses rules instead of a language model and has no network access. Design files can hold unreleased work, and I wanted the same input to give the same answer every time.' },
-      { type: 'note', text: 'The plugin panels on this page are redrawn with sample data. They show what each tab answers, not the plugin’s own screens.' },
+      { type: 'note', text: 'Store names have been removed from the plugin screens. Its interface is in Thai, and the suggested button copy is in Traditional Chinese for storefronts in Taiwan.' },
     ]),
     section('validate', [
       { type: 'h3', text: 'Test the idea before building it' },
@@ -126,7 +134,7 @@ export const loop: CaseStudyItem = {
       { type: 'p', text: 'The same sheet keeps the plan next to what really happened. Each task has a planned and an actual start and finish, so a late step shows up as days late instead of a feeling.' },
       { type: 'h3', text: 'What I have built' },
       { type: 'list', items: [
-        'The plan, workflow and research guide',
+        'The plan, workflow and research guide, in Thai, English and Traditional Chinese',
         'A one-page brief that can be shared as a link',
         'A UX sheet that holds the requirements, flows, pass conditions, events, post-test questions, a persona template, an A/B test calculator and the plan against actual dates',
         'A growth map that groups possible causes and ranks them by impact, confidence and effort',
