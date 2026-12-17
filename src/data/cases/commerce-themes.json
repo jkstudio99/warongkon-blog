@@ -1,0 +1,37 @@
+[
+  {
+    "short": "Lunio",
+    "primary": "#1C46B4",
+    "onPrimary": "#FFFFFF",
+    "surface": "#F5F7FD",
+    "ink": "#1A1829"
+  },
+  {
+    "short": "Helix",
+    "primary": "#7347AE",
+    "onPrimary": "#FFFFFF",
+    "surface": "#F8F5FC",
+    "ink": "#1E172B"
+  },
+  {
+    "short": "Sunset",
+    "primary": "#F28131",
+    "onPrimary": "#1C1526",
+    "surface": "#FEF7F2",
+    "ink": "#241810"
+  },
+  {
+    "short": "Bedding",
+    "primary": "#1C46B4",
+    "onPrimary": "#FFFFFF",
+    "surface": "#F5F7FD",
+    "ink": "#1A1829"
+  },
+  {
+    "short": "Life",
+    "primary": "#2D274A",
+    "onPrimary": "#FFFFFF",
+    "surface": "#CCD5F8",
+    "ink": "#141414"
+  }
+]

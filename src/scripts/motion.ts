@@ -1,20 +1,21 @@
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
 const stripeThemes = [
-  { bg: "#dae2ff", color: "#00419f", label1: "E-Commerce / Sleep Platform", label2: "Lunio Taiwan" },
-  { bg: "#ffdf92", color: "#594400", label1: "Home SPA / E-Commerce", label2: "Lunio Life Taiwan" },
-  { bg: "#b8ffb5", color: "#00530d", label1: "Health Tech / Mobile App", label2: "Gofit" },
-  { bg: "#e1e0ff", color: "#3031b6", label1: "Full-Stack Web App", label2: "DropStock" },
+  { bg: "#dae2ff", color: "#00419f" },
+  { bg: "#ffdf92", color: "#594400" },
+  { bg: "#b8ffb5", color: "#00530d" },
+  { bg: "#e1e0ff", color: "#3031b6" },
 ];
 
-function applyStripeTheme(index: number) {
+function applyStripeTheme(slot: HTMLElement) {
+  const index = Number(slot.dataset.workIndex);
   const theme = stripeThemes[index] || stripeThemes[0];
   document.querySelectorAll<HTMLElement>("[data-works-stripe]").forEach((el, stripeIndex) => {
     el.style.backgroundColor = theme.bg;
     el.style.color = theme.color;
-    const text = stripeIndex === 0 ? theme.label1 : theme.label2;
+    const text = stripeIndex === 0 ? slot.dataset.category : slot.dataset.title;
     el.querySelectorAll<HTMLElement>("[data-stripe-text]").forEach((span) => {
-      span.textContent = text;
+      span.textContent = text ?? '';
     });
   });
 }
@@ -42,7 +43,7 @@ function observeReveals() {
 function observeWorkStripes() {
   const slots = Array.from(document.querySelectorAll<HTMLElement>("[data-work-slot]"));
   if (!slots.length || !("IntersectionObserver" in window)) {
-    if (slots.length) applyStripeTheme(0);
+    if (slots.length) applyStripeTheme(slots[0]);
     return;
   }
 
@@ -50,7 +51,7 @@ function observeWorkStripes() {
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        applyStripeTheme(Number((entry.target as HTMLElement).dataset.workIndex || 0));
+        applyStripeTheme(entry.target as HTMLElement);
       }
     },
     { rootMargin: "-45% 0px -45% 0px" }

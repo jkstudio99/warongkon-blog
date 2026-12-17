@@ -13,6 +13,8 @@
     }
   ],
   "redirects": [
+    { "source": "/work", "destination": "/works/", "permanent": true },
+    { "source": "/work/", "destination": "/works/", "permanent": true },
     {
       "source": "/blog",
       "destination": "/posts/",

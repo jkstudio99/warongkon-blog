@@ -2,7 +2,7 @@ import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
 import agentCover from '@src/assets/portfolio/cases/agent-cover.jpg';
 import shelf from '@src/assets/portfolio/cases/prompt-shelf.jpg';
-import dsCover from '@src/assets/portfolio/cases/ds-cover.jpg';
+import dsCover from '@src/assets/portfolio/cases/ds-themes.png';
 import dsComponents from '@src/assets/portfolio/cases/ds-components.jpg';
 import dsPrice from '@src/assets/portfolio/cases/ds-price.jpg';
 import dsCommerce from '@src/assets/portfolio/cases/ds-commerce.jpg';
@@ -155,10 +155,10 @@ export const agenticDelivery: CaseStudyItem = {
 export const designSystem: CaseStudyItem = {
   kind: 'case-study',
   slug: 'lunio-design-system',
-  shortTitle: 'Design System',
-  title: 'Lunio design system: one set of tokens for five brand themes',
+  shortTitle: 'Lunio Design System',
+  title: 'Lunio Design System for five storefront themes',
   summary:
-    'A token-based design system with public documentation, connecting Figma variables to shadcn/ui components for a Taiwan e-commerce family.',
+    'I built a shared UI library for five storefront themes. A single checkout button shows why each background needs its own text colour.',
   category: 'Design System',
   categories: ['Design System', 'E-commerce', 'Software Product'],
   featured: true,
@@ -172,20 +172,22 @@ export const designSystem: CaseStudyItem = {
   liveLabel: 'Open the documentation',
   cardBg: '#faf9f5',
   thumbnail: dsCover,
-  thumbnailAlt: 'Lunio design system documentation pages',
+  thumbnailAlt: 'Five storefront themes in the Lunio component library',
   coverImage: dsCover,
-  coverAlt: 'Price block and button documentation from the Lunio design system',
+  coverAlt: 'Five themed checkout buttons with a shared shape and contrasting labels',
   sections: [
     section('overview', [
-      { type: 'p', text: 'Several brands share one store: Lunio, Nooz Helix, Nooz Sunset, Lunio Bedding and Lunio Life. They need different colours but the same behaviour. This system gives them one set of components and lets the theme change.' },
-      { type: 'stats', source: 'Public documentation and changelog, v1.5.0', items: [
+      { type: 'p', text: 'I wanted a designer to be able to change the brand of a checkout screen without redrawing a button or asking a developer to make a copy. The tricky part was the orange theme. Keeping the white label from the blue button dropped text contrast from 8.13:1 to 2.64:1.' },
+      { type: 'theme-demo' },
+      { type: 'p', text: 'I paired the orange background with dark text. The new pair measures 6.72:1, above the 4.5:1 minimum for normal text. This checks one solid colour pair in its resting state. Focus rings, hover colours and disabled controls need their own review.' },
+      { type: 'stats', source: 'Design system v1.5.0, checkout snapshot dated 20 October 2026 and web tokens', items: [
         { value: '147', label: 'Figma variables in 7 collections' },
         { value: '5', label: 'brand themes in code' },
         { value: '12', label: 'typography roles' },
       ] },
     ]),
     section('discover', [
-      { type: 'p', text: 'The starting point was the live store, not a research study. The system covers the patterns a shopper meets most: price, promotion, product card, size selector, reassurance row and sticky buying bar.' },
+      { type: 'p', text: 'I used the storefront to decide which patterns deserved a shared component. A price appears on a product card, on the detail page and again in a sticky purchase bar. When space gets tight, those three places still need to agree on what the shopper pays.' },
       { type: 'list', items: [
         'Prices need one format, so a discount can be compared at a glance.',
         'Each brand needs its own colour without its own copy of every component.',
@@ -193,7 +195,7 @@ export const designSystem: CaseStudyItem = {
       ] },
     ]),
     section('define', [
-      { type: 'callout', label: 'Problem', text: 'How might five brands look different while a designer and a developer still talk about one component?' },
+      { type: 'callout', label: 'Problem', text: 'Which decisions belong to a brand, which belong to a component, and which must come from the store?' },
     ]),
     section('ideate', [
       { type: 'h3', text: 'From decision to code' },
@@ -203,28 +205,33 @@ export const designSystem: CaseStudyItem = {
         { title: 'Docs + UI', text: 'shadcn/ui base and commerce patterns' },
         { title: 'Store', text: 'Product data from the commerce API' },
       ] },
-      { type: 'p', text: 'Components use semantic names such as action, surface and sale. A brand theme changes the values behind those names, so no component is copied per brand.' },
+      { type: 'p', text: 'I mapped action/primary in Figma to --primary in CSS and action/on-primary to --primary-foreground. The button consumes both values. The theme sits on the document root so a confirmation dialog rendered outside the page container inherits the same colours.' },
     ]),
     section('design', [
       { type: 'h3', text: 'Core components' },
-      { type: 'p', text: 'The documentation shows 22 shadcn/ui and Radix components with states and copy-ready code.' },
+      { type: 'p', text: 'I kept the shared controls separate from the shopping patterns. When a button needs a loading state, I can review it once in the library and then check how each checkout screen uses it.' },
       { type: 'images', items: [{ src: dsComponents, alt: 'Button variants with default, disabled and loading states', caption: 'Button variants, states and source code together.' }] },
       { type: 'h3', text: 'Commerce patterns' },
-      { type: 'p', text: 'Nineteen commerce components handle the parts a generic library does not: Taiwan bed sizes, instalments, promotion banners and reassurance.' },
+      { type: 'p', text: 'The documentation covers 19 commerce patterns. For PriceBlock, the store supplies the amounts. The component shows savings only when the original price exceeds the sale price and the display mode allows a discount. A regular price should never acquire a discount badge by accident.' },
       { type: 'images', cols: 2, items: [
         { src: dsPrice, alt: 'Price block with sale price, discount and instalments', caption: 'PriceBlock: one format for every price.' },
         { src: dsCommerce, alt: 'Promotion banner and mega menu documentation', caption: 'Promotion banner and brand menu.' },
       ] },
-      { type: 'h3', text: 'Typography' },
+      { type: 'h3', text: 'Type for a narrow checkout' },
+      { type: 'p', text: 'I separated the main price from the card price. The main amount uses 26px type on a 32px line on mobile and 32px on a 38px line on desktop. The compact price uses 20px and 24px respectively. I check both next to Traditional Chinese labels and long amounts.' },
       { type: 'images', cols: 2, items: [
         { src: dsType, alt: 'Interactive typography playground', caption: 'Type roles can be tried at mobile and desktop size.' },
         { src: dsTypeTable, alt: 'Typography table with mobile and desktop values', caption: 'Twelve roles, including two made for prices.' },
       ] },
     ]),
     section('validate', [
-      { type: 'p', text: 'Token values are checked by script before a build. Component states are reviewed in the documentation, and the changelog records what changed in each version.' },
+      { type: 'p', text: 'The checkout review surfaced a mismatch. The Figma snapshot held four brand modes, while the web library also supported Lunio Life. I kept the fifth theme in code and documented the difference so it would stay in the test plan.' },
       { type: 'images', items: [{ src: dsChangelog, alt: 'Design system changelog', caption: 'The changelog separates finished code from Figma work not yet built in React.' }] },
-      { type: 'note', text: 'Full parity between Figma and React is not claimed. The documentation lists the gaps.' },
+      { type: 'table', caption: 'What I counted at the v1.5 handoff', head: ['Layer', 'Included', 'Kept separate'], rows: [
+        ['Variables', '147 variables across seven collections', '99 cart prototype values and three legacy menu variables'],
+        ['Checkout', '20 design families, including 11 sets with 40 variants', '22 shared UI source files and 18 commerce files in code'],
+        ['Typography', '12 roles at two viewport sizes', 'Six additional menu styles'],
+      ] },
     ]),
     section('deliver', [
       { type: 'p', text: 'The documentation is a Next.js site. Developers can read DESIGN.md, copy a component or start from the token file.' },
@@ -232,8 +239,9 @@ export const designSystem: CaseStudyItem = {
       { type: 'p', text: 'The documentation uses sample product content. Final product data comes from the store.' },
     ]),
     section('outcome', [
-      { type: 'p', text: 'Version 1.5.0 is public with documentation, tokens, components and a changelog. Adoption across the live stores has not been measured, so no figure is given.' },
-      { type: 'h3', text: 'Proposed success metrics' },
+      { type: 'p', text: 'I published the v1.5 documentation with a map from design roles to CSS, a component inventory and a list of open checkout gaps. This release retained the v1.4.1 token values. Store adoption and the impact on conversion remain unmeasured.' },
+      { type: 'article', href: '/design-tokens-button-contrast/', label: 'Read the colour contrast walkthrough in Thai' },
+      { type: 'h3', text: 'What I would measure next' },
       { type: 'list', items: ['Share of store components that use semantic tokens.', 'Number of one-off styles added per release.', 'Questions raised during handoff.'] },
     ]),
     section('reflection', [

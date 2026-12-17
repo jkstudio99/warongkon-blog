@@ -95,7 +95,7 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                 <div className="animate-marquee flex items-center gap-12 whitespace-nowrap font-serif text-[20px] min-[1200px]:text-[28px] font-medium tracking-[-0.03em]">
                   {Array.from({ length: 10 }).map((_, idx) => (
                     <span key={idx} className="inline-flex items-center gap-12">
-                      <span data-stripe-text>E-Commerce / Sleep Platform</span>
+                      <span data-stripe-text>{items[0].category}</span>
                       <span className="h-2.5 w-2.5 rounded-full bg-current opacity-50" />
                     </span>
                   ))}
@@ -115,7 +115,7 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                 <div className="animate-marquee-reverse flex items-center gap-12 whitespace-nowrap font-serif text-[20px] min-[1200px]:text-[28px] font-medium tracking-[-0.03em]">
                   {Array.from({ length: 10 }).map((_, idx) => (
                     <span key={idx} className="inline-flex items-center gap-12">
-                      <span data-stripe-text>Lunio Taiwan</span>
+                      <span data-stripe-text>{items[0].shortTitle}</span>
                       <span className="h-2.5 w-2.5 rounded-full bg-current opacity-50" />
                     </span>
                   ))}
@@ -131,6 +131,8 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                 key={item.slug}
                 data-work-slot
                 data-work-index={index}
+                data-category={item.category}
+                data-title={item.shortTitle}
                 className="min-[1200px]:sticky min-[1200px]:top-20 min-[1200px]:flex min-[1200px]:min-h-[82vh] min-[1200px]:items-center min-[1200px]:justify-center"
                 style={{ zIndex: index + 1 }}
               >

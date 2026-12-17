@@ -29,6 +29,8 @@ export interface AgentDiagramData {
 }
 
 export type CaseBlock =
+  | { type: 'theme-demo' }
+  | { type: 'article'; href: string; label: string }
   | { type: 'p'; text: string }
   | { type: 'h3'; text: string }
   | { type: 'list'; items: string[]; ordered?: boolean }

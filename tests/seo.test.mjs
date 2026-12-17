@@ -1123,6 +1123,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 
 	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
 		const caseSlugs = [
+			'research-first-cro',
 			'lunio-taiwan-ecommerce',
 			'agentic-design-delivery',
 			'lunio-design-system',
@@ -1210,4 +1211,40 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			}
 		}
 	});
+});
+
+describe('Research and storefront editorial features', () => {
+  test('Both articles link to their case studies and are listed in search and RSS', () => {
+    for (const [slug, project] of [
+      ['ux-research-before-redesign', 'research-first-cro'],
+      ['design-tokens-button-contrast', 'lunio-design-system'],
+    ]) {
+      const html = readDistFile(slug + '/index.html');
+      const study = readDistFile('works/' + project + '/index.html');
+      assert.ok(html.includes('href="/works/' + project + '/"'));
+      assert.ok(study.includes('href="/' + slug + '/"'));
+      for (const file of ['rss.xml', 'search-index.json', 'sitemap.xml']) {
+        assert.ok(readDistFile(file).includes(slug), file + ' should include ' + slug);
+      }
+    }
+  });
+
+  test('Research story excludes internal project and tool names', () => {
+    const blog = readDistFile('ux-research-before-redesign/index.html');
+    const study = readDistFile('works/research-first-cro/index.html');
+    const prose = blog.match(/<div class="prose\s[\s\S]*?<\/div>/)?.[0];
+    const article = study.match(/<article class="case"[\s\S]*?<\/article>/)?.[0];
+    for (const content of [prose, article]) {
+      assert.ok(content && content.length > 1000);
+      assert.doesNotMatch(content, /lunio|loopio|axons?|mirofish|multibrain|nooz|figma\.com|cro-traffic|cro-behavior/i);
+    }
+  });
+
+  test('The featured demo exposes five themes and the corrected orange pair', () => {
+    const html = readDistFile('works/lunio-design-system/index.html');
+    const radios = findTags(html, 'input').filter(({attrs}) => attrs.name === 'store-theme');
+    assert.deepEqual(radios.map(({attrs}) => attrs.value), ['Lunio','Helix','Sunset','Bedding','Life']);
+    assert.ok(html.includes('6.72:1'));
+    assert.ok(html.includes('#1C1526'));
+  });
 });

@@ -1,0 +1,60 @@
+---
+// Public light-theme subset from the v1.5.0 implementation token file.
+import themes from '@src/data/cases/commerce-themes.json';
+
+function luminance(hex: string) {
+  return [0.2126, 0.7152, 0.0722].reduce((total, weight, i) => {
+    const channel = parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) / 255;
+    return total + weight * (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  }, 0);
+}
+function contrast(a: string, b: string) {
+  const x = luminance(a), y = luminance(b);
+  return ((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(2);
+}
+---
+<fieldset class="theme-demo">
+  <legend>Try a storefront theme</legend>
+  <div class="choices">
+    {themes.map(({short, primary}) => (
+      <label style={{'--swatch': primary}}>
+        <input type="radio" name="store-theme" value={short} checked={short === 'Sunset'} />
+        {short}
+      </label>
+    ))}
+  </div>
+  <div class="examples" aria-live="polite" aria-atomic="true">
+    {themes.map(({short, primary, onPrimary, surface, ink}) => (
+      <div class="sample" data-sample={short} style={{'--primary':primary,'--primary-foreground':onPrimary,'--brand-surface':surface,'--brand-ink':ink}}>
+        <div class="specimen">
+          <small>{short} · Button preview</small>
+          <span lang="zh-Hant"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>加入購物車</span>
+        </div>
+        <dl>
+          <div><dt>Background</dt><dd>{primary}</dd></div>
+          <div><dt>Label</dt><dd>{onPrimary}</dd></div>
+          <div><dt>Contrast</dt><dd>{contrast(primary,onPrimary)}:1</dd></div>
+        </dl>
+      </div>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .theme-demo{min-width:0;margin:32px 0;border:1px solid #c6c6c6;padding:clamp(12px,3vw,28px)}
+  legend{padding:0 8px;font-weight:600;font-size:18px}
+  .choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  label{display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:44px;cursor:pointer;border:1px solid #aaa;border-radius:24px;font-size:15px}
+  input{width:18px;height:18px;accent-color:var(--swatch);margin:0}
+  label:has(:checked){border-color:#181818;box-shadow:inset 0 0 0 1px #181818;font-weight:700}
+  label:has(:focus-visible){outline:3px solid #1c46b4;outline-offset:3px}
+  .sample{display:none;align-items:center;background:var(--brand-surface);color:var(--brand-ink);padding:clamp(16px,3vw,40px);gap:28px;grid-template-columns:1fr 1fr;border-radius:16px}
+  .theme-demo:has([value="Lunio"]:checked) [data-sample="Lunio"],
+  .theme-demo:has([value="Helix"]:checked) [data-sample="Helix"],
+  .theme-demo:has([value="Sunset"]:checked) [data-sample="Sunset"],
+  .theme-demo:has([value="Bedding"]:checked) [data-sample="Bedding"],
+  .theme-demo:has([value="Life"]:checked) [data-sample="Life"]{display:grid}
+  small{display:block;margin-bottom:12px;font-size:14px}
+  span{background:var(--primary);color:var(--primary-foreground);font:600 16px/24px MiSansTC,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:8px}
+  dl{margin:0;font-size:15px}dl div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:6px 0}dd{font-family:monospace;margin:0;font-weight:bold}
+  @media(max-width:700px){.sample{grid-template-columns:1fr;gap:16px}label{padding-inline:10px}}
+</style>
