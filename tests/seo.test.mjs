@@ -1022,6 +1022,9 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 	test('V2-1: /works/ and all /works/[slug]/ portfolio pages exist with complete metadata, JSON-LD, and 0 broken internal links', () => {
 		const workRoutes = [
 			'works/index.html',
+			'works/loop-figma-plugin/index.html',
+			'works/work-os/index.html',
+			'works/research-first-cro/index.html',
 			'works/lunio-taiwan-ecommerce/index.html',
 			'works/luniolife-taiwan-ecommerce/index.html',
 			'works/agentic-design-delivery/index.html',
@@ -1123,6 +1126,8 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 
 	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
 		const caseSlugs = [
+			'loop-figma-plugin',
+			'work-os',
 			'research-first-cro',
 			'lunio-taiwan-ecommerce',
 			'agentic-design-delivery',
@@ -1214,10 +1219,17 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 });
 
 describe('Research and storefront editorial features', () => {
-  test('Both articles link to their case studies and are listed in search and RSS', () => {
+  test('Articles link to their case studies and are listed in search and RSS', () => {
     for (const [slug, project] of [
       ['ux-research-before-redesign', 'research-first-cro'],
       ['design-tokens-button-contrast', 'lunio-design-system'],
+      ['choose-prototype-with-evidence', 'research-first-cro'],
+      ['build-small-figma-plugin', 'loop-figma-plugin'],
+      ['check-handoff-message', 'work-os'],
+      ['ux-research-methods-by-stage', 'research-first-cro'],
+      ['figma-chatgpt-feedback', 'loop-figma-plugin'],
+      ['design-system-foundations', 'lunio-design-system'],
+      ['ai-for-ux-six-skills', 'agentic-design-delivery'],
     ]) {
       const html = readDistFile(slug + '/index.html');
       const study = readDistFile('works/' + project + '/index.html');
@@ -1229,14 +1241,17 @@ describe('Research and storefront editorial features', () => {
     }
   });
 
-  test('Research story excludes internal project and tool names', () => {
-    const blog = readDistFile('ux-research-before-redesign/index.html');
-    const study = readDistFile('works/research-first-cro/index.html');
-    const prose = blog.match(/<div class="prose\s[\s\S]*?<\/div>/)?.[0];
-    const article = study.match(/<article class="case"[\s\S]*?<\/article>/)?.[0];
-    for (const content of [prose, article]) {
-      assert.ok(content && content.length > 1000);
-      assert.doesNotMatch(content, /lunio|loopio|axons?|mirofish|multibrain|nooz|figma\.com|cro-traffic|cro-behavior/i);
+  test('Public stories exclude internal project and tool names', () => {
+    const internal = /lunio|loopio|axons?|mirofish|multibrain|nooz|figma\.com|cro-traffic|cro-behavior/i;
+    for (const slug of ['ux-research-before-redesign', 'choose-prototype-with-evidence', 'build-small-figma-plugin', 'check-handoff-message', 'design-system-docs-for-ai', 'checkout-transparency', 'ux-research-methods-by-stage', 'ai-for-ux-six-skills', 'label-ai-in-interfaces']) {
+      const prose = readDistFile(slug + '/index.html').match(/<div class="prose\s[\s\S]*?<\/div>/)?.[0];
+      assert.ok(prose && prose.length > 1000, slug + ' prose is missing');
+      assert.doesNotMatch(prose, internal, slug);
+    }
+    for (const slug of ['research-first-cro', 'loop-figma-plugin', 'work-os']) {
+      const article = readDistFile('works/' + slug + '/index.html').match(/<article class="case"[\s\S]*?<\/article>/)?.[0];
+      assert.ok(article && article.length > 1000, slug + ' article is missing');
+      assert.doesNotMatch(article, internal, slug);
     }
   });
 

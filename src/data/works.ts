@@ -1,5 +1,7 @@
 import type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types';
+import { loopPlugin } from './cases/loop';
 import { researchFirst } from './cases/research-first';
+import { workOs } from './cases/work-os';
 import { lunioLife, lunioTaiwan } from './cases/lunio';
 import { agenticDelivery, designSystem } from './cases/ai-systems';
 import { dashDiet, gofit, umind } from './cases/health';
@@ -12,8 +14,10 @@ export type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types'
 
 /** The first featured case leads the work grid. */
 export const CASE_STUDIES: CaseStudyItem[] = [
-  designSystem,
+  loopPlugin,
+  workOs,
   researchFirst,
+  designSystem,
   lunioTaiwan,
   lunioLife,
   agenticDelivery,

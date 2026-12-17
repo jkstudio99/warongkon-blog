@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import BaseLayout from '@src/layouts/BaseLayout.astro';
 import CaseStudy from '@src/components/portfolio/CaseStudy.astro';
 import ShowcaseProject from '@src/components/portfolio/ShowcaseProject.astro';
@@ -13,6 +14,8 @@ const url = `${origin}/works/${work.slug}/`;
 const title = `${work.title} | Warongkon Fukthongyoo`;
 const description = work.summary;
 const coverAlt = 'coverAlt' in work && work.coverAlt ? work.coverAlt : work.thumbnailAlt;
+// Social apps handle JPEG more reliably than WebP, so share cards get their own export.
+const share = await getImage({ src: work.coverImage, width: 1200, format: 'jpg', quality: 84 });
 const schema = [
   {
     '@type': 'CreativeWork',
@@ -27,7 +30,7 @@ const schema = [
     dateCreated: work.year,
     genre: work.category,
     keywords: [...work.categories, ...work.tags].join(', '),
-    image: new URL(work.coverImage.src, origin).toString(),
+    image: new URL(share.src, origin).toString(),
   },
   { '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
@@ -36,6 +39,6 @@ const schema = [
   ] },
 ];
 ---
-<BaseLayout title={title} description={description} image={work.coverImage.src} imageAlt={coverAlt} noindex={work.kind === 'showcase'} schema={schema}>
+<BaseLayout title={title} description={description} image={share.src} imageAlt={coverAlt} noindex={work.kind === 'showcase'} schema={schema}>
   {work.kind === 'case-study' ? <CaseStudy work={work} /> : <ShowcaseProject work={work} />}
 </BaseLayout>

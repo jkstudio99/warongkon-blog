@@ -1,14 +1,14 @@
 import type { ShowcaseItem } from '../case-study-types';
-import psCover from '@src/assets/portfolio/concepts/ps-cover.webp';
 import psCompose from '@src/assets/portfolio/concepts/ps-compose.webp';
 import psApprove from '@src/assets/portfolio/concepts/ps-approve.webp';
-import twCover from '@src/assets/portfolio/concepts/tw-cover.webp';
 import twHome from '@src/assets/portfolio/concepts/tw-home.webp';
 import twMobile from '@src/assets/portfolio/concepts/tw-mobile.webp';
 import twSystem from '@src/assets/portfolio/concepts/tw-system.webp';
-import vdCover from '@src/assets/portfolio/concepts/vd-cover.webp';
 import vdQueue from '@src/assets/portfolio/concepts/vd-queue.webp';
 import vdScore from '@src/assets/portfolio/concepts/vd-score.webp';
+import coverPromptStudio from '@src/assets/portfolio/covers/prompt-studio.webp';
+import coverCareStore from '@src/assets/portfolio/covers/care-store.webp';
+import coverValuationDesk from '@src/assets/portfolio/covers/valuation-desk.webp';
 
 const notice =
   'This is a concept rebuild. It shows the kind of work I do on projects I cannot publish. The brand, screens, copy and data were made new for this portfolio. No employer or client material is shown.';
@@ -32,9 +32,9 @@ export const conceptWork: ShowcaseItem[] = [
     summary: 'A team tool that turns a short brief into an on-brand image prompt, checks it against brand rules and waits for a second person to approve.',
     role: 'Concept design',
     tags: ['AI workflow', 'Approval flow', 'Brand rules'],
-    thumbnail: psCover,
-    thumbnailAlt: 'Concept prompt studio for a fictional home goods brand: brief form and approval queue',
-    coverImage: psCover,
+    thumbnail: coverPromptStudio,
+    thumbnailAlt: 'Concept prompt studio for a fictional home goods brand, labelled as sample data',
+    coverImage: coverPromptStudio,
     brief: 'AI images drift off brand when each person writes prompts their own way. The tool needs to make the brand rules part of the request, not a document people have to remember.',
     approach: 'The brief asks for product, scene, placement and format. The draft prompt stays editable, each rule check is shown beside it, and a requester cannot approve their own request.',
     gallery: [],
@@ -58,9 +58,9 @@ export const conceptWork: ShowcaseItem[] = [
     summary: 'A small storefront for a fictional refillable body care brand: home page, mobile product and bag flow, and the UI kit behind them.',
     role: 'Concept design',
     tags: ['Storefront', 'Mobile', 'UI kit'],
-    thumbnail: twCover,
-    thumbnailAlt: 'Concept storefront for a fictional body care brand on desktop and mobile',
-    coverImage: twCover,
+    thumbnail: coverCareStore,
+    thumbnailAlt: 'Concept storefront for a fictional body care brand, labelled as sample data',
+    coverImage: coverCareStore,
     brief: 'A young care brand sells a few products in several sizes and as refills. Shoppers need to see the difference quickly, especially on a phone.',
     approach: 'Sizes and refill sit side by side with their prices. The bag shows the free delivery gap and one related product. Colour, type, buttons and fields come from one small kit.',
     gallery: [],
@@ -87,9 +87,9 @@ export const conceptWork: ShowcaseItem[] = [
     role: 'Concept design',
     tags: ['Back office', 'Data tables', 'Review flow'],
     client: 'Concept, fictional studio',
-    thumbnail: vdCover,
-    thumbnailAlt: 'Concept valuation back office with a request table and a scoring screen',
-    coverImage: vdCover,
+    thumbnail: coverValuationDesk,
+    thumbnailAlt: 'Concept valuation back office for a fictional brand, labelled as sample data',
+    coverImage: coverValuationDesk,
     brief: 'Valuing creative work by feel is hard to explain later. The team needs one queue, the same criteria every time and a record of who decided what.',
     approach: 'The table shows status and who acts next. Each score needs a reason, the range updates from the weights, and sending is blocked until the record is complete.',
     gallery: [],

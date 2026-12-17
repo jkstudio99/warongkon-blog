@@ -1,8 +1,6 @@
 import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
-import agentCover from '@src/assets/portfolio/cases/agent-cover.jpg';
 import shelf from '@src/assets/portfolio/cases/prompt-shelf.jpg';
-import dsCover from '@src/assets/portfolio/cases/ds-themes.png';
 import dsComponents from '@src/assets/portfolio/cases/ds-components.jpg';
 import dsPrice from '@src/assets/portfolio/cases/ds-price.jpg';
 import dsCommerce from '@src/assets/portfolio/cases/ds-commerce.jpg';
@@ -10,6 +8,8 @@ import dsType from '@src/assets/portfolio/cases/ds-type.jpg';
 import dsTypeTable from '@src/assets/portfolio/cases/ds-type-table.jpg';
 import dsStart from '@src/assets/portfolio/cases/ds-start.jpg';
 import dsChangelog from '@src/assets/portfolio/cases/ds-changelog.jpg';
+import coverAgenticDelivery from '@src/assets/portfolio/covers/agentic-delivery.webp';
+import coverLunioDesignSystem from '@src/assets/portfolio/covers/lunio-design-system.webp';
 
 export const agenticDelivery: CaseStudyItem = {
   kind: 'case-study',
@@ -30,10 +30,10 @@ export const agenticDelivery: CaseStudyItem = {
   liveUrl: 'https://learn-agents2-diagram.vercel.app/#diagram',
   liveLabel: 'Open the workflow diagram',
   cardBg: '#faf9f5',
-  thumbnail: agentCover,
-  thumbnailAlt: 'Diagram of the agentic design delivery workflow',
-  coverImage: agentCover,
-  coverAlt: 'Agentic design delivery workflow from brief to approved handoff',
+  thumbnail: coverAgenticDelivery,
+  thumbnailAlt: 'Agentic workflow diagram above four steps: brief, AI agents, human review and output',
+  coverImage: coverAgenticDelivery,
+  coverAlt: 'Agentic workflow diagram above four steps: brief, AI agents, human review and output',
   sections: [
     section('overview', [
       { type: 'p', text: 'Design tasks arrive every week inside a long slide deck. Someone has to notice the new ones, copy them into a tracker, collect context, design, check and hand off. I built a system that does the repetitive parts and stops for a person at each decision.' },
@@ -139,6 +139,7 @@ export const agenticDelivery: CaseStudyItem = {
       ] },
       { type: 'h3', text: 'Proposed success metrics' },
       { type: 'list', items: ['Time from a new brief to a confirmed scope.', 'Number of issues found after handoff.', 'Share of agent drafts accepted without rework.'] },
+      { type: 'article', href: '/ai-for-ux-six-skills/', label: 'Read how I choose which tasks to give AI, in Thai' },
     ]),
     section('reflection', [
       { type: 'cards', items: [
@@ -171,10 +172,10 @@ export const designSystem: CaseStudyItem = {
   liveUrl: 'https://lunio-design-system-shadcn.vercel.app',
   liveLabel: 'Open the documentation',
   cardBg: '#faf9f5',
-  thumbnail: dsCover,
-  thumbnailAlt: 'Five storefront themes in the Lunio component library',
-  coverImage: dsCover,
-  coverAlt: 'Five themed checkout buttons with a shared shape and contrasting labels',
+  thumbnail: coverLunioDesignSystem,
+  thumbnailAlt: 'Component library page beside one button shown in five brand themes',
+  coverImage: coverLunioDesignSystem,
+  coverAlt: 'Component library page beside one button shown in five brand themes',
   sections: [
     section('overview', [
       { type: 'p', text: 'I wanted a designer to be able to change the brand of a checkout screen without redrawing a button or asking a developer to make a copy. The tricky part was the orange theme. Keeping the white label from the blue button dropped text contrast from 8.13:1 to 2.64:1.' },
@@ -241,6 +242,7 @@ export const designSystem: CaseStudyItem = {
     section('outcome', [
       { type: 'p', text: 'I published the v1.5 documentation with a map from design roles to CSS, a component inventory and a list of open checkout gaps. This release retained the v1.4.1 token values. Store adoption and the impact on conversion remain unmeasured.' },
       { type: 'article', href: '/design-tokens-button-contrast/', label: 'Read the colour contrast walkthrough in Thai' },
+      { type: 'article', href: '/design-system-foundations/', label: 'Read the design system primer in Thai' },
       { type: 'h3', text: 'What I would measure next' },
       { type: 'list', items: ['Share of store components that use semantic tokens.', 'Number of one-off styles added per release.', 'Questions raised during handoff.'] },
     ]),

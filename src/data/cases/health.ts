@@ -1,7 +1,5 @@
 import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
-import gofitThumb from '@src/assets/portfolio/yR3r5v2DF3UVgBGgt1Mm9Bg4go.jpg';
-import gofitCover from '@src/assets/portfolio/0av7MNqGY3EQMsfxkj0S09012k.png';
 import gLanding from '@src/assets/portfolio/cases/gofit-landing.jpg';
 import gDashboard from '@src/assets/portfolio/cases/gofit-dashboard.jpg';
 import gRun from '@src/assets/portfolio/cases/gofit-run.jpg';
@@ -13,13 +11,10 @@ import gReports from '@src/assets/portfolio/cases/gofit-reports.jpg';
 import gWire from '@src/assets/portfolio/cases/gofit-wire.jpg';
 import gHifi from '@src/assets/portfolio/cases/gofit-hifi.jpg';
 import gIa from '@src/assets/portfolio/cases/gofit-ia.jpg';
-import dCover from '@src/assets/portfolio/cases/dash-cover.jpg';
 import dLog from '@src/assets/portfolio/cases/dash-log.jpg';
 import dStats from '@src/assets/portfolio/cases/dash-stats.jpg';
 import dMenu from '@src/assets/portfolio/cases/dash-menu.jpg';
 import dProfile from '@src/assets/portfolio/cases/dash-profile.jpg';
-import umindThumb from '@src/assets/portfolio/zK7CSZGBJ7WvsimdV1vKrjag.jpg';
-import uHero from '@src/assets/portfolio/cases/umind-hero.jpg';
 import uResearch from '@src/assets/portfolio/cases/umind-research.jpg';
 import uPersona from '@src/assets/portfolio/cases/umind-persona.jpg';
 import uJourney from '@src/assets/portfolio/cases/umind-journey-map.jpg';
@@ -33,6 +28,9 @@ import uConsult from '@src/assets/portfolio/cases/umind-consult.jpg';
 import uCommunity from '@src/assets/portfolio/cases/umind-community.jpg';
 import uColour from '@src/assets/portfolio/cases/umind-colour.jpg';
 import uTimeline from '@src/assets/portfolio/cases/umind-timeline.jpg';
+import coverGofit from '@src/assets/portfolio/covers/gofit.webp';
+import coverDashDiet from '@src/assets/portfolio/covers/dash-diet.webp';
+import coverUmind from '@src/assets/portfolio/covers/umind.webp';
 
 export const gofit: CaseStudyItem = {
   kind: 'case-study',
@@ -51,10 +49,10 @@ export const gofit: CaseStudyItem = {
   tags: ['Laravel', 'MySQL', 'Maps & GPS', 'User testing'],
   team: 'Solo, with a thesis advisor',
   cardBg: '#faf9f5',
-  thumbnail: gofitThumb,
-  thumbnailAlt: 'Gofit brand and running app',
-  coverImage: gofitCover,
-  coverAlt: 'Gofit running web application',
+  thumbnail: coverGofit,
+  thumbnailAlt: 'Gofit landing page with runners, beside the running dashboard and rewards screens',
+  coverImage: coverGofit,
+  coverAlt: 'Gofit landing page with runners, beside the running dashboard and rewards screens',
   sections: [
     section('overview', [
       { type: 'p', text: 'Gofit is a responsive web app for recording a run, setting goals and collecting badges that can be exchanged for rewards. It has two roles: the runner and the administrator who manages badges, rewards, events and health articles.' },
@@ -156,10 +154,10 @@ export const dashDiet: CaseStudyItem = {
   tags: ['LINE LIFF', 'React', 'AI food photo', 'Health'],
   team: 'DASH Diet+ project team',
   cardBg: '#faf9f5',
-  thumbnail: dCover,
-  thumbnailAlt: 'DASH Diet+ web app screens on three phones',
-  coverImage: dCover,
-  coverAlt: 'DASH Diet+ user manual cover with home, food result and profile screens',
+  thumbnail: coverDashDiet,
+  thumbnailAlt: 'Three DASH Diet+ phones: a scored food photo, daily calories and a health profile',
+  coverImage: coverDashDiet,
+  coverAlt: 'Three DASH Diet+ phones: a scored food photo, daily calories and a health profile',
   sections: [
     section('overview', [
       { type: 'p', text: 'The DASH diet helps people manage blood pressure, but counting servings and sodium every day is demanding. DASH Diet+ puts food logging inside LINE, an app patients already use, and starts with a photo.' },
@@ -249,10 +247,10 @@ export const umind: CaseStudyItem = {
   tags: ['User interviews', 'Mobile app', 'Design system'],
   team: 'Case study project',
   cardBg: '#faf9f5',
-  thumbnail: umindThumb,
-  thumbnailAlt: 'Umind+ mental wellness app',
-  coverImage: uHero,
-  coverAlt: 'Umind+ logo and mobile home screen',
+  thumbnail: coverUmind,
+  thumbnailAlt: 'Umind logo beside a phone with the daily mood check-in',
+  coverImage: coverUmind,
+  coverAlt: 'Umind logo beside a phone with the daily mood check-in',
   sections: [
     section('overview', [
       { type: 'p', text: 'Umind+ is a mobile app concept that helps people notice burnout early, record their mood and reach a counsellor or a private community.' },

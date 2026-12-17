@@ -1,8 +1,5 @@
 import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
-import thumb from '@src/assets/portfolio/dF739IHDRPceQV3xnCjvQG8uIY.jpg';
-import lifeThumb from '@src/assets/portfolio/OQAZTNnGPfbgqa7AhW5gtew8mxw_2.jpg';
-import cover from '@src/assets/portfolio/cases/lunio-cover.jpg';
 import homeOffer from '@src/assets/portfolio/cases/lunio-home-offer.jpg';
 import homeCategory from '@src/assets/portfolio/cases/lunio-home-category.jpg';
 import mattress from '@src/assets/portfolio/cases/lunio-mattress.jpg';
@@ -14,10 +11,11 @@ import massageList from '@src/assets/portfolio/cases/lunio-massage-list.jpg';
 import boot from '@src/assets/portfolio/cases/lunio-boot.jpg';
 import mobile from '@src/assets/portfolio/cases/lunio-mobile.jpg';
 import booking from '@src/assets/portfolio/cases/lunio-booking.jpg';
-import lifeCover from '@src/assets/portfolio/cases/life-cover.jpg';
 import lifeHero from '@src/assets/portfolio/cases/life-hero.jpg';
 import lifePopular from '@src/assets/portfolio/cases/life-popular.jpg';
 import lifeMobile from '@src/assets/portfolio/cases/life-mobile.jpg';
+import coverLunioTaiwan from '@src/assets/portfolio/covers/lunio-taiwan.webp';
+import coverLunioLife from '@src/assets/portfolio/covers/lunio-life.webp';
 
 export const lunioTaiwan: CaseStudyItem = {
   kind: 'case-study',
@@ -38,10 +36,10 @@ export const lunioTaiwan: CaseStudyItem = {
   liveUrl: 'https://lunio.com.tw/',
   liveLabel: 'Visit lunio.com.tw',
   cardBg: '#faf9f5',
-  thumbnail: thumb,
-  thumbnailAlt: 'Lunio Taiwan online mattress store',
-  coverImage: cover,
-  coverAlt: 'Lunio Taiwan home page on desktop and mobile',
+  thumbnail: coverLunioTaiwan,
+  thumbnailAlt: 'Lunio Taiwan home page on desktop and phone',
+  coverImage: coverLunioTaiwan,
+  coverAlt: 'Lunio Taiwan home page on desktop and phone',
   sections: [
     section('overview', [
       { type: 'p', text: 'Lunio sells mattresses, pillows, bedding and home massagers to customers in Taiwan. The site has to do two jobs at once: explain products that are hard to judge on a screen, and give people a clear way to buy or to try one in a showroom.' },
@@ -184,10 +182,10 @@ export const lunioLife: CaseStudyItem = {
   liveUrl: 'https://www.luniolife.com.tw/',
   liveLabel: 'Visit luniolife.com.tw',
   cardBg: '#faf9f5',
-  thumbnail: lifeThumb,
-  thumbnailAlt: 'Lunio Life home massager store',
-  coverImage: lifeCover,
-  coverAlt: 'Lunio Life home page on desktop and mobile',
+  thumbnail: coverLunioLife,
+  thumbnailAlt: 'Lunio Life home page showing air compression massage boots',
+  coverImage: coverLunioLife,
+  coverAlt: 'Lunio Life home page showing air compression massage boots',
   sections: [
     section('overview', [
       { type: 'p', text: 'Lunio Life sells a boot massager, a calf massager and a neck and shoulder massager. The range needed its own personality while still feeling related to Lunio.' },

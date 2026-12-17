@@ -10,7 +10,6 @@ import exnessWebinar from '@src/assets/portfolio/showcase/exness-webinar.webp';
 import exnessBlog from '@src/assets/portfolio/showcase/exness-blog.webp';
 import bigcOnlinePoster from '@src/assets/portfolio/showcase/bigc-online-poster.webp';
 import jdcentral from '@src/assets/portfolio/showcase/jdcentral.webp';
-import jdcentralCover from '@src/assets/portfolio/showcase/jdcentral-cover.webp';
 import yellowthing from '@src/assets/portfolio/showcase/yellowthing.webp';
 import mark from '@src/assets/portfolio/showcase/yellowthing-mark.webp';
 import pattern from '@src/assets/portfolio/showcase/yellowthing-pattern.webp';
@@ -21,6 +20,11 @@ import tote from '@src/assets/portfolio/showcase/yellowthing-tote.webp';
 import kmp from '@src/assets/portfolio/showcase/kmp.webp';
 import kmpWhite from '@src/assets/portfolio/showcase/kmp-white.webp';
 import kmpBlack from '@src/assets/portfolio/showcase/kmp-black.webp';
+import coverExness from '@src/assets/portfolio/covers/exness.webp';
+import coverBigc from '@src/assets/portfolio/covers/bigc.webp';
+import coverJdcentral from '@src/assets/portfolio/covers/jdcentral.webp';
+import coverYellowthing from '@src/assets/portfolio/covers/yellowthing.webp';
+import coverKmp from '@src/assets/portfolio/covers/kmp.webp';
 
 export const creativeWork: ShowcaseItem[] = [
   {
@@ -35,9 +39,9 @@ export const creativeWork: ShowcaseItem[] = [
     client: 'Exness (VG) Ltd.',
     tools: 'Illustrator, Photoshop, After Effects',
     tags: ['Motion graphics', 'Social campaign', 'Localisation'],
-    thumbnail: exness,
-    thumbnailAlt: 'Exness Gold Challenge poster beside a dark XAUUSD technical analysis chart',
-    coverImage: exness,
+    thumbnail: coverExness,
+    thumbnailAlt: 'Exness Gold Challenge poster surrounded by chart, stop loss, partner and webinar posts',
+    coverImage: coverExness,
     brief: 'Adapt a global trading brand for Thai traders. The brief covered a Q3 2024 social contest, #ExnessGoldChallenge, and a run of evergreen content: technical analysis charts, partner posts, webinar invitations and blog covers.',
     approach: 'The contest used a pale sage and Exness yellow palette, with a pyramid of 3D gold bars below the XAUUSD ticker. For the education series I kept a dark chart frame for technical posts and a lighter 3D system for partner, webinar and blog artwork in Thai and English.',
     gallery: [
@@ -61,8 +65,8 @@ export const creativeWork: ShowcaseItem[] = [
     client: 'Big C Digital',
     tools: 'Illustrator, Photoshop, After Effects, Figma',
     tags: ['Brand identity', 'E-commerce & banners', 'Offline media', 'Motion graphics'],
-    thumbnail: bigcOnlinePoster,
-    thumbnailAlt: 'Big C Online 10.10 sale film frame with the Big C logo, green 10.10 headline, coins and product tiles on purple',
+    thumbnail: coverBigc,
+    thumbnailAlt: 'Tilted wall of Big C campaign artworks on lime green',
     coverImage: bigcOnlinePoster,
     motion: {
       src: '/portfolio/showcase/bigc-online-1010.mp4',
@@ -87,9 +91,9 @@ export const creativeWork: ShowcaseItem[] = [
     client: 'JD CENTRAL',
     tools: 'Illustrator, Photoshop',
     tags: ['E-commerce', 'Digital banners', 'Campaign adaptation'],
-    thumbnail: jdcentral,
-    thumbnailAlt: 'JD Central 9.9 Wow Deals electronics key visual beside an Electronics Super Joy Super Sale banner',
-    coverImage: jdcentralCover,
+    thumbnail: coverJdcentral,
+    thumbnailAlt: 'Grid of JD Central campaign key visuals on red',
+    coverImage: coverJdcentral,
     brief: 'JD Central ran a major 9.9 sale across electronics, home appliances and FMCG. I produced the campaign key visual and rolled it out across digital formats and category-level promotions.',
     approach: 'The 9.9 Wow Deals artwork uses a celebratory red-and-yellow palette around up to 90% off. I adapted it to Facebook, LINE, shop-in-shop and capsule placements, then made separate sale posters for electronics, appliances and FMCG brands such as Apple, Samsung, Tefal and Nestlé.',
     gallery: [],
@@ -107,9 +111,9 @@ export const creativeWork: ShowcaseItem[] = [
     client: 'Yellowthing',
     tools: 'Illustrator',
     tags: ['Visual identity', 'Packaging'],
-    thumbnail: yellowthing,
-    thumbnailAlt: 'Yellowthing café tagline on yellow beside a black tote with the white and yellow wordmark',
-    coverImage: yellowthing,
+    thumbnail: coverYellowthing,
+    thumbnailAlt: 'Yellowthing coffee bags and takeaway cups in yellow, black and white',
+    coverImage: coverYellowthing,
     brief: 'Give a café for people who code an identity that works on a coffee bag, a pastry sleeve and a staff T-shirt.',
     approach: 'I replaced the letter O in Yellowthing with a yellow greater-than sign. Repeating it creates a pattern, while enlarging it gives the packaging a recognisable shape even when part of the wordmark is hidden.',
     gallery: [
@@ -133,9 +137,9 @@ export const creativeWork: ShowcaseItem[] = [
     client: 'KMP Digital Group',
     tools: 'Illustrator, Photoshop',
     tags: ['Visual identity', 'Posters'],
-    thumbnail: kmp,
-    thumbnailAlt: 'KMP Digital Group wordmark on a tilted phone against a white platform and blue sky',
-    coverImage: kmp,
+    thumbnail: coverKmp,
+    thumbnailAlt: 'KMP Digital Group logo on a tilted white phone against a white platform and blue sky',
+    coverImage: coverKmp,
     brief: 'Introduce the KMP Digital Group identity in vertical posters designed for a phone screen.',
     approach: 'I paired the rounded lettering with a small blue asterisk. On the light poster, a glass-like shape echoes the asterisk behind the phone. On black, two screens show the wordmark in both colourways.',
     gallery: [

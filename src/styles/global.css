@@ -489,3 +489,13 @@ input, textarea { caret-color:#9d4400; }
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Code blocks keep the dark panel; the inline code chip style must not apply inside them. */
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+}

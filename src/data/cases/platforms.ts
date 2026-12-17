@@ -1,15 +1,11 @@
 import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
-import dsThumb from '@src/assets/portfolio/5ZVY3eSxSA7YcWY1wv6Amrre5Ic_1.jpg';
-import dsCover from '@src/assets/portfolio/cases/dropstock-cover.jpg';
 import dsDash from '@src/assets/portfolio/cases/dropstock-dashboard.jpg';
 import dsProducts from '@src/assets/portfolio/cases/dropstock-products.jpg';
 import dsOrders from '@src/assets/portfolio/cases/dropstock-orders.jpg';
 import dsSignup from '@src/assets/portfolio/cases/dropstock-signup.jpg';
 import dsModal from '@src/assets/portfolio/cases/dropstock-modal.jpg';
 import dsSwagger from '@src/assets/portfolio/cases/dropstock-swagger.jpg';
-import dkThumb from '@src/assets/portfolio/hr5oFrhx5VJDRasoI5D5O1HSY.jpg';
-import dkCover from '@src/assets/portfolio/cases/desket-cover.jpg';
 import dkHome from '@src/assets/portfolio/cases/desket-home.jpg';
 import dkFilter from '@src/assets/portfolio/cases/desket-filter.jpg';
 import dkArticle from '@src/assets/portfolio/cases/desket-article.jpg';
@@ -17,6 +13,8 @@ import dkPhone from '@src/assets/portfolio/cases/desket-phone.jpg';
 import twPhone from '@src/assets/portfolio/cases/ticketwise-phone.jpg';
 import twTable from '@src/assets/portfolio/cases/ticketwise-table.jpg';
 import twLogin from '@src/assets/portfolio/cases/ticketwise-login.jpg';
+import coverDropstock from '@src/assets/portfolio/covers/dropstock.webp';
+import coverDesketTicketwise from '@src/assets/portfolio/covers/desket-ticketwise.webp';
 
 export const dropstock: CaseStudyItem = {
   kind: 'case-study',
@@ -35,10 +33,10 @@ export const dropstock: CaseStudyItem = {
   tags: ['Angular 18', '.NET 8', 'PostgreSQL', 'JWT roles'],
   team: 'Individual project',
   cardBg: '#faf9f5',
-  thumbnail: dsThumb,
-  thumbnailAlt: 'DropStock brand and product overview',
-  coverImage: dsCover,
-  coverAlt: 'DropStock dashboard on a tablet',
+  thumbnail: coverDropstock,
+  thumbnailAlt: 'DropStock sales dashboard with the orders table in front',
+  coverImage: coverDropstock,
+  coverAlt: 'DropStock sales dashboard with the orders table in front',
   sections: [
     section('overview', [
       { type: 'p', text: 'DropStock brings products, orders, suppliers and customers into one back office. I designed the interface and built both the Angular application and the API.' },
@@ -110,10 +108,10 @@ export const desketTicketwise: CaseStudyItem = {
   tags: ['WooCommerce', '.NET Blazor', 'SQL Server'],
   team: 'Individual projects',
   cardBg: '#faf9f5',
-  thumbnail: dkThumb,
-  thumbnailAlt: 'Desket furniture brand board',
-  coverImage: dkCover,
-  coverAlt: 'Desket furniture store on a laptop',
+  thumbnail: coverDesketTicketwise,
+  thumbnailAlt: 'Desket furniture store home page beside the TicketWise sign-in screen',
+  coverImage: coverDesketTicketwise,
+  coverAlt: 'Desket furniture store home page beside the TicketWise sign-in screen',
   sections: [
     section('overview', [
       { type: 'p', text: 'Desket is an online furniture store. TicketWise is an internal tool for support teams. They solve different problems, but both depend on helping people find the right item in a long list.' },
