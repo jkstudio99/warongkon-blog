@@ -8,7 +8,6 @@ import cylinderShape from '@src/assets/portfolio/IqIjv1C6nN44glroV3rt14wZJZk.web
 // Tool Icons
 import figmaIcon from '@src/assets/portfolio/zvf4nHLySrrXaHD33Ky645SILk.svg';
 import framerIcon from '@src/assets/portfolio/wVEiXiw7Y2sJUPc0odLCqc0XR4.svg';
-import aiIcon from '@src/assets/portfolio/fg1ffD8an2AuRJmbz0cXCph9K0.svg';
 import psIcon from '@src/assets/portfolio/3jsa5s90EF7fe36v2gkXd0QdIXw.svg';
 import notionIcon from '@src/assets/portfolio/yZRunGQQLTjFAqRrpIP2YkhJ0.svg';
 import miroIcon from '@src/assets/portfolio/pBlWIDgGDrIfdBxQlG8tDZuNT4.svg';
@@ -38,6 +37,12 @@ import flagAustralia from '@src/assets/portfolio/Oyoyu2oITGVy05Tmvdyl0AuOzw0.png
 
 
 // About Experience & Education & Hobbies
+import certGoogle from '@src/assets/portfolio/certs/google.svg';
+import certChula from '@src/assets/portfolio/certs/chulalongkorn.png';
+import certMahidol from '@src/assets/portfolio/certs/mahidol.png';
+import certUxuiStudio from '@src/assets/portfolio/certs/uxui-studio.png';
+import certUdemy from '@src/assets/portfolio/certs/udemy.png';
+import certCoursera from '@src/assets/portfolio/certs/coursera.png';
 import logoHorizon from '@src/assets/portfolio/md5NHD1fyRnccGj0EVl47AkPxw.png';
 import logoBigC from '@src/assets/portfolio/IbLRoOLxZ8UDiR9zchorDmzmgCM.png';
 import logoJd from '@src/assets/portfolio/LkTJJWOJis2oMOIcOkjmAQ8bUU.png';
@@ -485,7 +490,7 @@ export const ABOUT_DATA = {
       duration: 'Aug 2023',
       credentialId: '7JDYN33Y4JLQ',
       url: 'https://www.coursera.org/account/accomplishments/certificate/7JDYN33Y4JLQ',
-      mark: 'G',
+      logo: certGoogle,
     },
     {
       title: 'Start the UX Design Process: Empathize, Define, and Ideate',
@@ -493,21 +498,21 @@ export const ABOUT_DATA = {
       duration: 'Aug 2023',
       credentialId: '9NUP48CLYJ5G',
       url: 'https://www.coursera.org/account/accomplishments/certificate/9NUP48CLYJ5G',
-      mark: 'G',
+      logo: certGoogle,
     },
     {
       title: 'Design Thinking for Digital Solutions',
       issuer: 'Chulalongkorn University',
       duration: 'Aug 2023',
       url: 'https://mycourseville-default.s3.ap-southeast-1.amazonaws.com/system_course_files/2022_2/34873/cvcert_usercert_miniature/cvcert_miniature_544543_64c967663ba90-1037788-16909208062540.jpg',
-      mark: 'CU',
+      logo: certChula,
     },
     {
       title: 'User Experience Design for Mobile Applications Development',
       issuer: 'Mahidol University',
       duration: 'Jul 2023',
       url: 'https://mux.mahidol.ac.th/edxphp/getcer/81845ac9888cc1fc6a7934aba30e72ba8cbbfeaf',
-      mark: 'MU',
+      logo: certMahidol,
     },
     {
       title: 'Foundations of User Experience (UX) Design',
@@ -515,35 +520,35 @@ export const ABOUT_DATA = {
       duration: 'Jul 2023',
       credentialId: 'AW3MHJSQTYCY',
       url: 'https://www.coursera.org/account/accomplishments/certificate/AW3MHJSQTYCY',
-      mark: 'G',
+      logo: certGoogle,
     },
     {
       // No link: the Google Drive file listed on LinkedIn returns 404.
       title: 'Unlock Skill UX/UI 18',
       issuer: 'UXUI STUDIO',
       duration: 'Sep 2022',
-      mark: 'UX',
+      logo: certUxuiStudio,
     },
     {
       title: 'Human–Computer Interaction (HCI)',
       issuer: 'Udemy',
       duration: '2 Months',
       url: 'https://www.udemy.com/course/human-computer-interactions/',
-      logo: figmaIcon,
+      logo: certUdemy,
     },
     {
       title: 'Google UX designer',
       issuer: 'Coursera',
       duration: '6 Months',
       url: 'https://www.coursera.org/professional-certificates/google-ux-design',
-      logo: aiIcon,
+      logo: certCoursera,
     },
     {
       title: 'Figma Masterclass',
       issuer: 'Udemy',
       duration: '1 Month',
       url: 'https://www.udemy.com/course/figma-ux-ui-design-user-experience-tutorial-course/',
-      logo: figmaIcon,
+      logo: certUdemy,
     },
   ],
   toolsDevelopment: {
