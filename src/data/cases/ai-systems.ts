@@ -82,6 +82,15 @@ export const agenticDelivery: CaseStudyItem = {
         ['Critic and A11y', 'Reviews hierarchy, contrast and edge cases', 'Blockers and suggestions'],
         ['Person', 'Decides scope, quality and release', 'Approval or a reason to change'],
       ] },
+      { type: 'h3', text: 'Where AI helps, and where a person decides' },
+      { type: 'p', text: 'Before I give work to an agent I ask three questions: Can AI do this? Can AI do it better than a person? Does it still need human judgement? The questions come from the AXONS customer story published by Figma. I am applying them to my own work through AI agents and a Figma plugin.' },
+      { type: 'table', caption: 'Human-AI collaboration workflow, proposed in December 2026', head: ['Work', 'AI agents and Figma plugin', 'Person'], rows: [
+        ['UX research and customer insight', 'Group feedback and draft hypotheses', 'Talk to customers and judge the cause'],
+        ['UX writing and localisation', 'Draft and check zh-TW copy in Figma', 'Approve tone and meaning'],
+        ['Design system and components', 'Find wrong tokens and prepare states', 'Decide patterns and exceptions'],
+        ['Prototyping and development handoff', 'Build a testable draft and write notes', 'Approve the flow and the release'],
+        ['Analytics and performance tracking', 'List events and summarise changes', 'Choose the metric and call the result'],
+      ] },
       { type: 'h3', text: 'Building software with the same idea' },
       { type: 'p', text: 'For code I use two published skill stacks, pstack and the mattpocock skills, across Claude Code, Codex and OpenCode. Rex keeps several agent sessions visible side by side. I did not create these stacks. My work is choosing them, connecting them to real tasks and setting the checks.' },
       { type: 'cards', items: [

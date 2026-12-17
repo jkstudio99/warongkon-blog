@@ -13,6 +13,7 @@ import massage from '@src/assets/portfolio/cases/lunio-massage.jpg';
 import massageList from '@src/assets/portfolio/cases/lunio-massage-list.jpg';
 import boot from '@src/assets/portfolio/cases/lunio-boot.jpg';
 import mobile from '@src/assets/portfolio/cases/lunio-mobile.jpg';
+import booking from '@src/assets/portfolio/cases/lunio-booking.jpg';
 import lifeCover from '@src/assets/portfolio/cases/life-cover.jpg';
 import lifeHero from '@src/assets/portfolio/cases/life-hero.jpg';
 import lifePopular from '@src/assets/portfolio/cases/life-popular.jpg';
@@ -24,15 +25,15 @@ export const lunioTaiwan: CaseStudyItem = {
   shortTitle: 'Lunio Taiwan',
   title: 'Lunio Taiwan: a mattress store that helps people choose',
   summary:
-    'UX/UI design and front-end work on lunio.com.tw, where shoppers compare mattresses, configure an order or book a showroom trial in Traditional Chinese.',
+    'UX/UI design and front-end work on lunio.com.tw, where shoppers compare mattresses, configure an order or book a showroom trial in Traditional Chinese. Includes the CRO workflow for mobile booking.',
   category: 'E-commerce',
   categories: ['E-commerce', 'UX/UI & Mobile'],
   featured: true,
   year: '2026 – Present',
   role: 'UX/UI Designer & Front-end Developer',
   context: 'Horizon Group, Taiwan market',
-  tools: 'Figma, Next.js, WordPress',
-  tags: ['Figma', 'Next.js', 'WordPress', 'zh-TW'],
+  tools: 'Figma, Next.js, WordPress, GA4, Microsoft Clarity',
+  tags: ['Figma', 'Next.js', 'CRO', 'zh-TW'],
   team: 'Design, development and marketing',
   liveUrl: 'https://lunio.com.tw/',
   liveLabel: 'Visit lunio.com.tw',
@@ -99,6 +100,37 @@ export const lunioTaiwan: CaseStudyItem = {
       ] },
       { type: 'h3', text: 'Mobile' },
       { type: 'images', items: [{ src: mobile, alt: 'Four mobile screens: comparison, product, add-ons and showroom booking', caption: 'Comparison, product, add-ons and booking on a phone.' }] },
+    ]),
+    section('cro', [
+      { type: 'callout', label: 'Evidence first, redesign second', text: 'Five sources answer five different questions about the mobile showroom page. Together they point to one root cause to work on.' },
+      { type: 'table', caption: 'What each source is used for on mobile /storefront/', head: ['Source', 'Question it answers', 'What I look at'], rows: [
+        ['GA4 and Google Ads', 'Where do they come from, and where do they stop?', 'Campaigns and search terms, sessions, booking conversion rate, form start → form submit → booking success'],
+        ['Google Search Console', 'What did they search before the click?', 'Queries, clicks, impressions and landing pages'],
+        ['Microsoft Clarity', 'What do they do on the screen?', 'Scroll depth, dead taps and quick backs'],
+        ['Claude Marketing', 'Who are they, and what did the ad promise?', 'Target audience and intent, ad message, expectations before the visit'],
+        ['MiroFish TW', 'Why might they not book?', 'Booking barriers and the facts people need before they decide'],
+      ] },
+      { type: 'note', text: 'MiroFish is an open-source simulator by 666ghj. Simulated shoppers give ideas to test. They are not proof of what real customers think.' },
+      { type: 'h3', text: 'Data-driven UX and CRO workflow' },
+      { type: 'steps', items: [
+        { title: 'Root cause', text: 'Put the evidence side by side and name why people stop' },
+        { title: 'Hypothesis', text: 'If we change this, that number should move' },
+        { title: 'Priority', text: 'Rank by impact against effort, P0 to P2' },
+        { title: 'Before & After', text: 'Release small changes, then compare the same metric over the same length of time' },
+      ] },
+      { type: 'cards', items: [
+        { title: 'P0: fix now', text: 'It blocks a booking and the change is small.' },
+        { title: 'P1: design next', text: 'The evidence is clear, and it needs design work.' },
+        { title: 'P2: test first', text: 'A promising idea without enough evidence yet.' },
+      ] },
+      { type: 'h3', text: 'The booking form, before and now' },
+      { type: 'table', caption: 'Booking form on the live showroom page, checked on 17 December 2026', head: ['Before', 'Live now'], rows: [
+        ['Time picked in two dropdowns', 'One tap on a 30-minute slot'],
+        ['Email was required', 'Email is optional'],
+        ['People had to choose the store again', 'The store is already selected'],
+      ] },
+      { type: 'images', items: [{ src: booking, alt: 'Three mobile screens of the Lunio showroom page: time slots, short contact form and store cards with a booking button', caption: 'Tap a time, leave a short contact form, or book from any store card.' }] },
+      { type: 'note', text: 'The form was redesigned before this workflow was set up. The before and after comparison is not finished, so no uplift is claimed. Company analytics are not published here.' },
     ]),
     section('validate', [
       { type: 'p', text: 'Designs are reviewed with marketing and development before release, then checked on the running site at desktop and mobile sizes.' },

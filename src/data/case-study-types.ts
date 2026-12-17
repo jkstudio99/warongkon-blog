@@ -102,6 +102,7 @@ export const FRAMEWORK = {
   define: 'Define',
   ideate: 'Ideate',
   design: 'Design & prototype',
+  cro: 'CRO: data-driven UX',
   validate: 'Validate & iterate',
   deliver: 'Implementation & delivery',
   outcome: 'Outcome & business impact',
