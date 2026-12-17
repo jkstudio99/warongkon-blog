@@ -36,12 +36,6 @@ import flagUsa from '@src/assets/portfolio/gtzKOW2pOlogX5NW6J3GhShw7qY.png';
 import flagRussia from '@src/assets/portfolio/XLHMGF5TMn1ivoKyw2lYiYuNwqw.png';
 import flagAustralia from '@src/assets/portfolio/Oyoyu2oITGVy05Tmvdyl0AuOzw0.png';
 
-// Testimonial Avatars & Quote mark
-import avatarAhmed from '@src/assets/portfolio/ZgyAQaciQLUQkfqC19a14bg8jRU.jpg';
-import avatarRachel from '@src/assets/portfolio/yP9w9Ov5nZWwevRSKoPOQfCSiGw.jpg';
-import avatarEthan from '@src/assets/portfolio/pIfHRJO3iPUyVoq4JcuGCOrHogI.jpg';
-import avatarLisa from '@src/assets/portfolio/B6wANS4Lv7W3urLt8fH8Y8Dsy0.jpg';
-import quoteMarkImg from '@src/assets/portfolio/nrvh7HQTnlI5mRj7yY6MDccVPA.png';
 
 // About Experience & Education & Hobbies
 import logoHorizon from '@src/assets/portfolio/md5NHD1fyRnccGj0EVl47AkPxw.png';
@@ -64,7 +58,6 @@ export const PORTFOLIO_ASSETS = {
   portrait: heroPortrait,
   pyramidShape,
   cylinderShape,
-  quoteMarkImg,
 };
 
 export const HERO_DATA = {
@@ -227,50 +220,6 @@ export const BENTO_DATA = {
     {
       step: 'Deliver',
       summary: 'Shipping responsive Next.js, WordPress, and Shopify experiences alongside ready-to-launch campaign assets.',
-    },
-  ],
-};
-
-export interface TestimonialItem {
-  name: string;
-  role: string;
-  quote: string;
-  avatar: ImageMetadata;
-}
-
-export const TESTIMONIALS_DATA: {
-  eyebrow: string;
-  heading: string;
-  subheading: string;
-  items: TestimonialItem[];
-} = {
-  eyebrow: 'Testimonials',
-  heading: 'Design That Delivers - Globally',
-  subheading: 'From early-stage startups to scaling e-commerce and regional brand teams.',
-  items: [
-    {
-      name: 'Ahmed Al Mansoori',
-      role: 'Operations Director',
-      quote: 'Professional, structured, and extremely reliable. The UX thinking behind every component showed maturity.',
-      avatar: avatarAhmed,
-    },
-    {
-      name: 'Rachel Tan',
-      role: 'Co-Founder',
-      quote: 'Clear communication, strong design rationale, and scalable solutions. He understands business goals, not just aesthetics. That’s rare.',
-      avatar: avatarRachel,
-    },
-    {
-      name: 'Ethan Brooks',
-      role: 'Startup Advisor',
-      quote: 'One of the few designers who truly understands visual hierarchy at a deep level. The result was a product that feels premium and performs better.',
-      avatar: avatarEthan,
-    },
-    {
-      name: 'Lisa',
-      role: 'Director of ABC Foods',
-      quote: 'The product designer has an incredible eye for detail and consistently delivers user-friendly interfaces with a modern aesthetic.',
-      avatar: avatarLisa,
     },
   ],
 };
@@ -530,6 +479,51 @@ export const ABOUT_DATA = {
     },
   ],
   certifications: [
+    {
+      title: 'Build Wireframes and Low-Fidelity Prototypes',
+      issuer: 'Google',
+      duration: 'Aug 2023',
+      credentialId: '7JDYN33Y4JLQ',
+      url: 'https://www.coursera.org/account/accomplishments/certificate/7JDYN33Y4JLQ',
+      mark: 'G',
+    },
+    {
+      title: 'Start the UX Design Process: Empathize, Define, and Ideate',
+      issuer: 'Google',
+      duration: 'Aug 2023',
+      credentialId: '9NUP48CLYJ5G',
+      url: 'https://www.coursera.org/account/accomplishments/certificate/9NUP48CLYJ5G',
+      mark: 'G',
+    },
+    {
+      title: 'Design Thinking for Digital Solutions',
+      issuer: 'Chulalongkorn University',
+      duration: 'Aug 2023',
+      url: 'https://mycourseville-default.s3.ap-southeast-1.amazonaws.com/system_course_files/2022_2/34873/cvcert_usercert_miniature/cvcert_miniature_544543_64c967663ba90-1037788-16909208062540.jpg',
+      mark: 'CU',
+    },
+    {
+      title: 'User Experience Design for Mobile Applications Development',
+      issuer: 'Mahidol University',
+      duration: 'Jul 2023',
+      url: 'https://mux.mahidol.ac.th/edxphp/getcer/81845ac9888cc1fc6a7934aba30e72ba8cbbfeaf',
+      mark: 'MU',
+    },
+    {
+      title: 'Foundations of User Experience (UX) Design',
+      issuer: 'Google',
+      duration: 'Jul 2023',
+      credentialId: 'AW3MHJSQTYCY',
+      url: 'https://www.coursera.org/account/accomplishments/certificate/AW3MHJSQTYCY',
+      mark: 'G',
+    },
+    {
+      // No link: the Google Drive file listed on LinkedIn returns 404.
+      title: 'Unlock Skill UX/UI 18',
+      issuer: 'UXUI STUDIO',
+      duration: 'Sep 2022',
+      mark: 'UX',
+    },
     {
       title: 'Human–Computer Interaction (HCI)',
       issuer: 'Udemy',

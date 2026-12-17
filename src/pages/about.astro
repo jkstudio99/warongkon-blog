@@ -105,12 +105,15 @@ const breadcrumbSchema = {
      <RevealText as="h2" text="Certifications & Courses" />
      {ABOUT_DATA.certifications.map(cert => (
       <div class="about-row about-static about-cert">
-       <Image src={cert.logo} alt="" width={100} height={100} class="about-logo" />
+       {cert.logo
+        ? <Image src={cert.logo} alt="" width={100} height={100} class="about-logo" />
+        : <span class="about-logo about-mark" aria-hidden="true">{cert.mark}</span>}
        <div class="about-row-main">
         <strong>{cert.title}</strong>
         <span>{cert.issuer}</span>
         <span class="about-period">{cert.duration}</span>
-        <a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+        {cert.credentialId && <span class="about-cred-id">Credential ID {cert.credentialId}</span>}
+        {cert.url && <a class="about-credential" href={cert.url} target="_blank" rel="noopener noreferrer">Show credential <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>}
        </div>
       </div>
      ))}
@@ -182,6 +185,9 @@ const breadcrumbSchema = {
  .about-period{font-size:18px;white-space:nowrap}
  .about-static>.about-period{margin-top:2px;line-height:1.3}
  .about-cert{position:relative}
+ .about-mark{display:grid;place-items:center;border:1px solid #c6c6c6;background:#faf9f5;font:500 16px/1 Merriweather,serif;color:#1a1c1c}
+ .about-cert .about-row-main>strong{padding-right:104px}
+ .about-row-main .about-cred-id{font-size:14px;overflow-wrap:anywhere}
  .about-cert .about-row-main{align-items:flex-start}
  .about-cert .about-period{position:absolute;right:0;top:26px;margin-top:0;line-height:1.3}
  .about-credential{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 18px;border:1px solid #5d5f5f;border-radius:999px;color:#1a1c1c;font-size:14px;line-height:1.2;text-decoration:none;transition:background-color .25s,color .25s}
@@ -257,6 +263,7 @@ const breadcrumbSchema = {
   .about-static{flex-wrap:wrap}
   .about-static>.about-period{flex-basis:calc(100% - 62px);margin-left:60px;margin-top:2px;text-align:left}
   .about-cert .about-period{position:static;margin-top:4px}
+  .about-cert .about-row-main>strong{padding-right:0}
   .about-row ul{padding-left:20px}
   .about-skill ul{grid-template-columns:1fr}
  }
