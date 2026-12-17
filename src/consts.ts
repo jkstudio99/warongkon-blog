@@ -14,16 +14,16 @@ export const GA_MEASUREMENT_ID = 'G-RF6ELFYLFX';
 
 export const SITE_TITLE = 'Warongkon';
 export const SITE_TAGLINE =
-	'Senior Digital Designer — UX/UI Design, Web Development, AI Visual Content & Tech Blog';
+	'Senior Digital Designer — UX/UI Design, Full-Stack Development, AI Visual Content & Tech Blog';
 export const SITE_DESCRIPTION =
-	'Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development (Next.js, WordPress, Shopify), AI-powered visual content, and Thai tech & AI articles.';
+	'Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development (Next.js, WordPress, Shopify, Laravel, Express, .NET), AI-powered visual content, and Thai tech & AI articles.';
 
 // Search-result sized variants: keep the <title> under ~65 chars and the
 // meta description under ~160 chars so Google and AI answer engines show
 // the full snippet instead of truncating it.
 export const HOME_TITLE = 'Warongkon Fukthongyoo — Senior Digital Designer & Tech Blog';
 export const HOME_DESCRIPTION =
-	'Senior Digital Designer in Bangkok — 5+ years in e-commerce UX/UI, design systems, web development and AI visual content, plus Thai tech & AI articles.';
+	'Senior Digital Designer in Bangkok — 5+ years in e-commerce UX/UI, design systems, full-stack development and AI visual content, plus Thai tech & AI articles.';
 
 export const SITE_KEYWORDS: string[] = [
 	'warongkon',
@@ -42,7 +42,11 @@ export const SITE_KEYWORDS: string[] = [
 	'Design Thinking',
 	'E-Commerce Design',
 	'Web Development',
+	'Full-Stack Development',
 	'Next.js',
+	'Laravel',
+	'Express',
+	'.NET',
 	'WordPress',
 	'Shopify',
 	'Figma',
@@ -80,8 +84,12 @@ export const SITE_AUTHOR = {
 		'Design Thinking',
 		'Project Management',
 		'Web Development',
+		'Full-Stack Development',
 		'E-Commerce',
 		'Next.js',
+		'Laravel',
+		'Express',
+		'.NET',
 		'WordPress',
 		'Shopify',
 		'Figma',

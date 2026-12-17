@@ -30,3 +30,5 @@ __pycache__/
 
 # visual audit captures
 .audit/
+.vercel
+.env*

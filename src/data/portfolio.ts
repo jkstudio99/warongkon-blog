@@ -74,7 +74,7 @@ export const HERO_DATA = {
     { text: 'Work', wordColor: '#1E6FFF', cursorColor: '#93B4FF' },
     { text: 'Scale', wordColor: '#22A722', cursorColor: '#7FD97F' },
   ],
-  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
+  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
   ctaLabel: 'Download Resume',
   ctaHref: 'https://drive.google.com/file/d/1fI4MnVKv4TBxysHl3JlPcgFuUWw4Ri4y/view?usp=sharing',
   ctaTarget: '_blank',
@@ -89,7 +89,7 @@ export const DISCIPLINE_TICKER_ITEMS = [
   'UX/UI Design',
   'Visual Design',
   'Design System',
-  'Web Development',
+  'Full-Stack Development',
   'Motion Design',
   'AI Visual Content',
   'Design Thinking',
@@ -118,8 +118,8 @@ export const SERVICES_DATA: {
     },
     {
       id: 'webdev',
-      title: 'Web Development',
-      description: 'Responsive e-commerce and web experiences built with Next.js, WordPress, Shopify, and Figma.',
+      title: 'Full-Stack Development',
+      description: 'Responsive e-commerce and web apps, from Next.js, WordPress, and Shopify front ends to Laravel, Express, and .NET APIs.',
       iconKey: 'webdev',
     },
     {
@@ -237,15 +237,15 @@ export const FAQ_DATA: {
 } = {
   headingLine1: 'Frequently',
   headingLine2: 'Asked Questions',
-  subheading: 'Working together on UX/UI design, web development, and AI-powered visual content.',
+  subheading: 'Working together on UX/UI design, full-stack development, and AI-powered visual content.',
   items: [
     {
       question: 'What services do you offer?',
-      answer: 'I offer UX/UI design, responsive e-commerce web development, design systems, branding & identity design, motion graphics, and AI-powered 3D product visualization.',
+      answer: 'I offer UX/UI design, full-stack and e-commerce web development, design systems, branding & identity design, motion graphics, and AI-powered 3D product visualization.',
     },
     {
       question: 'Which tools and technologies do you use?',
-      answer: 'I work with Figma, Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Canva, CapCut, Next.js, WordPress, Shopify, Notion, ClickUp, Obsidian, YouTrack, Miro, and AI tools including ClaudeCode, Codex, ChatGPT, Higgsfield, and Flow.',
+      answer: 'I work with Figma, Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Canva, CapCut, Next.js, Laravel, Express, .NET, WordPress, Shopify, Notion, ClickUp, Obsidian, YouTrack, Miro, and AI tools including ClaudeCode, Codex, ChatGPT, Higgsfield, and Flow.',
     },
     {
       question: 'What kinds of projects do you work on?',
@@ -265,7 +265,7 @@ export const FAQ_DATA: {
     },
     {
       question: 'Can you handle both design and web development?',
-      answer: 'Yes. I bridge UX/UI and visual design in Figma with responsive frontend development in Next.js, WordPress, and Shopify.',
+      answer: 'Yes. I bridge UX/UI and visual design in Figma with full-stack development: Next.js, WordPress, and Shopify on the front end, and Laravel, Express, and .NET on the back end.',
     },
     {
       question: 'How can I contact you?',
@@ -332,7 +332,7 @@ export const ABOUT_DATA = {
   greeting: 'Hello!',
   headline: 'This is Warongkon Fukthongyoo.',
   role: 'Senior Digital Designer',
-  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
+  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
   phone: SITE_AUTHOR.phone,
   location: SITE_AUTHOR.location,
   keySkills: ['#UXUIDesign', '#VisualDesign', '#ProjectManagement', '#DesignThinking'],
@@ -616,15 +616,21 @@ export const ABOUT_DATA = {
       ],
     },
     {
-      id: 'frontend',
-      label: 'Frontend & Web Development',
+      id: 'fullstack',
+      label: 'Full-Stack Development',
       skills: [
         'Next.js',
         'React',
+        'Angular',
         'Astro',
-        'Tailwind CSS',
+        'JavaScript & TypeScript',
         'HTML / CSS',
-        'JavaScript',
+        'Tailwind CSS',
+        'Laravel (PHP)',
+        'Express (Node.js)',
+        '.NET (C#)',
+        'REST APIs',
+        'PostgreSQL & MySQL',
         'WordPress',
         'Shopify',
         'Responsive Web Design',
