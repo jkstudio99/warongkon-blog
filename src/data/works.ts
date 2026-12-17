@@ -17,11 +17,11 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   loopPlugin,
   workOs,
   researchFirst,
-  designSystem,
   lunioTaiwan,
   lunioLife,
   agenticDelivery,
   gofit,
+  designSystem,
   dashDiet,
   umind,
   dropstock,
@@ -32,7 +32,7 @@ export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = creativeWork;
 
 export const CONCEPT_REBUILDS: ShowcaseItem[] = conceptWork;
 
-export const HOME_SELECTED_WORKS: CaseStudyItem[] = [designSystem, lunioTaiwan, agenticDelivery, gofit];
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, agenticDelivery, gofit, designSystem];
 
 export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE, ...CONCEPT_REBUILDS];
 

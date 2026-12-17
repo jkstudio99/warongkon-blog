@@ -245,7 +245,7 @@ export const FAQ_DATA: {
     },
     {
       question: 'Which tools and technologies do you use?',
-      answer: 'I work with Figma, Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Canva, CapCut, Next.js, Laravel, Express, .NET, WordPress, Shopify, Notion, ClickUp, Obsidian, YouTrack, Miro, and AI tools including ClaudeCode, Codex, ChatGPT, Higgsfield, and Flow.',
+      answer: 'I work with Figma, Adobe Creative Suite (Photoshop, Illustrator, After Effects, Premiere Pro), Canva, CapCut, Next.js, Laravel, Express, .NET, WordPress, Shopify, Notion, ClickUp, Obsidian, YouTrack, Miro, analytics tools (GA4, Google Search Console, Microsoft Clarity), and AI tools including ClaudeCode, Codex, ChatGPT, Higgsfield, Flow, and MiroFish.',
     },
     {
       question: 'What kinds of projects do you work on?',
@@ -360,6 +360,14 @@ export const ABOUT_DATA = {
         {
           label: 'UX/UI & Design System',
           text: 'Designed responsive e-commerce journeys and reusable UI components for lunio.com.tw and luniolife.com.tw, focused on usability, consistency, and conversion.',
+        },
+        {
+          label: 'Data-Driven UX & CRO',
+          text: 'Read GA4, Google Search Console, and Microsoft Clarity to see what people search for, how they use each page, and where they drop off before booking, then turn the findings into prioritized UX fixes.',
+        },
+        {
+          label: 'AI-Assisted Customer Insight',
+          text: 'Work with the Taiwan marketing team’s Claude setup on audience intent and ad messaging, and set up MiroFish, an open-source multi-agent simulator, to explore booking barriers worth testing with real customers.',
         },
         {
           label: 'Frontend Development',
@@ -611,6 +619,10 @@ export const ABOUT_DATA = {
         'Interaction Design',
         'Accessibility (WCAG)',
         'A/B Testing',
+        'Conversion Optimization (CRO)',
+        'Google Analytics 4 (GA4)',
+        'Google Search Console',
+        'Microsoft Clarity',
         'Design Thinking',
         'Design Management',
       ],
@@ -654,6 +666,7 @@ export const ABOUT_DATA = {
         'ChatGPT',
         'Higgsfield',
         'Flow',
+        'MiroFish',
       ],
     },
     {
