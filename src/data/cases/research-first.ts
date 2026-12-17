@@ -27,7 +27,7 @@ export const researchFirst: CaseStudyItem = {
     section('overview', [
       { type: 'p', text: 'A request to move a button sounds straightforward. But a broken confirmation event, a campaign promising instant access and a calendar buried below a form can all produce the same chart. Each calls for a different response.' },
       { type: 'callout', label: 'The brief I designed for', text: 'Can someone on a phone find an available Saturday appointment before sharing a phone number?' },
-      { type: 'p', text: 'So I wrote a playbook with eight stages. Each one produces something the next stage needs, and the last one ends with a new question.' },
+      { type: 'p', text: 'So I wrote a playbook with eight stages. It is the worked example behind Loop, the larger system I designed to connect each round to the next. Each stage produces something the next stage needs, and the last one ends with a new question.' },
       { type: 'images', items: [{ src: loop, alt: 'Eight stages in a loop: brief, evidence, UX, UI, prototype, decision, result and improve', caption: 'One round tests one main hypothesis. The proposed pace is four weeks per round.' }] },
       { type: 'note', text: 'This example illustrates the decision process. The branches, scores and booking scenario are invented. They do not report customer data or test results.' },
     ]),
@@ -120,5 +120,5 @@ export const researchFirst: CaseStudyItem = {
       { type: 'article', href: '/ux-research-methods-by-stage/', label: 'Read how I match a research method to the question, in Thai' },
     ]),
   ],
-  related: ['loop-figma-plugin', 'work-os'],
+  related: ['loop', 'work-os'],
 };

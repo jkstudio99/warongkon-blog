@@ -111,5 +111,5 @@ export const workOs: CaseStudyItem = {
       { type: 'article', href: '/check-handoff-message/', label: 'Read the handoff checklist in Thai' },
     ]),
   ],
-  related: ['loop-figma-plugin', 'research-first-cro'],
+  related: ['loop', 'research-first-cro'],
 };

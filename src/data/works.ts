@@ -1,5 +1,5 @@
 import type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types';
-import { loopPlugin } from './cases/loop';
+import { loop } from './cases/loop';
 import { researchFirst } from './cases/research-first';
 import { workOs } from './cases/work-os';
 import { lunioLife, lunioTaiwan } from './cases/lunio';
@@ -14,7 +14,7 @@ export type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types'
 
 /** The first featured case leads the work grid. */
 export const CASE_STUDIES: CaseStudyItem[] = [
-  loopPlugin,
+  loop,
   workOs,
   researchFirst,
   lunioTaiwan,

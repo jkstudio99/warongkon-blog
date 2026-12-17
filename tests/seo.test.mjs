@@ -1022,7 +1022,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 	test('V2-1: /works/ and all /works/[slug]/ portfolio pages exist with complete metadata, JSON-LD, and 0 broken internal links', () => {
 		const workRoutes = [
 			'works/index.html',
-			'works/loop-figma-plugin/index.html',
+			'works/loop/index.html',
 			'works/work-os/index.html',
 			'works/research-first-cro/index.html',
 			'works/lunio-taiwan-ecommerce/index.html',
@@ -1126,7 +1126,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 
 	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
 		const caseSlugs = [
-			'loop-figma-plugin',
+			'loop',
 			'work-os',
 			'research-first-cro',
 			'lunio-taiwan-ecommerce',
@@ -1224,10 +1224,11 @@ describe('Research and storefront editorial features', () => {
       ['ux-research-before-redesign', 'research-first-cro'],
       ['design-tokens-button-contrast', 'lunio-design-system'],
       ['choose-prototype-with-evidence', 'research-first-cro'],
-      ['build-small-figma-plugin', 'loop-figma-plugin'],
+      ['one-round-one-page-one-number', 'loop'],
+      ['build-small-figma-plugin', 'loop'],
       ['check-handoff-message', 'work-os'],
       ['ux-research-methods-by-stage', 'research-first-cro'],
-      ['figma-chatgpt-feedback', 'loop-figma-plugin'],
+      ['figma-chatgpt-feedback', 'loop'],
       ['design-system-foundations', 'lunio-design-system'],
       ['ai-for-ux-six-skills', 'agentic-design-delivery'],
     ]) {
@@ -1243,12 +1244,12 @@ describe('Research and storefront editorial features', () => {
 
   test('Public stories exclude internal project and tool names', () => {
     const internal = /lunio|loopio|axons?|mirofish|multibrain|nooz|figma\.com|cro-traffic|cro-behavior/i;
-    for (const slug of ['ux-research-before-redesign', 'choose-prototype-with-evidence', 'build-small-figma-plugin', 'check-handoff-message', 'design-system-docs-for-ai', 'checkout-transparency', 'ux-research-methods-by-stage', 'ai-for-ux-six-skills', 'label-ai-in-interfaces']) {
+    for (const slug of ['ux-research-before-redesign', 'choose-prototype-with-evidence', 'one-round-one-page-one-number', 'build-small-figma-plugin', 'check-handoff-message', 'design-system-docs-for-ai', 'checkout-transparency', 'ux-research-methods-by-stage', 'ai-for-ux-six-skills', 'label-ai-in-interfaces']) {
       const prose = readDistFile(slug + '/index.html').match(/<div class="prose\s[\s\S]*?<\/div>/)?.[0];
       assert.ok(prose && prose.length > 1000, slug + ' prose is missing');
       assert.doesNotMatch(prose, internal, slug);
     }
-    for (const slug of ['research-first-cro', 'loop-figma-plugin', 'work-os']) {
+    for (const slug of ['research-first-cro', 'loop', 'work-os']) {
       const article = readDistFile('works/' + slug + '/index.html').match(/<article class="case"[\s\S]*?<\/article>/)?.[0];
       assert.ok(article && article.length > 1000, slug + ' article is missing');
       assert.doesNotMatch(article, internal, slug);
