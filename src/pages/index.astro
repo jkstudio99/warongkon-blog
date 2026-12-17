@@ -24,12 +24,13 @@ const recentPosts = allPosts.slice(0, 8);
 
 const selectedWorksCards = await Promise.all(
 	HOME_SELECTED_WORKS.map(async (item) => {
-		// Cards render at 360-420 CSS px, so 3x screens need up to ~1280w.
-		const widths = [480, 720, 1080, 1280]
+		// Covers show whole, at up to ~690 CSS px wide. They carry small UI text,
+		// so ship enough pixels for 3x phones and 2x laptops.
+		const widths = [720, 1080, 1440, 1920]
 			.filter((width) => width < item.thumbnail.width)
-			.concat(Math.min(item.thumbnail.width, 1280));
+			.concat(Math.min(item.thumbnail.width, 2160));
 		const thumbnails = await Promise.all(
-			widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 84 }))
+			widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 90 }))
 		);
 		return {
 			slug: item.slug,
@@ -43,14 +44,15 @@ const selectedWorksCards = await Promise.all(
 			thumbnailSrc: thumbnails[thumbnails.length - 1].src,
 			thumbnailSrcSet: thumbnails.map((image, index) => `${image.src} ${widths[index]}w`).join(", "),
 			thumbnailAlt: item.thumbnailAlt,
+			thumbnailWidth: item.thumbnail.width,
+			thumbnailHeight: item.thumbnail.height,
 		};
 	})
 );
 
-// The portrait never renders wider than 480 CSS px, so ship 2x/3x-ready
-// variants instead of the full 1254px PNG (843 KB). Quality 95 keeps the
-// photo visually identical while cutting the download by roughly 80%.
-const portraitWidths = [480, 720, 960];
+// The square portrait fills a tall frame, so its height (up to ~810 CSS px)
+// decides how many pixels it needs. 1254 is the full source width.
+const portraitWidths = [480, 720, 960, 1254];
 const portraitVariants = await Promise.all(
 	portraitWidths.map((width) =>
 		getImage({ src: PORTFOLIO_ASSETS.portrait, format: "webp", width, quality: 95 })
@@ -135,7 +137,7 @@ const homeFaqSchema = {
 		as="image"
 		href={portraitSrc}
 		imagesrcset={portraitSrcSet}
-		imagesizes="(max-width: 1199px) 50vw, 480px"
+		imagesizes="(max-width: 1199px) 540px, max(480px, 90vh)"
 		media="(min-width: 810px)"
 		fetchpriority="high"
 	/>

@@ -12,6 +12,8 @@ export interface SelectedWorkCard {
   thumbnailSrc: string;
   thumbnailSrcSet?: string;
   thumbnailAlt: string;
+  thumbnailWidth: number;
+  thumbnailHeight: number;
 }
 
 interface SelectedWorksShowcaseProps {
@@ -125,7 +127,7 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
           </div>
 
           {/* Stacked Cards */}
-          <div className="relative z-10 mx-auto flex w-[calc(100%-32px)] max-w-[780px] flex-col gap-10 min-[810px]:w-[78%] min-[1200px]:w-[62%] min-[1200px]:max-w-[780px] min-[1200px]:gap-0">
+          <div className="relative z-10 mx-auto flex w-[calc(100%-32px)] max-w-[720px] flex-col gap-10 min-[810px]:w-[82%] min-[1200px]:w-[76%] min-[1200px]:max-w-[1080px] min-[1200px]:gap-0">
             {items.map((item, index) => (
               <div
                 key={item.slug}
@@ -141,30 +143,30 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                   data-work-card
                   aria-labelledby={`selected-work-title-${item.slug}`}
                   className="group relative w-full scroll-mt-24 overflow-hidden border border-[#c6c6c6] bg-[#faf9f5] p-4 shadow-[0_16px_40px_-14px_rgba(26,28,28,0.14)] transition-colors duration-300 hover:bg-[#f4f3ee]"
-                  style={{ transformOrigin: "center center", willChange: "transform" }}
+                  style={{ transformOrigin: "center center" }}
                 >
                   <a
                     href={`/works/${item.slug}/`}
-                    className="relative z-10 grid grid-cols-1 gap-6 text-inherit no-underline outline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c45600] min-[810px]:grid-cols-2 min-[1200px]:gap-7"
+                    className="relative z-10 grid grid-cols-1 gap-6 text-inherit no-underline outline-offset-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c45600] min-[1200px]:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] min-[1200px]:gap-8"
                   >
                     <div
-                      className="overflow-hidden border border-[#c6c6c6]"
+                      className="self-center overflow-hidden border border-[#c6c6c6]"
                       style={{ backgroundColor: item.cardBg }}
                     >
                       <img
                         src={item.thumbnailSrc}
                         srcSet={item.thumbnailSrcSet}
-                        sizes="(max-width: 809px) calc(100vw - 64px), (max-width: 1199px) 39vw, 676px"
+                        sizes="(max-width: 809px) calc(100vw - 66px), (max-width: 1199px) 688px, 800px"
                         alt={item.thumbnailAlt}
-                        width={720}
-                        height={540}
+                        width={item.thumbnailWidth}
+                        height={item.thumbnailHeight}
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none min-[810px]:h-full min-[810px]:min-h-[260px] min-[1200px]:h-[380px] min-[1200px]:aspect-auto"
+                        className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transform-none"
                       />
                     </div>
 
-                    <div className="flex min-w-0 flex-col items-start justify-center gap-3.5 pb-3 min-[810px]:gap-4 min-[810px]:py-4">
+                    <div className="flex min-w-0 flex-col items-start justify-center gap-3.5 pb-3 min-[810px]:gap-4 min-[1200px]:py-4 min-[1200px]:pr-4">
                       <h3
                         id={`selected-work-title-${item.slug}`}
                         className="font-serif text-[20px] font-medium leading-[1.25] tracking-[-0.03em] text-[#1a1c1c] min-[810px]:text-[24px]"
