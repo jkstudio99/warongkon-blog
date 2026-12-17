@@ -6,11 +6,6 @@ import { ABOUT_DATA } from "../data/portfolio";
 import ContactSection from "../components/portfolio/ContactSection.astro";
 import RevealText from "../components/portfolio/RevealText.astro";
 
-const exportedSkills = [
-  { label: "User Interface", skills: ["Conference Booth Design", "Professional Logo Design", "Brand Guidelines", "Icon Design", "Mockup", "Business Card", "Brochure", "Typography", "Well Structured Layout Practice"] },
-  { label: "User Research and Strategy", skills: ["Primary User Research", "Double Diamond Process", "User Personas", "User Journey Map", "User Flow", "Information Architecture", "Competitive Analysis", "User Interviews", "A/B Testing", "Heuristic Evaluation"] },
-  { label: "Branding", skills: ["Professional Logo Design", "Brand guidelines", "Icon Design", "Mockup", "Business card", "Brochure", "Conference Booth Design", "Social media Post", "Illustration", "Story board design", "Packaging Design and Other Merchadise"] },
-];
 const fullTime = ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() !== "cocosymbiosis");
 const freelance = [...ABOUT_DATA.fullTimeExperience.filter(job => job.company.toLowerCase() === "cocosymbiosis"), ...ABOUT_DATA.freelanceExperience];
 
@@ -120,7 +115,7 @@ const breadcrumbSchema = {
    <section class="about-section">
     <div class="about-section-inner">
      <RevealText as="h2" text="Core Skills" />
-     {exportedSkills.map(category => <details class="about-skill"><summary>{category.label}<svg class="about-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9L12 15.5L19 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="details-body"><div class="details-inner"><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></div></div></details>)}
+     {ABOUT_DATA.coreSkillCategories.map(category => <details class="about-skill"><summary>{category.label}<svg class="about-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 9L12 15.5L19 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="details-body"><div class="details-inner"><ul>{category.skills.map(skill => <li>{skill}</li>)}</ul></div></div></details>)}
     </div>
    </section>
    <section class="about-section about-section-hobbies">
