@@ -51,8 +51,6 @@ import img48 from '@src/assets/portfolio/showcase/bigc/lineshop-mooncake.webp';
 import img49 from '@src/assets/portfolio/showcase/bigc/fwp-broadcast.webp';
 import img50 from '@src/assets/portfolio/showcase/bigc/fwp-facebook.webp';
 import img51 from '@src/assets/portfolio/showcase/bigc/fwp-lineshop.webp';
-import img52 from '@src/assets/portfolio/showcase/bigc/tiktok-pimrypie.webp';
-import img53 from '@src/assets/portfolio/showcase/bigc/tiktok-partners.webp';
 import img54 from '@src/assets/portfolio/showcase/bigc/live-88.webp';
 import img55 from '@src/assets/portfolio/showcase/bigc/live-midmonth.webp';
 import img56 from '@src/assets/portfolio/showcase/bigc/live-payday.webp';
@@ -159,10 +157,6 @@ export const bigcSections: ShowcaseSection[] = [
     ] },
   ] },
   { id: "tiktok", title: "TikTok Live", groups: [
-    { title: "Big C × Pimrypie and brand partners", columns: 2, images: [
-      { src: img52, alt: "Pink TikTok Live poster with the host Pimrypie", caption: "Big C × Pimrypie" },
-      { src: img53, alt: "Six TikTok Live posters for Nivea, Pantene, Testo, PCG, summer and payday themes", caption: "Brand partner live streams" },
-    ] },
     { title: "Live interface frames", columns: 3, images: [
       { src: img54, alt: "TikTok Live overlay for the 8.8 campaign", caption: "8.8" },
       { src: img55, alt: "TikTok Live overlay for a mid-month sale", caption: "Mid Month Sale" },

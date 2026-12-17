@@ -82,8 +82,8 @@ export const HERO_DATA = {
   ctaTarget: '_blank',
   metrics: [
     { value: '5', suffix: '+', label: 'YEARS' },
-    { value: '25', suffix: '+', label: 'CLIENTS' },
-    { value: '20', suffix: '+', label: 'PROJECTS' },
+    { value: '6', suffix: '', label: 'COMPANIES' },
+    { value: '9', suffix: '', label: 'CASE STUDIES' },
   ],
 };
 
@@ -194,9 +194,9 @@ export const BENTO_DATA = {
   collaborationEyebrow: 'COLLABORATION',
   collaborationTitle: 'Cross-functional Workflow',
   collaborationBody: 'Aligning marketing, design, and web development teams across Bangkok and regional markets.',
-  projectsCount: '20',
-  projectsTitle: 'Projects Shipped',
-  projectsBody: 'Delivered across e-commerce brands, fintech localization, and digital products.',
+  projectsCount: '9',
+  projectsTitle: 'Case Studies',
+  projectsBody: 'Across e-commerce, design systems, health and business software.',
   languagesEyebrow: 'LANGUAGES',
   languages: ['THAILAND', 'ENGLISH'],
   countryFlags: [

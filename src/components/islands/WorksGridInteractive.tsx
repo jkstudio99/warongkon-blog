@@ -254,7 +254,7 @@ export default function WorksGridInteractive({
             </p>
             {isAll ? (
               <>
-                <WorkGroup heading="Featured projects" items={featured} />
+                <WorkGroup heading="Featured projects" items={featured} lead />
                 <WorkGroup heading="More case studies" items={more} className="mt-[96px] max-md:mt-[64px]" />
               </>
             ) : (

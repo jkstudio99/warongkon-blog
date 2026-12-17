@@ -148,7 +148,7 @@ export const dashDiet: CaseStudyItem = {
     'A web app that lets people with high blood pressure or diabetes log a meal from a photo, check the AI result and see how it fits the DASH diet.',
   category: 'Software Product',
   categories: ['Software Product', 'AI & Automation', 'UX/UI & Mobile'],
-  featured: true,
+  featured: false,
   year: '2025',
   role: 'Product & UX/UI Design',
   context: 'Faculty of Nursing, Naresuan University',
