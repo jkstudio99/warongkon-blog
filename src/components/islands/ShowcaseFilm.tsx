@@ -30,7 +30,7 @@ export default function ShowcaseFilm({ title, film, poster, descriptionId }: Pro
     <div className="relative" data-showcase-film="">
       <video
         ref={video}
-        className="block aspect-square w-full bg-black"
+        className="block aspect-video w-full bg-black"
         controls={!showPoster} playsInline muted preload="none"
         poster={poster} src={film.src}
         aria-label={`${title}, silent motion graphic, ${film.seconds} seconds`}

@@ -11,8 +11,9 @@ const SITE_URL = process.env.SITE_URL || 'https://warongkon.dev';
 
 // Short creative galleries and the retired concept page are noindex.
 const NOINDEX_WORKS = new Set([
-	'/works/brezi-cold-brew/',
-	'/works/lunio-boot-motion/',
+	'/works/exness/',
+	'/works/bigc/',
+	'/works/jdcentral/',
 	'/works/yellowthing-identity/',
 	'/works/kmp-digital-identity/',
 	'/works/pulse-festival/',

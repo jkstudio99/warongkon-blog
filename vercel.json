@@ -37,6 +37,16 @@
       "source": "/works/nomad-reel/",
       "destination": "/works/#showcase",
       "permanent": true
+    },
+    {
+      "source": "/works/brezi-cold-brew/",
+      "destination": "/works/#showcase",
+      "permanent": true
+    },
+    {
+      "source": "/works/lunio-boot-motion/",
+      "destination": "/works/#showcase",
+      "permanent": true
     }
   ],
   "headers": [

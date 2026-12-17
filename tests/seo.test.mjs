@@ -1031,8 +1031,9 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			'works/dropstock/index.html',
 			'works/umind-app/index.html',
 			'works/desket-ticketwise/index.html',
-			'works/brezi-cold-brew/index.html',
-			'works/lunio-boot-motion/index.html',
+			'works/exness/index.html',
+			'works/bigc/index.html',
+			'works/jdcentral/index.html',
 			'works/yellowthing-identity/index.html',
 			'works/kmp-digital-identity/index.html'
 		];
@@ -1075,25 +1076,25 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		}
 	});
 
-	test('Creative showcase links to four galleries and offers two local films on demand', () => {
+	test('Creative showcase links to five galleries and offers one local film on demand', () => {
 		const listing = readDistFile('works/index.html');
 		const section = listing.match(/<section[^>]+id="showcase"[^>]*>([\s\S]*?)<\/section>/)?.[1];
 		assert.ok(section);
 		assert.equal((section.match(/Multidisciplinary Showcase/g) || []).length, 1);
-		assert.equal(findTags(section, 'article').length, 4);
-		assert.equal(findTags(section, 'video').length, 2);
+		assert.equal(findTags(section, 'article').length, 5);
+		assert.equal(findTags(section, 'video').length, 1);
 		const redirects = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8')).redirects;
-		for (const retired of ['pulse-festival', 'liceria-co', 'nomad-reel']) {
+		for (const retired of ['pulse-festival', 'liceria-co', 'nomad-reel', 'brezi-cold-brew', 'lunio-boot-motion']) {
 			const source = `/works/${retired}/`;
 			assert.ok(!listing.includes(source));
 			assert.ok(redirects.some(r => r.source === source && r.destination === '/works/#showcase'));
 		}
-		for (const slug of ['brezi-cold-brew', 'lunio-boot-motion', 'yellowthing-identity', 'kmp-digital-identity']) {
+		for (const slug of ['exness', 'bigc', 'jdcentral', 'yellowthing-identity', 'kmp-digital-identity']) {
 			assert.ok(section.includes(`href="/works/${slug}/"`));
 			const html = readDistFile(`works/${slug}/index.html`);
 			for (const { attrs } of findTags(html, 'img')) assert.ok('alt' in attrs);
 			const films = findTags(html, 'video');
-			assert.equal(films.length, ['brezi-cold-brew', 'lunio-boot-motion'].includes(slug) ? 1 : 0);
+			assert.equal(films.length, slug === 'bigc' ? 1 : 0);
 			for (const { attrs } of films) {
 				assert.ok(section.includes(attrs.src));
 				assert.ok('controls' in attrs && 'playsinline' in attrs && !('autoplay' in attrs));
@@ -1115,7 +1116,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			'desket-ticketwise',
 			'luniolife-taiwan-ecommerce'
 		];
-		const hiddenSlugs = ['brezi-cold-brew', 'lunio-boot-motion', 'yellowthing-identity', 'kmp-digital-identity', 'flowpay-fintech'];
+		const hiddenSlugs = ['exness', 'bigc', 'jdcentral', 'yellowthing-identity', 'kmp-digital-identity', 'flowpay-fintech'];
 		const sitemapXml = readDistFile('sitemap.xml');
 		const listing = readDistFile('works/index.html');
 		const sectionIds = ['overview', 'discover', 'define', 'ideate', 'design', 'validate', 'deliver', 'outcome', 'reflection'];
