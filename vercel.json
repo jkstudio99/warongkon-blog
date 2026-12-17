@@ -22,6 +22,21 @@
       "source": "/blog/",
       "destination": "/posts/",
       "permanent": true
+    },
+    {
+      "source": "/works/pulse-festival/",
+      "destination": "/works/#showcase",
+      "permanent": true
+    },
+    {
+      "source": "/works/liceria-co/",
+      "destination": "/works/#showcase",
+      "permanent": true
+    },
+    {
+      "source": "/works/nomad-reel/",
+      "destination": "/works/#showcase",
+      "permanent": true
     }
   ],
   "headers": [

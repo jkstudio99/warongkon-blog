@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { CharBlurReveal } from "./FramerTextReveal";
+import ShowcaseFilm from "./ShowcaseFilm";
+import type { ShowcaseItem } from "@src/data/case-study-types";
 
 export interface WorksGridCardItem {
   slug: string;
@@ -18,6 +19,7 @@ export interface WorksGridCardItem {
   categories: string[];
   featured: boolean;
   ctaLabel: string;
+  showcase?: Pick<ShowcaseItem, "category" | "motion">;
 }
 
 interface WorksGridInteractiveProps {
@@ -39,6 +41,38 @@ function DiagonalArrowIcon() {
   );
 }
 
+function CreativeCard({ item }: { item: WorksGridCardItem }) {
+  const film = item.showcase?.motion;
+  const href = `/works/${item.slug}/`;
+  return (
+    <article className="min-w-0">
+      {film ? (
+        <ShowcaseFilm title={item.title} film={film} poster={item.thumbnailSrc} descriptionId={item.slug + "-description"} />
+      ) : (
+        <a href={href} className="block focus-visible:outline-brand-orange-dark">
+          <img
+            src={item.thumbnailSrc} srcSet={item.thumbnailSrcSet}
+            sizes="(max-width: 767px) 100vw, (max-width: 1279px) 55vw, 600px"
+            alt={item.thumbnailAlt} width={960} height={600} loading="lazy"
+            className="aspect-[8/5] w-full object-cover"
+          />
+        </a>
+      )}
+      {film && <p className="sr-only" id={item.slug + "-description"}>{film.description}</p>}
+      <a href={href} className="group block pt-4 text-ink no-underline focus-visible:outline-brand-orange-dark">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 text-[14px] text-ink-muted">
+          <span>{item.showcase?.category}</span>
+          <span className="font-mono">{item.year}</span>
+        </div>
+        <h3 className="mt-2 flex items-center justify-between gap-2 font-serif text-[28px] font-medium leading-tight tracking-[-0.025em] group-hover:text-brand-orange-deep max-md:text-[22px]">
+          {item.title}<ArrowUpRight size={24} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-brand-orange-dark" />
+        </h3>
+        <p className="mt-2 text-[16px] leading-normal text-ink-secondary max-md:text-[15px]">{item.summary}</p>
+      </a>
+    </article>
+  );
+}
+
 function WorkShowcaseCard({
   item,
   index,
@@ -49,6 +83,7 @@ function WorkShowcaseCard({
   lead?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
+  if (item.showcase) return <CreativeCard item={item} />;
 
   return (
     <motion.article
@@ -228,7 +263,7 @@ export default function WorksGridInteractive({
       </section>
 
       {/* Multidisciplinary Showcase 1440px Blueprint Frame */}
-      {isAll && <section aria-labelledby="showcase-heading" lang="en" className="w-full bg-[#faf9f5]">
+      {isAll && <section id="showcase" aria-labelledby="showcase-heading" lang="en" className="w-full scroll-mt-16 bg-[#faf9f5]">
         <div className="mx-auto max-w-[1440px] border-x border-t border-[#c6c6c6] px-[32px] py-[64px] max-md:px-[16px] max-md:py-[48px]">
           <div className="mx-auto flex max-w-[1200px] flex-col gap-[32px] max-md:gap-[24px]">
             <header className="flex flex-col gap-[12px]">
@@ -236,20 +271,16 @@ export default function WorksGridInteractive({
                 id="showcase-heading"
                 className="font-serif text-[48px] font-medium leading-[1.2] tracking-[-0.04em] text-[#1a1c1c] max-lg:text-[38px] max-md:text-[32px]"
               >
-                <CharBlurReveal
-                  text="Multidisciplinary Showcase"
-                  trigger="inView"
-                  stagger={0.03}
-                />
+                Multidisciplinary Showcase
               </h2>
               <p className="font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#5d5f5f] max-lg:text-[24px] max-md:text-[20px]">
-                Posters, brand identity, packaging and video
+                Graphic design &amp; motion graphics
               </p>
             </header>
 
-            <div className="grid grid-cols-2 gap-[32px] max-lg:gap-[20px] max-md:grid-cols-1 max-md:gap-[16px]">
-              {showcaseItems.map((item, idx) => (
-                <WorkShowcaseCard key={item.slug} item={item} index={idx} />
+            <div className="grid grid-cols-2 gap-x-8 gap-y-12 max-lg:gap-x-5 max-md:grid-cols-1 max-md:gap-y-9">
+              {showcaseItems.map((item) => (
+                <CreativeCard key={item.slug} item={item} />
               ))}
             </div>
           </div>

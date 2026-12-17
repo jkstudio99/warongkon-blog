@@ -9,7 +9,7 @@ import waveFallbackImg from "@src/assets/portfolio/noxsEIoC9E7QRrQcSBwa0gHRVU.pn
 
 const title = "Selected Works & Case Studies | Warongkon Fukthongyoo";
 const description =
-  "Case studies in software, e-commerce, design systems and AI-assisted delivery by Warongkon Fukthongyoo, covering research, product design and front-end development.";
+  "Case studies in software, e-commerce, design systems and AI-assisted delivery by Warongkon Fukthongyoo, covering research, product design and front-end development, plus selected graphic design and motion graphics.";
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/works/`;
@@ -55,6 +55,7 @@ const [waveFallbackOpt, resolvedStudies, resolvedShowcase] = await Promise.all([
         categories: item.categories,
         featured: false,
         ctaLabel: "View Project",
+        showcase: { category: item.category, motion: item.motion },
       };
     })
   ),

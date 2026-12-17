@@ -1031,9 +1031,10 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			'works/dropstock/index.html',
 			'works/umind-app/index.html',
 			'works/desket-ticketwise/index.html',
-			'works/pulse-festival/index.html',
-			'works/liceria-co/index.html',
-			'works/nomad-reel/index.html'
+			'works/brezi-cold-brew/index.html',
+			'works/lunio-boot-motion/index.html',
+			'works/yellowthing-identity/index.html',
+			'works/kmp-digital-identity/index.html'
 		];
 
 		for (const relPath of workRoutes) {
@@ -1074,6 +1075,34 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		}
 	});
 
+	test('Creative showcase links to four galleries and offers two local films on demand', () => {
+		const listing = readDistFile('works/index.html');
+		const section = listing.match(/<section[^>]+id="showcase"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+		assert.ok(section);
+		assert.equal((section.match(/Multidisciplinary Showcase/g) || []).length, 1);
+		assert.equal(findTags(section, 'article').length, 4);
+		assert.equal(findTags(section, 'video').length, 2);
+		const redirects = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'vercel.json'), 'utf8')).redirects;
+		for (const retired of ['pulse-festival', 'liceria-co', 'nomad-reel']) {
+			const source = `/works/${retired}/`;
+			assert.ok(!listing.includes(source));
+			assert.ok(redirects.some(r => r.source === source && r.destination === '/works/#showcase'));
+		}
+		for (const slug of ['brezi-cold-brew', 'lunio-boot-motion', 'yellowthing-identity', 'kmp-digital-identity']) {
+			assert.ok(section.includes(`href="/works/${slug}/"`));
+			const html = readDistFile(`works/${slug}/index.html`);
+			for (const { attrs } of findTags(html, 'img')) assert.ok('alt' in attrs);
+			const films = findTags(html, 'video');
+			assert.equal(films.length, ['brezi-cold-brew', 'lunio-boot-motion'].includes(slug) ? 1 : 0);
+			for (const { attrs } of films) {
+				assert.ok(section.includes(attrs.src));
+				assert.ok('controls' in attrs && 'playsinline' in attrs && !('autoplay' in attrs));
+				assert.equal(attrs.preload, 'none');
+				for (const file of [attrs.src, attrs.poster]) assert.ok(fs.statSync(path.join(DIST_DIR, file)).size > 0);
+			}
+		}
+	});
+
 	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
 		const caseSlugs = [
 			'lunio-taiwan-ecommerce',
@@ -1086,7 +1115,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			'desket-ticketwise',
 			'luniolife-taiwan-ecommerce'
 		];
-		const hiddenSlugs = ['pulse-festival', 'liceria-co', 'nomad-reel', 'flowpay-fintech'];
+		const hiddenSlugs = ['brezi-cold-brew', 'lunio-boot-motion', 'yellowthing-identity', 'kmp-digital-identity', 'flowpay-fintech'];
 		const sitemapXml = readDistFile('sitemap.xml');
 		const listing = readDistFile('works/index.html');
 		const sectionIds = ['overview', 'discover', 'define', 'ideate', 'design', 'validate', 'deliver', 'outcome', 'reflection'];

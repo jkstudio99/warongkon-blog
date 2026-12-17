@@ -91,6 +91,11 @@ export interface ShowcaseItem {
   brief: string;
   approach: string;
   gallery: CaseImage[];
+  motion?: {
+    src: string;
+    seconds: number;
+    description: string;
+  };
 }
 
 export type WorkEntry = CaseStudyItem | ShowcaseItem;
