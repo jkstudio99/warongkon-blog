@@ -173,9 +173,9 @@ export const designSystem: CaseStudyItem = {
   liveLabel: 'Open the documentation',
   cardBg: '#faf9f5',
   thumbnail: coverLunioDesignSystem,
-  thumbnailAlt: 'Component library page beside one button shown in five brand themes',
+  thumbnailAlt: 'Lunio design system home page on desktop and phone',
   coverImage: coverLunioDesignSystem,
-  coverAlt: 'Component library page beside one button shown in five brand themes',
+  coverAlt: 'Lunio design system home page on desktop and phone',
   sections: [
     section('overview', [
       { type: 'p', text: 'I wanted a designer to be able to change the brand of a checkout screen without redrawing a button or asking a developer to make a copy. The tricky part was the orange theme. Keeping the white label from the blue button dropped text contrast from 8.13:1 to 2.64:1.' },
@@ -255,5 +255,5 @@ export const designSystem: CaseStudyItem = {
       ] },
     ]),
   ],
-  related: ['lunio-taiwan-ecommerce', 'agentic-design-delivery', 'dropstock'],
+  related: ['loopio-design-system', 'lunio-taiwan-ecommerce', 'agentic-design-delivery'],
 };

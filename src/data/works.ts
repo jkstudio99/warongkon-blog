@@ -4,6 +4,7 @@ import { researchFirst } from './cases/research-first';
 import { workOs } from './cases/work-os';
 import { lunioLife, lunioTaiwan } from './cases/lunio';
 import { agenticDelivery, designSystem } from './cases/ai-systems';
+import { loopioDesignSystem } from './cases/loopio';
 import { dashDiet, gofit, umind } from './cases/health';
 import { desketTicketwise, dropstock } from './cases/platforms';
 
@@ -18,6 +19,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   researchFirst,
   loop,
   lunioLife,
+  loopioDesignSystem,
   designSystem,
   workOs,
   agenticDelivery,
@@ -32,7 +34,7 @@ export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = creativeWork;
 
 export const CONCEPT_REBUILDS: ShowcaseItem[] = conceptWork;
 
-export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, researchFirst, loop, designSystem];
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, researchFirst, loop, loopioDesignSystem];
 
 export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE, ...CONCEPT_REBUILDS];
 
