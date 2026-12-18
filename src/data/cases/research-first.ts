@@ -51,6 +51,14 @@ export const researchFirst: CaseStudyItem = {
         'Have a second reviewer rerun the main query. My review rule pauses the brief if the figures differ by more than 5%. This checks reproducibility, not statistical significance.',
       ] },
       { type: 'p', text: 'AI can flag missing fields and suggest competing explanations. I keep raw data local, use read-only sources and give simulations only public page content. A person reviews the aggregate brief before sharing it.' },
+      { type: 'h3', text: 'What the final plan locked in' },
+      { type: 'p', text: 'The playbook was then applied to a real storefront page for a Taiwan mattress brand. The final plan, CRO-001, fixed the questions and the measures before any design work started.' },
+      { type: 'list', items: [
+        'Ten hypotheses on why people from ads do not book, grouped as ads, page or measuring. None counts as confirmed until it is checked.',
+        'One main number: mobile sessions that open the page and book in the same session. It is always read in three groups: the campaign feeding the page, other ads, and visitors who did not come from ads.',
+        'Show-ups confirm the main number, and two early signals, reaching the form and submitting it, show movement sooner. Guardrails cover speed, failed submits and the rate for non-ad visitors.',
+        'Eight tracking points. Two already exist, four are installed before the page changes so there are 14 days of baseline, and two ship with the change.',
+      ] },
     ]),
     section('ideate', [
       { type: 'p', text: 'Three colours of the same button would teach us very little. Each prototype has to carry a different belief about why people stop.' },
@@ -103,7 +111,7 @@ export const researchFirst: CaseStudyItem = {
     ]),
     { ...section('outcome', [
       { type: 'p', text: 'The deliverable is a reusable playbook, a one-page brief, a scorecard and a decision log. I have not run a full round with it yet, so there is no result to claim.' },
-      { type: 'p', text: 'To measure a round, I would rerun the same query over equal windows with matching weekdays. Alongside the completion rate I would watch page speed, dead taps and the final submit step. A gain that slows the page or breaks the form does not count as a win.' },
+      { type: 'p', text: 'To measure a round, I install the events first, collect 14 days of baseline, change the page, then read the same query over the next 14 days with matching weekdays. Alongside the completion rate I would watch page speed, dead taps and the final submit step. A gain that slows the page or breaks the form does not count as a win.' },
       { type: 'note', text: 'If a promotion starts on launch day, a before-and-after comparison cannot isolate the effect of the redesign.' },
       { type: 'h3', text: 'Four questions that close a round' },
       { type: 'list', ordered: true, items: [
@@ -115,6 +123,7 @@ export const researchFirst: CaseStudyItem = {
     ]), title: 'Measurement plan' },
     section('reflection', [
       { type: 'p', text: 'The line I care about most in a design review is the one between what we saw and what we inferred. “Tapped the branch name twice” belongs on the flow. “Wanted a Saturday slot” belongs on the list of questions for the next conversation.' },
+      { type: 'article', href: '/portfolio/loop/loop-ux-research.pdf', label: 'Open the final CRO research deck as a PDF', lang: 'en' },
       { type: 'article', href: '/ux-research-before-redesign/', label: 'Read the booking example in Thai' },
       { type: 'article', href: '/choose-prototype-with-evidence/', label: 'Read how I choose between three prototypes, in Thai' },
       { type: 'article', href: '/ux-research-methods-by-stage/', label: 'Read how I match a research method to the question, in Thai' },
