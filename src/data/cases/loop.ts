@@ -11,6 +11,15 @@ import match from '@src/assets/portfolio/cases/loop-match.png';
 import track from '@src/assets/portfolio/cases/loop-track.png';
 import coverLoop from '@src/assets/portfolio/covers/loop.webp';
 
+const deckFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/portfolio/cases/loop-deck/*.webp', { eager: true });
+const slide = (name: string) => {
+  const hit = Object.entries(deckFiles).find(([k]) => k.endsWith(`/${name}.webp`));
+  if (!hit) throw new Error(`Missing slide ${name}`);
+  return hit[1].default;
+};
+const slides = (deck: string, alts: string[]) =>
+  alts.map((alt, i) => ({ src: slide(`${deck}-${String(i + 1).padStart(2, '0')}`), alt }));
+
 export const loop: CaseStudyItem = {
   kind: 'case-study',
   slug: 'loop',
@@ -141,6 +150,72 @@ export const loop: CaseStudyItem = {
         'The Figma plugin and its test scripts',
       ] },
     ]),
+    {
+      id: 'decks',
+      title: 'The slide decks',
+      blocks: [
+        { type: 'p', text: 'Loop is shared as four short decks. These are the web versions: the layouts and words are the same, but logos, photos of people and stores, names and links have been taken out. Names are replaced with roles, and store photos with a grey box.' },
+        { type: 'h3', text: 'CRO plan' },
+        { type: 'p', text: 'The big picture: how sales grow, the eight steps, which pages come first and what happens after launch.' },
+        { type: 'images', cols: 2, items: slides('cro', [
+          'Cover of the CRO plan with a booking form between problem and evidence icons',
+          'Summary: one round, one page, one number, with what is done, in progress, found and next',
+          'Four ways to grow sales: right visitors, decision, order value and return, each with its measure and data source',
+          'Eight steps in two rows with the three points where people decide',
+          'A table of 206 site links in page groups, with each group’s job and what to check in GA4',
+          'Step 2: six places to ask, six checks and how the data is kept private',
+          'Step 4: who designs, what each screen must include and four checks before handoff',
+          'A calendar from late December to Lunar New Year: collect, prototype, launch and measure',
+          'A 2027 plan that changes one page template at a time, with status for each round',
+          'After launch: pull the data, recheck it and compare before and after on days 3, 7 and 14',
+          'A shared sheet where each requirement code links the flow box, the pass condition and the tracking event',
+        ]) },
+        { type: 'article', href: '/portfolio/loop/loop-cro-plan.pdf', label: 'Open the CRO plan as a PDF', lang: 'en' },
+        { type: 'h3', text: 'UX research, step by step' },
+        { type: 'p', text: 'One booking example taken through the research steps, from questions to a test with five people.' },
+        { type: 'images', cols: 2, items: slides('research', [
+          'Cover of the UX research deck with a phone showing a store booking screen',
+          'Seven research steps, each ending with an output and a status',
+          'Six research questions with the answer so far and how sure it is',
+          'The real path from an ad to a booking, with the two drop-off points circled',
+          'Six possible reasons people miss the form, each with a confidence level',
+          'Three ways to put a booking button on the first screen, shown on phone mockups',
+          'Five test tasks for people in Taiwan, each with a pass condition, next to the booking form',
+          'Three numbers to watch: bookings, people reaching the form, and speed and errors',
+        ]) },
+        { type: 'article', href: '/portfolio/loop/loop-ux-research.pdf', label: 'Open the UX research deck as a PDF', lang: 'en' },
+        { type: 'h3', text: 'Growth map' },
+        { type: 'p', text: 'Thirty-eight possible causes in eleven groups, compared with four rivals and ranked by impact, evidence and effort.' },
+        { type: 'images', cols: 2, items: slides('growth', [
+          'Cover of the growth map with a store booking screen between causes and rivals icons',
+          'Summary: buyers take all the risk, with what to fix now, where we win and what to measure first',
+          'Eleven groups of causes, 38 factors in total',
+          'A table comparing trial, returns, warranty, delivery and price with four rivals',
+          'Four ways to offer a trial and what each would cost to check',
+          'Places where two pages give different answers about returns, discounts and delivery',
+          'The main image on key pages loads late, with load times for each page',
+          'Reviews today, what rivals show and what to try',
+          'Strengths the store already has but does not say clearly',
+          'Who the ads, LINE and AI search bring in, and who is not ready to buy',
+          'The top twelve fixes ranked by impact, evidence and effort',
+          'Four unknowns that could change the order, and who to ask',
+        ]) },
+        { type: 'article', href: '/portfolio/loop/loop-growth-map.pdf', label: 'Open the growth map as a PDF', lang: 'en' },
+        { type: 'h3', text: 'Figma plugin' },
+        { type: 'p', text: 'The plugin deck is in Thai. It covers the four tabs and a two-week trial.' },
+        { type: 'images', cols: 2, items: slides('plugin', [
+          'Cover of the plugin deck with the plugin panel and its four tabs',
+          'Small daily tasks the plugin helps with, before and after',
+          'The Reviews tab: what customers get stuck on, before designing',
+          'The Copy tab: button text that says what happens next',
+          'The Match tab: picking an existing component from the design system',
+          'The Track tab: drafting a GA4 event for a design',
+          'A two-week trial: what to measure, who tries it and when it passes',
+          'Where the plugin stands today and what comes next',
+        ]) },
+        { type: 'article', href: '/portfolio/loop/loop-figma-plugin-th.pdf', label: 'Open the plugin deck as a PDF, in Thai' },
+      ],
+    },
     { ...section('outcome', [
       { type: 'p', text: 'The whole path now exists, from the first question to the day 14 check. The next milestone is to finish one full round with it.' },
       { type: 'p', text: 'I will judge Loop itself by three things: whether the round reaches a clear answer, whether someone who missed the meetings can follow the decision, and how much time the checks add.' },

@@ -34,7 +34,7 @@ const meta = [
           {s.blocks.map((b) => {
             switch (b.type) {
               case 'theme-demo': return <ThemeDemo />;
-              case 'article': return <p class="note"><a href={b.href} hreflang="th">{b.label}</a></p>;
+              case 'article': return <p class="note"><a href={b.href} hreflang={b.lang ?? 'th'}>{b.label}</a></p>;
               case 'p': return <p>{b.text}</p>;
               case 'h3': return <h3>{b.text}</h3>;
               case 'list': return b.ordered
