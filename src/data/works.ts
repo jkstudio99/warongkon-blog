@@ -15,11 +15,11 @@ export type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types'
 /** The first featured case leads the work grid. */
 export const CASE_STUDIES: CaseStudyItem[] = [
   lunioTaiwan,
+  researchFirst,
+  loop,
   lunioLife,
   designSystem,
-  loop,
   workOs,
-  researchFirst,
   agenticDelivery,
   gofit,
   dashDiet,
