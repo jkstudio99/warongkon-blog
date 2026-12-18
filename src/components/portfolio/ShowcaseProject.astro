@@ -55,7 +55,7 @@ const number = (id: string) => String(parts.findIndex((p) => p.id === id) + 1).p
       ))}
     </section>
   ))}
-  <nav aria-label={concept ? 'More concept rebuilds' : 'More creative work'}><a href={concept ? '/works/#concepts' : '/works/#showcase'}>{concept ? 'Back to concept rebuilds' : 'Back to showcase'}</a>{more.map((w) => <a href={`/works/${w.slug}/`}>{w.title}</a>)}</nav>
+  <nav aria-label={concept ? 'More concept rebuilds' : 'More creative work'}><a href={concept ? '/works/' : '/works/#showcase'}>{concept ? 'Back to all work' : 'Back to showcase'}</a>{more.map((w) => <a href={`/works/${w.slug}/`}>{w.title}</a>)}</nav>
 </article>
 <ContactSection />
 <style>

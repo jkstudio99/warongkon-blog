@@ -20,9 +20,9 @@ export const researchFirst: CaseStudyItem = {
   team: 'Design, marketing and engineering',
   cardBg: '#102f2c',
   thumbnail: coverResearchFirstCro,
-  thumbnailAlt: 'One problem, three prototypes: three phones labelled A, B and C on dark green',
+  thumbnailAlt: 'Large A · B · C wordmark on a dark green glow over three prototype cards: quick win, branch first and booking first',
   coverImage: coverResearchFirstCro,
-  coverAlt: 'One problem, three prototypes: three phones labelled A, B and C on dark green',
+  coverAlt: 'Large A · B · C wordmark on a dark green glow over three prototype cards: quick win, branch first and booking first',
   sections: [
     section('overview', [
       { type: 'p', text: 'A request to move a button sounds straightforward. But a broken confirmation event, a campaign promising instant access and a calendar buried below a form can all produce the same chart. Each calls for a different response.' },

@@ -37,9 +37,9 @@ export const loop: CaseStudyItem = {
   team: 'Solo, with AI support',
   cardBg: '#002355',
   thumbnail: coverLoop,
-  thumbnailAlt: 'Four Loop plugin screens side by side on orange, yellow, lilac and green: Reviews, Copy, Match and Track',
+  thumbnailAlt: 'Large loop wordmark on an orange, yellow, lilac and green glow over four plugin screens: Reviews, Copy, Match and Track',
   coverImage: coverLoop,
-  coverAlt: 'Four Loop plugin screens side by side on orange, yellow, lilac and green: Reviews, Copy, Match and Track',
+  coverAlt: 'Large loop wordmark on an orange, yellow, lilac and green glow over four plugin screens: Reviews, Copy, Match and Track',
   sections: [
     section('overview', [
       { type: 'p', text: 'Work on an online store tends to arrive in pieces. Move this button. Add a banner. Shorten that form. Each request makes sense alone, but a month later it is hard to say which change helped, or why it was made.' },

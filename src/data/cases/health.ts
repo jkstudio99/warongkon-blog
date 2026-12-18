@@ -50,9 +50,9 @@ export const gofit: CaseStudyItem = {
   team: 'Solo, with a thesis advisor',
   cardBg: '#faf9f5',
   thumbnail: coverGofit,
-  thumbnailAlt: 'Gofit landing page with runners, beside the running dashboard and rewards screens',
+  thumbnailAlt: 'Large gofit wordmark on a green glow over the Gofit landing page and member dashboard',
   coverImage: coverGofit,
-  coverAlt: 'Gofit landing page with runners, beside the running dashboard and rewards screens',
+  coverAlt: 'Large gofit wordmark on a green glow over the Gofit landing page and member dashboard',
   sections: [
     section('overview', [
       { type: 'p', text: 'Gofit is a responsive web app for recording a run, setting goals and collecting badges that can be exchanged for rewards. It has two roles: the runner and the administrator who manages badges, rewards, events and health articles.' },
@@ -155,9 +155,9 @@ export const dashDiet: CaseStudyItem = {
   team: 'DASH Diet+ project team',
   cardBg: '#faf9f5',
   thumbnail: coverDashDiet,
-  thumbnailAlt: 'Three DASH Diet+ phones: a scored food photo, daily calories and a health profile',
+  thumbnailAlt: 'Large DASH+ wordmark on a teal glow over three phones: food photo, daily calories and stats',
   coverImage: coverDashDiet,
-  coverAlt: 'Three DASH Diet+ phones: a scored food photo, daily calories and a health profile',
+  coverAlt: 'Large DASH+ wordmark on a teal glow over three phones: food photo, daily calories and stats',
   sections: [
     section('overview', [
       { type: 'p', text: 'The DASH diet helps people manage blood pressure, but counting servings and sodium every day is demanding. DASH Diet+ puts food logging inside LINE, an app patients already use, and starts with a photo.' },
@@ -248,9 +248,9 @@ export const umind: CaseStudyItem = {
   team: 'Case study project',
   cardBg: '#faf9f5',
   thumbnail: coverUmind,
-  thumbnailAlt: 'Umind logo beside a phone with the daily mood check-in',
+  thumbnailAlt: 'Large umind+ wordmark on a blue glow over three phones showing the home screen and mood check-in',
   coverImage: coverUmind,
-  coverAlt: 'Umind logo beside a phone with the daily mood check-in',
+  coverAlt: 'Large umind+ wordmark on a blue glow over three phones showing the home screen and mood check-in',
   sections: [
     section('overview', [
       { type: 'p', text: 'Umind+ is a mobile app concept that helps people notice burnout early, record their mood and reach a counsellor or a private community.' },

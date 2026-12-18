@@ -290,29 +290,6 @@ export default function WorksGridInteractive({
         </div>
       </section>}
 
-      {isAll && <section id="concepts" aria-labelledby="concepts-heading" lang="en" className="w-full scroll-mt-16 bg-[#faf9f5]">
-        <div className="mx-auto max-w-[1440px] border-x border-t border-[#c6c6c6] px-[32px] py-[64px] max-md:px-[16px] max-md:py-[48px]">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-[32px] max-md:gap-[24px]">
-            <header className="flex flex-col gap-[12px]">
-              <h2
-                id="concepts-heading"
-                className="font-serif text-[48px] font-medium leading-[1.2] tracking-[-0.04em] text-[#1a1c1c] max-lg:text-[38px] max-md:text-[32px]"
-              >
-                Concept rebuilds
-              </h2>
-              <p className="max-w-[720px] text-[17px] leading-normal text-[#454747] max-md:text-[15px]">
-                For work I cannot publish. Brands, screens and data here are new and fictional.
-              </p>
-            </header>
-
-            <div className="grid grid-cols-3 gap-x-6 gap-y-12 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-y-9">
-              {conceptItems.map((item) => (
-                <CreativeCard key={item.slug} item={item} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>}
     </>
   );
 }

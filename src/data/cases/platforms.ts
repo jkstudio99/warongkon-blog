@@ -34,9 +34,9 @@ export const dropstock: CaseStudyItem = {
   team: 'Individual project',
   cardBg: '#faf9f5',
   thumbnail: coverDropstock,
-  thumbnailAlt: 'DropStock sales dashboard with the orders table in front',
+  thumbnailAlt: 'Large dropstock wordmark on a blue glow over the sales dashboard and orders table',
   coverImage: coverDropstock,
-  coverAlt: 'DropStock sales dashboard with the orders table in front',
+  coverAlt: 'Large dropstock wordmark on a blue glow over the sales dashboard and orders table',
   sections: [
     section('overview', [
       { type: 'p', text: 'DropStock brings products, orders, suppliers and customers into one back office. I designed the interface and built both the Angular application and the API.' },
@@ -109,9 +109,9 @@ export const desketTicketwise: CaseStudyItem = {
   team: 'Individual projects',
   cardBg: '#faf9f5',
   thumbnail: coverDesketTicketwise,
-  thumbnailAlt: 'Desket furniture store home page beside the TicketWise sign-in screen',
+  thumbnailAlt: 'Large desket wordmark on a blue glow over the Desket store home page and the TicketWise sign-in screen',
   coverImage: coverDesketTicketwise,
-  coverAlt: 'Desket furniture store home page beside the TicketWise sign-in screen',
+  coverAlt: 'Large desket wordmark on a blue glow over the Desket store home page and the TicketWise sign-in screen',
   sections: [
     section('overview', [
       { type: 'p', text: 'Desket is an online furniture store. TicketWise is an internal tool for support teams. They solve different problems, but both depend on helping people find the right item in a long list.' },

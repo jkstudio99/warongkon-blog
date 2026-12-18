@@ -21,9 +21,9 @@ export const workOs: CaseStudyItem = {
   team: 'Solo, with AI support',
   cardBg: '#1c46b4',
   thumbnail: coverWorkOs,
-  thumbnailAlt: 'Two Work OS message cards: a draft with missing fields flagged beside a finished Go Live message',
+  thumbnailAlt: 'Large work os wordmark on a blue glow over a draft message with missing fields flagged and the six-step flow',
   coverImage: coverWorkOs,
-  coverAlt: 'Two Work OS message cards: a draft with missing fields flagged beside a finished Go Live message',
+  coverAlt: 'Large work os wordmark on a blue glow over a draft message with missing fields flagged and the six-step flow',
   sections: [
     section('overview', [
       { type: 'p', text: 'Finishing a design is only part of the job. Someone has to tell the developer what is ready, tell the reviewer what went live and remember who owes a reply. One wrong date in that message can cost the team a round of questions.' },

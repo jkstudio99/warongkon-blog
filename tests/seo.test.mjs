@@ -1109,14 +1109,12 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		}
 	});
 
-	test('Concept rebuilds are listed apart from delivered work, disclosed and kept out of search', () => {
+	test('Concept rebuilds stay off the works listing, disclose their status and remain out of search', () => {
 		const listing = readDistFile('works/index.html');
-		const section = listing.match(/<section[^>]+id="concepts"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-		assert.ok(section, 'Concept rebuilds section is missing');
-		assert.equal(findTags(section, 'article').length, 3);
+		assert.ok(!listing.includes('id="concepts"'));
 		const sitemap = readDistFile('sitemap.xml');
 		for (const slug of ['concept-prompt-studio', 'concept-care-store', 'concept-valuation-desk']) {
-			assert.ok(section.includes(`href="/works/${slug}/"`));
+			assert.ok(!listing.includes(`href="/works/${slug}/"`), `${slug} must stay off /works/`);
 			const html = readDistFile(`works/${slug}/index.html`);
 			assert.ok(html.includes('This is a concept rebuild.'), `${slug} must disclose that it is a concept`);
 			assert.ok((getMetaByName(html, 'robots') || '').toLowerCase().includes('noindex'));

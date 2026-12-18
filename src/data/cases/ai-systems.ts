@@ -31,9 +31,9 @@ export const agenticDelivery: CaseStudyItem = {
   liveLabel: 'Open the workflow diagram',
   cardBg: '#faf9f5',
   thumbnail: coverAgenticDelivery,
-  thumbnailAlt: 'Agentic workflow diagram above four steps: brief, AI agents, human review and output',
+  thumbnailAlt: 'Large agentic wordmark on a dark orange glow, over the four-step workflow card: brief, AI agents, human review and output',
   coverImage: coverAgenticDelivery,
-  coverAlt: 'Agentic workflow diagram above four steps: brief, AI agents, human review and output',
+  coverAlt: 'Large agentic wordmark on a dark orange glow, over the four-step workflow card: brief, AI agents, human review and output',
   sections: [
     section('overview', [
       { type: 'p', text: 'Design tasks arrive every week inside a long slide deck. Someone has to notice the new ones, copy them into a tracker, collect context, design, check and hand off. I built a system that does the repetitive parts and stops for a person at each decision.' },
@@ -173,9 +173,9 @@ export const designSystem: CaseStudyItem = {
   liveLabel: 'Open the documentation',
   cardBg: '#faf9f5',
   thumbnail: coverLunioDesignSystem,
-  thumbnailAlt: 'Lunio design system home page on desktop and phone',
+  thumbnailAlt: 'Large Lunio wordmark on a dark multi-colour glow, with three phones showing the design system home page',
   coverImage: coverLunioDesignSystem,
-  coverAlt: 'Lunio design system home page on desktop and phone',
+  coverAlt: 'Large Lunio wordmark on a dark multi-colour glow, with three phones showing the design system home page, brand colour swatches and the price format',
   sections: [
     section('overview', [
       { type: 'p', text: 'I wanted a designer to be able to change the brand of a checkout screen without redrawing a button or asking a developer to make a copy. The tricky part was the orange theme. Keeping the white label from the blue button dropped text contrast from 8.13:1 to 2.64:1.' },

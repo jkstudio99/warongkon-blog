@@ -34,7 +34,7 @@ export const loopioDesignSystem: CaseStudyItem = {
   thumbnail: coverLoopio,
   thumbnailAlt: 'Loopio design system home, a review workspace on desktop and the same workspace on a phone',
   coverImage: coverLoopio,
-  coverAlt: 'Loopio design system home, a review workspace on desktop and the same workspace on a phone',
+  coverAlt: 'Large loopio wordmark over a blue glow, with the review workspace on desktop and phone, colour tokens and status badges',
   sections: [
     section('overview', [
       { type: 'p', text: 'The Loopio UI kit had grown to 233 components across web, iOS and Android. Colours, spacing and type sizes lived in several places, so the same blue could be typed in by hand on one screen and pulled from a variable on the next. I built a second version beside the old library, starting from tokens and ending with a real product screen.' },
