@@ -1175,7 +1175,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		const anchors = findTags(indexHtml, 'a').map((a) => a.attrs.href || '');
 
 		assert.ok(anchors.includes('/works/'), 'index.html must link to /works/');
-		assert.ok(anchors.includes('/works/gofit-app/'), 'index.html must link to /works/gofit-app/');
+		assert.ok(anchors.includes('/works/research-first-cro/'), 'index.html must link to /works/research-first-cro/');
 		assert.ok(anchors.includes('/posts/'), 'index.html must link to /posts/');
 		assert.ok(anchors.includes('/about/'), 'index.html must link to /about/');
 

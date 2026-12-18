@@ -32,7 +32,7 @@ export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = creativeWork;
 
 export const CONCEPT_REBUILDS: ShowcaseItem[] = conceptWork;
 
-export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, agenticDelivery, gofit, designSystem];
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, researchFirst, loop, designSystem];
 
 export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE, ...CONCEPT_REBUILDS];
 

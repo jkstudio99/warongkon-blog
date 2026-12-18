@@ -9,7 +9,7 @@ export const researchFirst: CaseStudyItem = {
   shortTitle: 'Research-first CRO',
   title: 'Research-first CRO: should we move the booking button?',
   summary: 'A storefront CRO playbook that takes a drop in mobile bookings from evidence to three prototypes, one recorded decision and a fair measurement.',
-  category: 'UX Research',
+  category: 'CRO & UX Research',
   categories: ['UX/UI & Mobile', 'E-commerce', 'AI & Automation'],
   featured: true,
   year: '2026',
