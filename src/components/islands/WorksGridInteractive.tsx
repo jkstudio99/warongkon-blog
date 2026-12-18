@@ -88,8 +88,9 @@ function WorkShowcaseCard({
 
   return (
     <motion.article
-      initial={prefersReduced ? false : { opacity: 0, y: 56 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // Cards stay visible before the script loads: only the position animates.
+      initial={prefersReduced ? false : { y: 40 }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
         type: "spring",
