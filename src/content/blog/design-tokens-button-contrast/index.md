@@ -3,7 +3,7 @@ title: "พอปุ่มเปลี่ยนเป็นสีส้ม ท�
 seoTitle: "Design Tokens สำหรับปุ่มหลายธีม วิธีจับคู่สีให้อ่านง่าย"
 description: "ลองวัดคอนทราสต์ของปุ่มเดียวกันเมื่อสลับธีมจากน้ำเงินเป็นส้ม แล้วดูวิธีจับคู่สีพื้นกับสีข้อความด้วย Design Tokens ตั้งแต่ไฟล์ออกแบบไปจนถึง CSS และขั้นตอนตรวจงาน"
 pubDate: "2026-12-18T00:05:00+07:00"
-tags: ["Design System", "Accessibility", "Product Design"]
+tags: ["Design System", "Accessibility", "Product Design", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

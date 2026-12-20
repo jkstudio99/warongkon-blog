@@ -3,7 +3,7 @@ title: "ผมถามว่าแน่ใจเหรอ แล้ว AI ก�
 seoTitle: "ตั้งกติกาให้ AI กล้ายืนยันคำตอบ ทำงานให้จบ และไม่เลี่ยงด่านอนุมัติ"
 description: "OpenAI เผยห้าท่อนจากคำสั่งระบบของ Codex ที่ใช้กำกับนิสัยของ AI ผมนำมาปรับใช้กับทีม AI ที่มีด่านอนุมัติและผู้ตรวจ เล่าว่าข้อไหนต้องแก้ก่อนใช้ และผลทดสอบที่ยังไม่ชัดอย่างที่หวัง"
 pubDate: "2026-12-20T17:40:00+07:00"
-tags: ["AI Automation", "Workflow", "UX Research"]
+tags: ["AI Automation", "Workflow", "UX Research", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

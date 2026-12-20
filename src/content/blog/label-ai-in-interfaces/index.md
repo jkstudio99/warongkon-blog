@@ -3,7 +3,7 @@ title: "ติดป้าย “สร้างโดย AI” แล้วผ�
 seoTitle: "ออกแบบป้าย AI ในหน้าจอ บอกที่มา แก้ได้ และรับมือเมื่อผิด"
 description: "ป้าย AI อย่างเดียวยังไม่พอ ดูวิธีบอกที่มาเป็นชั้น ให้ผู้ใช้แก้และย้อนกลับได้ และเตรียมหน้าจอสำหรับตอนที่ AI ผิด พร้อมตัวอย่างจาก Design System จริง"
 pubDate: "2026-12-18T03:15:00+07:00"
-tags: ["Design System", "AI Automation", "UX Writing"]
+tags: ["Design System", "AI Automation", "UX Writing", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

@@ -3,7 +3,7 @@ title: "ก่อนส่ง Ready to Dev ผมให้ระบบช่ว�
 seoTitle: "เช็กข้อความ Ready to Dev และ Go Live ก่อนส่งให้ทีม"
 description: "ข้อความส่งงานที่ดีต้องมีอะไรบ้าง ผมใช้ AI ร่าง ใช้กฎตรวจวันที่และลิงก์ แล้วอ่านเองก่อนกดส่ง พร้อมเช็กลิสต์ 6 ข้อที่เอาไปใช้กับทีมได้"
 pubDate: "2026-12-18T02:30:00+07:00"
-tags: ["Workflow", "AI Automation", "Design Handoff"]
+tags: ["Workflow", "AI Automation", "Design Handoff", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

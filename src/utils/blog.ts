@@ -4,7 +4,7 @@ import { slugify } from "../utils";
 export type BlogPost = CollectionEntry<"blog">;
 
 export interface EditorialBeat {
-	id: "global-ai" | "hardware-infra" | "thailand-sea" | "games-consumer" | "engineering";
+	id: "global-ai" | "hardware-infra" | "thailand-sea" | "games-consumer" | "ux-ui" | "engineering";
 	label: string;
 	thaiLabel: string;
 	href: string;
@@ -50,7 +50,27 @@ export const ENGINEERING_BEAT: EditorialBeat = {
 	description: "Software architecture, .NET, web frontend & system design",
 };
 
+export const UX_BEAT: EditorialBeat = {
+	id: "ux-ui",
+	label: "UX/UI",
+	thaiLabel: "ออกแบบ UX/UI",
+	href: "/tags/ux-ui/",
+	description: "UX research, CRO, product design & design systems",
+};
+
+const UX_TAG_SLUGS = new Set([
+	"ux-ui",
+	"ux-research",
+	"ux-writing",
+	"product-design",
+	"design-system",
+	"cro",
+	"figma",
+	"design-handoff",
+]);
+
 export const BLOG_TOPIC_LINKS = [
+	{ label: "UX/UI", href: "/tags/ux-ui/" },
 	{ label: "Global AI", href: "/tags/ai/" },
 	{ label: "Hardware & Infra", href: "/tags/hardware/" },
 	{ label: "Thailand & SEA", href: "/tags/thailand/" },
@@ -68,6 +88,7 @@ export function getPostBeat(post: BlogPost): EditorialBeat {
 	if (slug.includes("games-consumer")) return EDITORIAL_BEATS[3];
 
 	const normalizedTags = (post.data.tags || []).map((t) => slugify(t));
+	if (normalizedTags.some((t) => UX_TAG_SLUGS.has(t))) return UX_BEAT;
 	if (normalizedTags.some((t) => t === "ai" || t === "global-ai" || t === "openai" || t === "anthropic")) {
 		return EDITORIAL_BEATS[0];
 	}

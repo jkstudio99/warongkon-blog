@@ -3,7 +3,7 @@ title: "มีต้นแบบสามแบบ แล้วจะเลื�
 seoTitle: "เลือกต้นแบบ UX ด้วยหลักฐานและ Decision Log"
 description: "วิธีทำต้นแบบสามแบบให้ทดสอบความเชื่อคนละข้อ ให้คะแนน Impact, Evidence และ Ease แล้วจดเหตุผลที่เลือกลง Decision Log พร้อมตัวอย่างหน้าจองสาขา"
 pubDate: "2026-12-18T02:20:00+07:00"
-tags: ["CRO", "UX Research", "Product Design"]
+tags: ["CRO", "UX Research", "Product Design", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

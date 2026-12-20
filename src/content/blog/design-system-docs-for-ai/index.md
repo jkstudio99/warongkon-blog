@@ -3,7 +3,7 @@ title: "เอกสารเขียนว่า “ควรเลี่ย�
 seoTitle: "เขียนเอกสาร Design System ให้ AI อ่านรู้เรื่อง พร้อมวิธีตรวจ 6 ข้อ"
 description: "AI ใช้คอมโพเนนต์ผิดเพราะเอกสารเว้นช่องว่างให้เดา ดูวิธีเขียน props กฎการใช้ และปุ่มคีย์บอร์ดเป็นข้อความที่ชัด พร้อมวิธีตรวจเอกสารของคุณเอง 6 ข้อ"
 pubDate: "2026-12-18T03:03:00+07:00"
-tags: ["Design System", "AI Automation", "Accessibility"]
+tags: ["Design System", "AI Automation", "Accessibility", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

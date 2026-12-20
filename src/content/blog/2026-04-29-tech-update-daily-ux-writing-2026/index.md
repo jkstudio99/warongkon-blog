@@ -4,7 +4,7 @@ seoTitle: 'Tech Update Daily 29 April 2026 AI Cloud UX Writing Thailand - Warong
 description: 'สรุปข่าวเทคประจำวันที่ 29 เมษายน 2026 ด้วยหลัก UX writing ครอบคลุม AI cloud, Copilot billing, AI coding, YouTube search, App Store subscription และ ecosystem ไทย'
 pubDate: '2026-04-29'
 updatedDate: '2026-04-29'
-tags: ["Tech Update", "AI", "UX Writing", "Thailand", "2026"]
+tags: ["Tech Update", "AI", "UX Writing", "Thailand", "2026", "UX/UI"]
 coverImage: './cover.jpg'
 ---
 

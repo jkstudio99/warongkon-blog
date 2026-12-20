@@ -3,7 +3,7 @@ title: "คนกดจองน้อยลง ผมควรย้ายป�
 seoTitle: "UX Research ก่อนย้ายปุ่มจอง เช็กอะไรบ้างเมื่อยอดตก"
 description: "เมื่อยอดจองบนมือถือลดลง ผมใช้ UX Research เช็กว่าระบบนับครบไหม คนติดตรงไหน และ AI ช่วยอะไรได้บ้าง พร้อมตัวอย่างบรีฟหนึ่งหน้าและวิธีวัดผลหลังปรับเว็บ"
 pubDate: "2026-12-18T00:10:00+07:00"
-tags: ["UX Research", "CRO", "Product Design"]
+tags: ["UX Research", "CRO", "Product Design", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

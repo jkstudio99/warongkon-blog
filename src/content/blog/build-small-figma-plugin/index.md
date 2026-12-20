@@ -4,7 +4,7 @@ seoTitle: "ทำปลั๊กอิน Figma เอง เริ่มจา�
 description: "เล่าวิธีคิดปลั๊กอิน Figma ชื่อ Loop ที่สรุปรีวิวลูกค้าก่อนออกแบบ ช่วยเลือกข้อความบนปุ่ม เช็ก Design System และร่างอีเวนต์ พร้อมสิ่งที่เปลี่ยนในเวอร์ชัน 1.2"
 pubDate: "2026-12-18T02:25:00+07:00"
 updatedDate: "2026-12-18T05:10:00+07:00"
-tags: ["Figma", "Design System", "Product Design"]
+tags: ["Figma", "Design System", "Product Design", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

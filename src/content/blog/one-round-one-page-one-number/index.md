@@ -4,7 +4,7 @@ seoTitle: "Loop ระบบทำ CRO ทีละรอบ ตั้งแต�
 description: "เล่าระบบ Loop ที่ผมออกแบบไว้ปรับเว็บขายของทีละรอบ ตั้งโจทย์ เก็บหลักฐาน ออกแบบ เลือกต้นแบบ วัดผลวันที่ 3, 7 และ 14 แล้วส่งบทเรียนไปรอบหน้า"
 pubDate: "2026-12-18T04:40:00+07:00"
 updatedDate: "2026-12-18T05:10:00+07:00"
-tags: ["CRO", "UX Research", "Product Design"]
+tags: ["CRO", "UX Research", "Product Design", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

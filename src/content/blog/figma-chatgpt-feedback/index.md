@@ -3,7 +3,7 @@ title: "มีคอมเมนต์ 12 อันบนหน้าหมว�
 seoTitle: "ใช้ Figma Plugin ใน ChatGPT สรุปฟีดแบ็กและทำ Specs"
 description: "วิธีใช้ Figma plugin ใน ChatGPT จัดกลุ่มคอมเมนต์และร่าง Specs โดยแยกเรื่องที่ตัดสินแล้วออกจากไอเดีย พร้อมคำสั่งตัวอย่างและเช็กลิสต์ก่อนส่งต่อ"
 pubDate: "2026-12-18T03:06:00+07:00"
-tags: ["AI Automation", "Figma", "Workflow"]
+tags: ["AI Automation", "Figma", "Workflow", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

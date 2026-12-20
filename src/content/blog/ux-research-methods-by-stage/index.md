@@ -3,7 +3,7 @@ title: "มีเวลาทำ UX Research แค่อย่างเดี�
 seoTitle: "เลือกวิธีทำ UX Research ให้ตรงช่วงงาน Discover ถึง Listen"
 description: "เลือกวิธี UX Research จากคำถามที่ต้องตอบ แบ่งเป็น Discover, Explore, Test และ Listen พร้อมทางเลือกเมื่อมีเวลาแค่อย่างเดียวหรือยังเข้าถึงผู้ใช้ไม่ได้"
 pubDate: "2026-12-18T03:11:00+07:00"
-tags: ["UX Research", "Product Design", "CRO"]
+tags: ["UX Research", "Product Design", "CRO", "UX/UI"]
 coverImage: "./cover.png"
 ---
 

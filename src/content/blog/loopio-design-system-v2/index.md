@@ -3,7 +3,7 @@ title: "ทำ Design System รุ่นใหม่ข้างของเด
 seoTitle: "สร้าง Design System v2 ใน Figma เริ่มจาก Token ไปจนถึงหน้าจอจริง"
 description: "บันทึกการสร้าง Loopio Design System v2 ใน Figma ตั้งแต่ตรวจของเดิม วาง Semantic Token เปลี่ยนสีหลักให้อ่านง่ายขึ้น ทำคอมโพเนนต์ 152 แบบ ไปจนถึงหน้าจอจริงที่ใช้ตรวจว่าชิ้นส่วนเข้ากันได้"
 pubDate: "2026-12-18T15:00:00+07:00"
-tags: ["Design System", "Figma", "Accessibility"]
+tags: ["Design System", "Figma", "Accessibility", "UX/UI"]
 coverImage: "./cover.png"
 ---
 
