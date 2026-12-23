@@ -38,9 +38,11 @@ export default {
         'avail-halo': '#b8ffb5',
       },
       fontFamily: {
-        serif: ['Merriweather', 'Sarabun', 'Georgia', 'serif'],
+        serif: ['Merriweather', '"Merriweather Fallback"', '"Merriweather Fallback Linux"', 'Sarabun', 'Georgia', 'serif'],
         sans: [
           '"Merriweather Sans"',
+          '"Merriweather Sans Fallback"',
+          '"Merriweather Sans Fallback Android"',
           'Inter',
           'Sarabun',
           'ui-sans-serif',

@@ -9,6 +9,13 @@
 @font-face { font-family:'Merriweather Sans'; src:url('/fonts/portfolio/merriweather-sans-600.woff2') format('woff2'); font-style:normal; font-weight:600; font-display:swap; }
 @font-face { font-family:'Merriweather Sans'; src:url('/fonts/portfolio/merriweather-sans-700.woff2') format('woff2'); font-style:normal; font-weight:700; font-display:swap; }
 
+/* System fonts resized to match Merriweather, so text does not re-wrap when the real files arrive. Latin only: Thai still uses Sarabun. */
+@font-face { font-family:'Merriweather Sans Fallback'; src:local('Arial'), local('Liberation Sans'), local('Arimo'); font-weight:400; size-adjust:106.66%; ascent-override:91.9%; descent-override:25.3%; line-gap-override:0%; unicode-range:U+0020-00FF, U+2000-206F; }
+@font-face { font-family:'Merriweather Sans Fallback'; src:local('Arial Bold'), local('Liberation Sans Bold'), local('Arimo Bold'); font-weight:600 700; size-adjust:101.84%; ascent-override:96.2%; descent-override:26.5%; line-gap-override:0%; unicode-range:U+0020-00FF, U+2000-206F; }
+@font-face { font-family:'Merriweather Sans Fallback Android'; src:local('Roboto'); font-weight:400 700; size-adjust:107.07%; ascent-override:91.5%; descent-override:25.2%; line-gap-override:0%; unicode-range:U+0020-00FF, U+2000-206F; }
+@font-face { font-family:'Merriweather Fallback'; src:local('Georgia'); font-weight:400 700; size-adjust:109.12%; ascent-override:89.8%; descent-override:24.7%; line-gap-override:0%; unicode-range:U+0020-00FF, U+2000-206F; }
+@font-face { font-family:'Merriweather Fallback Linux'; src:local('Times New Roman'), local('Liberation Serif'), local('Tinos'); font-weight:400 700; size-adjust:119.15%; ascent-override:82.2%; descent-override:22.7%; line-gap-override:0%; unicode-range:U+0020-00FF, U+2000-206F; }
+
 :focus-visible { outline:2px solid #9d4400; outline-offset:4px; }
 input, textarea { caret-color:#9d4400; }
 [id] { scroll-margin-top:80px; }
@@ -47,12 +54,12 @@ input, textarea { caret-color:#9d4400; }
   body {
     background-color: var(--token-canvas);
     color: var(--token-ink);
-    font-family: 'Merriweather Sans', 'Inter', 'Sarabun', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Merriweather Sans', 'Merriweather Sans Fallback', 'Merriweather Sans Fallback Android', 'Inter', 'Sarabun', ui-sans-serif, system-ui, sans-serif;
     overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Merriweather', 'Sarabun', Georgia, serif;
+    font-family: 'Merriweather', 'Merriweather Fallback', 'Merriweather Fallback Linux', 'Sarabun', Georgia, serif;
     color: var(--token-ink);
   }
 
@@ -75,7 +82,7 @@ input, textarea { caret-color:#9d4400; }
 
 /* Framer Editorial Typography Helpers */
 .framer-h1 {
-  font-family: 'Merriweather', 'Sarabun', Georgia, serif;
+  font-family: 'Merriweather', 'Merriweather Fallback', 'Merriweather Fallback Linux', 'Sarabun', Georgia, serif;
   font-weight: 500;
   font-size: clamp(2.5rem, 4.2vw, 3.75rem);
   line-height: 1.2;
@@ -83,7 +90,7 @@ input, textarea { caret-color:#9d4400; }
 }
 
 .framer-h2 {
-  font-family: 'Merriweather', 'Sarabun', Georgia, serif;
+  font-family: 'Merriweather', 'Merriweather Fallback', 'Merriweather Fallback Linux', 'Sarabun', Georgia, serif;
   font-weight: 500;
   font-size: clamp(2rem, 3.4vw, 3rem);
   line-height: 1.2;
@@ -91,7 +98,7 @@ input, textarea { caret-color:#9d4400; }
 }
 
 .framer-eyebrow {
-  font-family: 'Merriweather Sans', 'Inter', 'Sarabun', sans-serif;
+  font-family: 'Merriweather Sans', 'Merriweather Sans Fallback', 'Merriweather Sans Fallback Android', 'Inter', 'Sarabun', sans-serif;
   font-weight: 600;
   font-size: 0.75rem;
   line-height: 1.2;

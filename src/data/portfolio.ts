@@ -70,7 +70,7 @@ export const HERO_DATA = {
   headlinePrefix: 'I design',
   headlineSecondLine: 'things that',
   typingWords: [
-    { text: 'Convert', wordColor: '#FF6B00', cursorColor: '#FFB37A' },
+    { text: 'Convert', wordColor: '#E85D00', cursorColor: '#FFB37A' },
     { text: 'Work', wordColor: '#1E6FFF', cursorColor: '#93B4FF' },
     { text: 'Scale', wordColor: '#22A722', cursorColor: '#7FD97F' },
   ],
