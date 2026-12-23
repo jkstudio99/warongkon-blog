@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SITE_AUTHOR } from "../consts";
 import { ALL_WORKS } from "../data/works";
+import { isNewsPost, isOwnArticle } from "../newsRule";
 
 export const GET: APIRoute = async ({ site }) => {
 	const siteOrigin = (site ? site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
@@ -9,8 +10,10 @@ export const GET: APIRoute = async ({ site }) => {
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 
-	const recentPosts = posts.slice(0, 25);
+	const ownPosts = posts.filter((p) => isOwnArticle(p.id));
+	const recentPosts = posts.filter((p) => isNewsPost(p.id)).slice(0, 10);
 	const engineeringPosts = posts
+		.filter((p) => !isNewsPost(p.id) && !isOwnArticle(p.id))
 		.filter((p) =>
 			(p.data.tags || []).some((t) =>
 				/software|architecture|c#|\.net|database|sql|docker|kubernetes|api|testing|devops|clean code/i.test(t)
@@ -52,6 +55,12 @@ export const GET: APIRoute = async ({ site }) => {
 			(work) => `- [${work.title}](${siteOrigin}/works/${work.slug}/): ${work.summary} (${work.category}, ${work.year})`
 		),
 		"",
+		"## Articles on UX, Design Systems, CRO and AI in Design Work",
+		...ownPosts.map(
+			(post) =>
+				`- [${post.data.title}](${siteOrigin}/${post.slug}/): ${post.data.answer?.text ?? post.data.description} (${post.data.pubDate.toISOString().slice(0, 10)})`
+		),
+		"",
 		"## Core Topic Pillars",
 		`- [Artificial Intelligence (AI & LLM)](${siteOrigin}/tags/ai/): ข่าวสาร AI ระดับโลก, Generative AI, AI Agents, World Models`,
 		`- [Software Engineering & Architecture](${siteOrigin}/tags/architecture/): System Design, Clean Architecture, SOLID, C#, ASP.NET Core, Microservices`,
@@ -65,7 +74,7 @@ export const GET: APIRoute = async ({ site }) => {
 				`- [${post.data.title}](${siteOrigin}/${post.slug}/): ${post.data.description} (${post.data.pubDate.toISOString().slice(0, 10)})`
 		),
 		"",
-		"## Latest Published Articles",
+		"## Latest News",
 		...recentPosts.map(
 			(post) =>
 				`- [${post.data.title}](${siteOrigin}/${post.slug}/): ${post.data.description} (${post.data.pubDate.toISOString().slice(0, 10)})`

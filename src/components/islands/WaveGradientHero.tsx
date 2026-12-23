@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { WorksDecorAsset6 } from "../portfolio/FramerDecorSvgs";
-import { CharBlurReveal } from "./FramerTextReveal";
 
 interface WaveGradientHeroProps {
   title: string;
   subtitle: string;
   fallbackImageSrc: string;
+  fallbackImageSrcSet?: string;
 }
 
 const VERTEX_SHADER_SRC = `#version 300 es
@@ -143,6 +143,7 @@ export default function WaveGradientHero({
   title,
   subtitle,
   fallbackImageSrc,
+  fallbackImageSrcSet,
 }: WaveGradientHeroProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -166,7 +167,7 @@ export default function WaveGradientHero({
 
     const gl = canvas.getContext("webgl2", {
       alpha: false,
-      antialias: true,
+      antialias: false,
       powerPreference: "low-power",
     });
     if (!gl) return;
@@ -227,7 +228,8 @@ export default function WaveGradientHero({
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // The gradient has no sharp edges, so half resolution looks the same.
+      const dpr = 0.5;
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -250,10 +252,16 @@ export default function WaveGradientHero({
     ]);
 
     let rafId = 0;
+    let lastFrame = 0;
+    let inView = true;
     const start = performance.now();
     setWebglReady(true);
 
     const render = (now: number) => {
+      rafId = window.requestAnimationFrame(render);
+      // The wave drifts slowly: about 30 frames a second is enough.
+      if (now - lastFrame < 32) return;
+      lastFrame = now;
       const elapsed = (now - start) * 0.001;
       const m = mouseRef.current;
       m.x += (m.tx - m.x) * 0.08;
@@ -275,14 +283,25 @@ export default function WaveGradientHero({
       if (loc.mouseOffset) gl.uniform2f(loc.mouseOffset, m.x, m.y);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
+    // Draw only while the hero is on screen and the tab is visible.
+    const syncLoop = () => {
+      window.cancelAnimationFrame(rafId);
+      if (inView && !document.hidden) rafId = window.requestAnimationFrame(render);
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncLoop();
+    });
+    io.observe(container);
+    document.addEventListener("visibilitychange", syncLoop);
 
     return () => {
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", syncLoop);
       gl.deleteBuffer(buf);
       gl.deleteProgram(program);
       gl.deleteShader(vs);
@@ -308,6 +327,9 @@ export default function WaveGradientHero({
         {/* Static fallback gradient image + WebGL2 Wave Gradient canvas */}
         <img
           src={fallbackImageSrc}
+          srcSet={fallbackImageSrcSet}
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          fetchPriority="high"
           alt=""
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -331,11 +353,11 @@ export default function WaveGradientHero({
 
         {/* Centered inner content matching Framer max-w-[1200px] */}
         <div className="relative z-20 mx-auto w-full max-w-[1200px] max-md:text-center">
-          <h1 className="font-serif text-[60px] font-medium leading-[1.2] tracking-[-0.04em] text-[#1a1c1c] max-lg:text-[52px] max-md:text-[44px]">
-            <CharBlurReveal text={title} startDelay={0.2} stagger={0.04} />
+          <h1 data-gsap-hero-text className="font-serif text-[60px] font-medium leading-[1.2] tracking-[-0.04em] text-[#1a1c1c] max-lg:text-[52px] max-md:text-[44px]">
+            {title}
           </h1>
-          <p className="mt-2 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0f1112] max-lg:text-[24px] max-md:text-[20px]">
-            <CharBlurReveal text={subtitle} startDelay={0.45} stagger={0.035} />
+          <p data-gsap-hero-text className="mt-2 font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#0f1112] max-lg:text-[24px] max-md:text-[20px]">
+            {subtitle}
           </p>
         </div>
       </header>

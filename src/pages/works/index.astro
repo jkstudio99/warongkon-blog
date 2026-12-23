@@ -15,9 +15,11 @@ const description =
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/works/`;
 
+const CARD_WIDTHS = [480, 640, 800, 960, 1280];
+
 const toCard = async (item: ShowcaseItem): Promise<WorksGridCardItem> => {
-  const widths = [640, 960, 1280].filter((width) => width < item.thumbnail.width).concat(Math.min(item.thumbnail.width, 1280));
-  const thumbs = await Promise.all(widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 90 })));
+  const widths = CARD_WIDTHS.filter((width) => width < item.thumbnail.width).concat(Math.min(item.thumbnail.width, 1280));
+  const thumbs = await Promise.all(widths.map((width) => getImage({ src: item.thumbnail, format: "webp", width, quality: 82 })));
   return {
     slug: item.slug,
     title: item.title,
@@ -34,12 +36,15 @@ const toCard = async (item: ShowcaseItem): Promise<WorksGridCardItem> => {
     showcase: { category: item.category, motion: item.motion },
   };};
 
-const [waveFallbackOpt, resolvedStudies, resolvedShowcase, resolvedConcepts] = await Promise.all([
-  getImage({ src: waveFallbackImg, format: "webp", width: 1440, quality: 92 }),
+// Soft gradient behind the hero title: small files look the same as large ones.
+const WAVE_WIDTHS = [640, 1024, 1440];
+
+const [waveFallbacks, resolvedStudies, resolvedShowcase, resolvedConcepts] = await Promise.all([
+  Promise.all(WAVE_WIDTHS.map((width) => getImage({ src: waveFallbackImg, format: "webp", width, quality: 80 }))),
   Promise.all(
     CASE_STUDIES.map(async (study): Promise<WorksGridCardItem> => {
-      const widths = [640, 960, 1280].filter((width) => width < study.thumbnail.width).concat(Math.min(study.thumbnail.width, 1280));
-      const thumbs = await Promise.all(widths.map((width) => getImage({ src: study.thumbnail, format: "webp", width, quality: 90 })));
+      const widths = CARD_WIDTHS.filter((width) => width < study.thumbnail.width).concat(Math.min(study.thumbnail.width, 1280));
+      const thumbs = await Promise.all(widths.map((width) => getImage({ src: study.thumbnail, format: "webp", width, quality: 82 })));
       return {
         slug: study.slug,
         title: study.title,
@@ -70,7 +75,7 @@ const collectionSchema = {
   description,
   isPartOf: { "@id": "https://warongkon.dev/#website" },
   about: { "@id": "https://warongkon.dev/#person" },
-  inLanguage: "th-TH",
+  inLanguage: "en",
   mainEntity: {
     "@type": "ItemList",
     itemListElement: ALL_WORKS.map((work, idx) => ({
@@ -92,13 +97,14 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} schema={[collectionSchema, breadcrumbSchema]}>
+<BaseLayout title={title} description={description} lang="en" schema={[collectionSchema, breadcrumbSchema]}>
   <div class="bg-[#faf9f5] text-[#1a1c1c]">
     <WaveGradientHero
-      client:load
+      client:idle
       title="All Case Studies"
       subtitle="Research to Design"
-      fallbackImageSrc={waveFallbackOpt.src}
+      fallbackImageSrc={waveFallbacks[waveFallbacks.length - 1].src}
+      fallbackImageSrcSet={waveFallbacks.map((image, i) => `${image.src} ${WAVE_WIDTHS[i]}w`).join(", ")}
     />
     <WorksGridInteractive
       client:visible

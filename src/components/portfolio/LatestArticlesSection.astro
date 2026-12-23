@@ -25,7 +25,7 @@ const leadBeat = leadPost ? getPostBeat(leadPost) : null;
 const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 ---
 
-<section aria-label="Latest tech articles" class="cv-auto w-full border-y border-[#c6c6c6] bg-[#f4f3ee]">
+<section aria-label="Latest articles" lang="th" class="cv-auto w-full border-y border-[#c6c6c6] bg-[#f4f3ee]">
 	<div
 		data-gsap-reveal
 		class="mx-auto max-w-[1440px] border-x border-[#c6c6c6] bg-[#faf9f5]"
@@ -34,7 +34,7 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 		<div class="flex flex-col gap-6 border-b border-[#c6c6c6] px-5 py-12 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-12 xl:px-16 xl:py-16">
 			<div class="max-w-[740px]">
 				<div class="flex flex-wrap items-center gap-3">
-					<p class="framer-eyebrow !text-[#9d4400]">Tech Blog &amp; Engineering Notes</p>
+					<p class="framer-eyebrow !text-[#9d4400]">Design &amp; Web Notes</p>
 					{
 						typeof totalCount === "number" && (
 							<span class="border border-[#c6c6c6] bg-[#f4f3ee] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#454747]">
@@ -44,10 +44,10 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 					}
 				</div>
 				<h2 class="framer-h2 mt-3 tracking-[-0.015em] text-[#1a1c1c]">
-					บทความเทคโนโลยีล่าสุด <span class="font-normal text-[#5d5f5f]">(Latest Articles)</span>
+					บทความล่าสุด <span class="font-normal text-[#5d5f5f]">(Latest Articles)</span>
 				</h2>
 				<p class="mt-3 font-thai text-[15px] leading-[1.7] text-[#454747] sm:text-[16px]">
-					เจาะลึกข่าวสาร AI ระดับโลก, ฮาร์ดแวร์และโครงสร้างพื้นฐาน, Software Engineering และเทรนด์เทคโนโลยีไทย–อาเซียน โดย Warongkon Fukthongyoo
+					บันทึกจากงานจริงเรื่อง UX Research, Design System, CRO และการใช้ AI ในงานออกแบบ โดย Warongkon Fukthongyoo
 				</p>
 			</div>
 
@@ -79,7 +79,7 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 				href="/posts/"
 				class="hidden font-mono text-[11.5px] font-semibold uppercase tracking-[1.4px] text-[#9d4400] no-underline transition-colors hover:text-[#ea6c11] md:inline-flex md:items-center md:gap-1"
 			>
-				<span>Explore Newsroom</span>
+				<span>Articles &amp; News</span>
 				<ArrowUpRight size={13} strokeWidth={1.75} aria-hidden="true" />
 			</a>
 		</div>
@@ -164,7 +164,7 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 					<div class="flex flex-col border-t border-[#c6c6c6] lg:col-span-5 lg:border-t-0">
 						<div class="flex items-center justify-between border-b border-[#e2e2e2] bg-[#f4f3ee]/70 px-5 py-3.5 sm:px-8">
 							<span class="font-mono text-[11px] font-bold uppercase tracking-[1.8px] text-[#1a1c1c]">
-								Latest Dispatches
+								More Articles
 							</span>
 							<a
 								href="/posts/"

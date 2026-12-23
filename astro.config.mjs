@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { autoNewTabExternalLinks } from './src/autoNewTabExternalLinks';
+import { isNewsPost } from './src/newsRule';
 
 const SITE_URL = process.env.SITE_URL || 'https://warongkon.dev';
 
@@ -25,55 +26,14 @@ const NOINDEX_WORKS = new Set([
 	'/works/flowpay-fintech/'
 ]);
 
-function slugifyTag(input) {
-	if (!input) return '';
-	return String(input)
-		.toLowerCase()
-		.trim()
-		.normalize('NFC')
-		.replace(/[^a-z0-9\u0E00-\u0E7F\s-]/g, ' ')
-		.trim()
-		.replace(/[\s-]+/g, '-')
-		.replace(/^-+|-+$/g, '');
-}
-
-function extractTagsFromFrontmatter(fm) {
-	const bracketMatch = fm.match(/^tags:\s*\[([\s\S]*?)\]/m);
-	if (bracketMatch) {
-		const inner = bracketMatch[1];
-		const tags = [];
-		const itemRegex = /"([^"]+)"|'([^']+)'/g;
-		let m;
-		while ((m = itemRegex.exec(inner)) !== null) {
-			tags.push((m[1] ?? m[2]).trim());
-		}
-		return tags;
-	}
-	const blockMatch = fm.match(/^tags:\s*\r?\n((?:[ \t]*-[ \t]*[^\r\n]+\r?\n?)+)/m);
-	if (blockMatch) {
-		return blockMatch[1]
-			.split(/\r?\n/)
-			.map((line) =>
-				line
-					.replace(/^[ \t]*-[ \t]*/, '')
-					.trim()
-					.replace(/^(['"])(.*)\1$/, '$2')
-					.trim()
-			)
-			.filter(Boolean);
-	}
-	return [];
-}
-
 function buildBlogMetadataMap() {
 	const blogDir = path.resolve(process.cwd(), 'src/content/blog');
 	const postDatesBySlug = new Map();
-	const tagCountsBySlug = new Map();
-	const tagLatestDateBySlug = new Map();
+	const newsSlugs = new Set();
 	let latestSiteDate = new Date('2026-01-01T00:00:00.000Z');
 
 	if (!fs.existsSync(blogDir)) {
-		return { postDatesBySlug, tagCountsBySlug, tagLatestDateBySlug, latestSiteDate };
+		return { postDatesBySlug, newsSlugs, latestSiteDate };
 	}
 
 	const entries = fs.readdirSync(blogDir, { withFileTypes: true });
@@ -102,28 +62,19 @@ function buildBlogMetadataMap() {
 		const validDate = Number.isNaN(parsedDate.getTime()) ? new Date('2026-01-01T00:00:00.000Z') : parsedDate;
 
 		postDatesBySlug.set(routeSlug, validDate);
+		if (isNewsPost(entry.name)) {
+			newsSlugs.add(routeSlug);
+			continue;
+		}
 		if (validDate > latestSiteDate) {
 			latestSiteDate = validDate;
 		}
-
-		const parsedTags = extractTagsFromFrontmatter(fm);
-		const seenInPost = new Set();
-		for (const t of parsedTags) {
-			const tagSlug = slugifyTag(t);
-			if (!tagSlug || seenInPost.has(tagSlug)) continue;
-			seenInPost.add(tagSlug);
-			tagCountsBySlug.set(tagSlug, (tagCountsBySlug.get(tagSlug) || 0) + 1);
-			const prevTagDate = tagLatestDateBySlug.get(tagSlug);
-			if (!prevTagDate || validDate > prevTagDate) {
-				tagLatestDateBySlug.set(tagSlug, validDate);
-			}
-		}
 	}
 
-	return { postDatesBySlug, tagCountsBySlug, tagLatestDateBySlug, latestSiteDate };
+	return { postDatesBySlug, newsSlugs, latestSiteDate };
 }
 
-const { postDatesBySlug, tagCountsBySlug, tagLatestDateBySlug, latestSiteDate } = buildBlogMetadataMap();
+const { postDatesBySlug, newsSlugs, latestSiteDate } = buildBlogMetadataMap();
 
 export default defineConfig({
 	site: SITE_URL,
@@ -147,11 +98,12 @@ export default defineConfig({
 				if (/^\/posts\/\d+\/?$/.test(pathname)) {
 					return false;
 				}
-				const tagMatch = pathname.match(/^\/tags\/([^/]+)\/?$/);
-				if (tagMatch) {
-					const tagSlug = decodeURIComponent(tagMatch[1]);
-					const count = tagCountsBySlug.get(tagSlug) || 0;
-					return count >= 2;
+				// Tag pages and daily news are noindex, so they stay out of the sitemap.
+				if (pathname.startsWith('/tags/')) {
+					return false;
+				}
+				if (newsSlugs.has(decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '').toLowerCase())) {
+					return false;
 				}
 				return true;
 			},
@@ -173,26 +125,13 @@ export default defineConfig({
 					pathname === '/about/' ||
 					pathname === '/projects/' ||
 					pathname === '/works/' ||
-					pathname.startsWith('/works/') ||
-					pathname === '/tags/'
+					pathname.startsWith('/works/')
 				) {
 					return {
 						...item,
 						lastmod: latestSiteDate.toISOString(),
 						changefreq: 'weekly',
 						priority: 0.8
-					};
-				}
-
-				const tagMatch = pathname.match(/^\/tags\/([^/]+)\/?$/);
-				if (tagMatch) {
-					const tagSlug = decodeURIComponent(tagMatch[1]);
-					const tagDate = tagLatestDateBySlug.get(tagSlug) || latestSiteDate;
-					return {
-						...item,
-						lastmod: tagDate.toISOString(),
-						changefreq: 'weekly',
-						priority: 0.6
 					};
 				}
 

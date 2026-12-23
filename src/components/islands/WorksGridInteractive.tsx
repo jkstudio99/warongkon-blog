@@ -114,7 +114,7 @@ function WorkShowcaseCard({
               alt={item.thumbnailAlt}
               width={760}
               height={466}
-              loading={index < 2 ? "eager" : "lazy"}
+              loading={lead ? "eager" : "lazy"}
               decoding="async"
               className="block h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transform-none"
             />

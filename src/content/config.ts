@@ -7,6 +7,8 @@ const blog = defineCollection({
 		title: z.string(),
     seoTitle: z.string().optional(),
 		description: z.string(),
+		// Short answer shown above the article: the question people search for, then the reply.
+		answer: z.object({ question: z.string(), text: z.string() }).optional(),
 		// Transform string to Date object
 		pubDate: z.coerce.date(),
 		updatedDate: z.coerce.date().optional(),

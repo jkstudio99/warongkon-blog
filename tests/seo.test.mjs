@@ -3,11 +3,33 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isNewsPost as isNewsFolder, isOwnArticle } from '../src/newsRule.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const SITE_URL = 'https://warongkon.dev';
+const BLOG_DIR = path.join(ROOT_DIR, 'src/content/blog');
+const ENGLISH_PAGES = new Set(['index.html', 'about/index.html', 'projects/index.html', 'works/index.html']);
+
+// Built page slug -> content folder (a few posts set their own slug)
+const FOLDER_BY_SLUG = new Map(
+	fs
+		.readdirSync(BLOG_DIR, { withFileTypes: true })
+		.filter((entry) => entry.isDirectory())
+		.map((entry) => {
+			const file = ['index.md', 'index.mdx']
+				.map((name) => path.join(BLOG_DIR, entry.name, name))
+				.find((candidate) => fs.existsSync(candidate));
+			const frontmatter = file ? fs.readFileSync(file, 'utf8').split(/^---$/m)[1] || '' : '';
+			const slug = frontmatter.match(/^slug:\s*["']?([^"'\n]+)["']?\s*$/m)?.[1].trim();
+			return [slug || entry.name, entry.name];
+		})
+);
+const isNewsPost = (relPath) => {
+	const folder = FOLDER_BY_SLUG.get(relPath.split('/')[0]);
+	return Boolean(folder) && isNewsFolder(folder);
+};
 
 /**
  * Decode common HTML entities in extracted text/attributes.
@@ -309,8 +331,8 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 			if (content.includes('<urlset')) {
 				const urlMatches = [...content.matchAll(/<url>([\s\S]*?)<\/url>/g)];
 				assert.ok(
-					urlMatches.length >= 500,
-					`${name} should contain at least 500 canonical <url> entries (found ${urlMatches.length})`
+					urlMatches.length >= 50 && urlMatches.length < 300,
+					`${name} should list articles and works only, not the news archive (found ${urlMatches.length})`
 				);
 
 				const lastmodMatches = [...content.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)];
@@ -323,6 +345,15 @@ describe('1. Technical SEO Endpoints & Infrastructure (F1–F7)', () => {
 				}
 
 				const locs = [...content.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+				const listed = new Set(locs.map((loc) => decodeURIComponent(loc.slice(SITE_URL.length))));
+				for (const loc of listed) {
+					assert.ok(!loc.startsWith('/tags'), `${name} must not list tag pages (${loc})`);
+					assert.ok(!isNewsPost(loc.slice(1)), `${name} must not list news posts (${loc})`);
+				}
+				for (const [slug, folder] of FOLDER_BY_SLUG) {
+					if (isOwnArticle(folder)) assert.ok(listed.has(`/${slug}/`), `${name} must list /${slug}/`);
+				}
+				assert.ok(listed.has('/works/research-first-cro/'), `${name} must list case studies`);
 				for (const loc of locs) {
 					assert.ok(
 						loc.startsWith(`${SITE_URL}/`),
@@ -484,10 +515,11 @@ describe('2. Social Assets, Metadata, OpenGraph, Twitter Cards & JSON-LD Structu
 				`${relPath} must NOT contain broken template image /syakir.webp`
 			);
 
-			// <html lang="th">
+			// Portfolio pages are English; articles and lists are Thai
+			const expectedLang = ENGLISH_PAGES.has(relPath) ? 'en' : 'th';
 			const htmlTags = findTags(html, 'html');
 			assert.ok(htmlTags.length > 0, `${relPath} must have <html> tag`);
-			assert.equal(htmlTags[0].attrs.lang, 'th', `${relPath} must have <html lang="th">`);
+			assert.equal(htmlTags[0].attrs.lang, expectedLang, `${relPath} must have <html lang="${expectedLang}">`);
 
 			// Canonical link ending with /
 			const canonicalLinks = getLinksByRel(html, 'canonical');
@@ -514,10 +546,14 @@ describe('2. Social Assets, Metadata, OpenGraph, Twitter Cards & JSON-LD Structu
 
 			// Robots, Author, Theme-Color
 			const robots = getMetaByName(html, 'robots') || '';
-			assert.ok(
-				robots.includes('index, follow') && robots.includes('max-image-preview:large'),
-				`${relPath} <meta name="robots"> must contain "index, follow" and "max-image-preview:large" (got "${robots}")`
-			);
+			if (relPath === 'tags/index.html' || isNewsPost(relPath)) {
+				assert.equal(robots, 'noindex, follow', `${relPath} must stay out of search results`);
+			} else {
+				assert.ok(
+					!robots.includes('noindex') && robots.includes('index, follow') && robots.includes('max-image-preview:large'),
+					`${relPath} <meta name="robots"> must contain "index, follow" and "max-image-preview:large" (got "${robots}")`
+				);
+			}
 			const author = getMetaByName(html, 'author') || '';
 			assert.ok(author.trim().length > 0, `${relPath} must have non-empty <meta name="author">`);
 			const themeColors = getAllMetaByName(html, 'theme-color');
@@ -556,7 +592,8 @@ describe('2. Social Assets, Metadata, OpenGraph, Twitter Cards & JSON-LD Structu
 
 			assert.ok(ogType.length > 0, `${relPath} missing og:type`);
 			assert.ok(ogSiteName.length > 0, `${relPath} missing og:site_name`);
-			assert.equal(ogLocale, 'th_TH', `${relPath} og:locale must be "th_TH" (got "${ogLocale}")`);
+			const expectedLocale = expectedLang === 'en' ? 'en_US' : 'th_TH';
+			assert.equal(ogLocale, expectedLocale, `${relPath} og:locale must be "${expectedLocale}" (got "${ogLocale}")`);
 			assert.ok(ogUrl.startsWith(`${SITE_URL}/`), `${relPath} invalid og:url ("${ogUrl}")`);
 			assert.ok(ogTitle.length > 0, `${relPath} missing og:title`);
 			assert.ok(ogDescription.length > 0, `${relPath} missing og:description`);
@@ -920,7 +957,7 @@ describe('3. Content Hygiene, Semantic HTML5, Internal Linking, Tag Taxonomy & C
 		}
 	});
 
-	test('F15: Tag pages (/tags/[tag]/) have distinct <title> vs <meta name="description">, index multi-post tags, and noindex single-post thin tags', () => {
+	test('F15: Tag pages (/tags/[tag]/) have distinct <title> vs <meta name="description"> and are all noindex, follow', () => {
 		const tagsDir = path.join(DIST_DIR, 'tags');
 		assert.ok(fs.existsSync(tagsDir), 'dist/tags directory must exist');
 
@@ -928,15 +965,8 @@ describe('3. Content Hygiene, Semantic HTML5, Internal Linking, Tag Taxonomy & C
 		const aiTagHtml = readDistFile('tags/ai/index.html');
 		const aiTitle = getTitle(aiTagHtml);
 		const aiDesc = getMetaByName(aiTagHtml, 'description') || '';
-		const aiRobots = getMetaByName(aiTagHtml, 'robots') || '';
 		assert.notEqual(aiTitle, aiDesc, 'tags/ai/index.html must have distinct <title> and <meta name="description">');
 		assert.ok(aiDesc.length >= 40, 'tags/ai/index.html description must be >= 40 chars');
-		assert.ok(
-			aiRobots.includes('index, follow'),
-			`Multi-post tag page tags/ai/index.html must have "index, follow" in robots (got "${aiRobots}")`
-		);
-
-		// Scan a sample of tag pages to verify single-post thin tag pages have noindex
 		const tagSubdirs = fs
 			.readdirSync(tagsDir, { withFileTypes: true })
 			.filter((e) => e.isDirectory() && fs.existsSync(path.join(tagsDir, e.name, 'index.html')))
@@ -944,37 +974,16 @@ describe('3. Content Hygiene, Semantic HTML5, Internal Linking, Tag Taxonomy & C
 
 		assert.ok(tagSubdirs.length > 50, `Expected > 50 tag subdirectories in dist/tags, found ${tagSubdirs.length}`);
 
-		let foundSinglePostNoindex = 0;
-		let foundMultiPostIndex = 0;
-
-		for (const slug of tagSubdirs.slice(0, 120)) {
+		for (const slug of tagSubdirs) {
 			const relPath = `tags/${slug}/index.html`;
 			const html = readDistFile(relPath);
-			const title = getTitle(html);
-			const desc = getMetaByName(html, 'description') || '';
-			const robots = (getMetaByName(html, 'robots') || '').toLowerCase();
-
 			assert.notEqual(
-				title.trim(),
-				desc.trim(),
+				getTitle(html).trim(),
+				(getMetaByName(html, 'description') || '').trim(),
 				`${relPath} must have distinct <title> and <meta name="description">`
 			);
-
-			if (robots.includes('noindex')) {
-				foundSinglePostNoindex++;
-			} else if (robots.includes('index, follow')) {
-				foundMultiPostIndex++;
-			}
+			assert.equal(getMetaByName(html, 'robots'), 'noindex, follow', `${relPath} must be noindex, follow`);
 		}
-
-		assert.ok(
-			foundSinglePostNoindex > 0,
-			'Expected single-post thin tag pages in dist/tags/* to have noindex in <meta name="robots">'
-		);
-		assert.ok(
-			foundMultiPostIndex > 0,
-			'Expected multi-post tag pages in dist/tags/* to have index, follow in <meta name="robots">'
-		);
 	});
 
 	test('F16: Paginated post pages (dist/posts/2/index.html) have distinct <title>, <meta name="description">, and <h1> from dist/posts/index.html, plus rel="prev" and rel="next"', () => {

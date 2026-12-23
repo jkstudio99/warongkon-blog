@@ -39,6 +39,6 @@ const schema = [
   ] },
 ];
 ---
-<BaseLayout title={title} description={description} image={share.src} imageAlt={coverAlt} noindex={work.kind === 'showcase'} schema={schema}>
+<BaseLayout title={title} description={description} image={share.src} imageAlt={coverAlt} lang="en" noindex={work.kind === 'showcase'} schema={schema}>
   {work.kind === 'case-study' ? <CaseStudy work={work} /> : <ShowcaseProject work={work} />}
 </BaseLayout>

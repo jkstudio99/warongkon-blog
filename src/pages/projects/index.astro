@@ -4,8 +4,10 @@ import ProjectList from "../../components/ProjectList.astro";
 import FramerButton from "../../components/portfolio/FramerButton.astro";
 import { projects } from "./projects";
 
-const title = "ผลงานและโปรเจกต์ซอฟต์แวร์ (Projects Portfolio) | Warongkon Blog";
+const title = "Software Projects Portfolio | Warongkon Fukthongyoo";
 const description =
+	"Software projects by Warongkon Fukthongyoo: web applications, enterprise .NET systems, Clean Architecture and open-source work.";
+const thaiIntro =
 	"รวมผลงานการพัฒนาซอฟต์แวร์ เว็บแอปพลิเคชัน ระบบ Enterprise .NET, Clean Architecture และโปรเจกต์ Open Source โดย วรงค์กรณ์ ฟักทองอยู่ (Warongkon Fukthongyoo)";
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
@@ -18,7 +20,7 @@ const collectionSchema = {
 	name: title,
 	description,
 	isPartOf: { "@id": "https://warongkon.dev/#website" },
-	inLanguage: "th-TH",
+	inLanguage: "en",
 	mainEntity: {
 		"@type": "ItemList",
 		itemListElement: projects.map((project, idx) => ({
@@ -40,7 +42,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description} schema={[collectionSchema, breadcrumbSchema]}>
+<BaseLayout title={title} description={description} lang="en" schema={[collectionSchema, breadcrumbSchema]}>
 	<div class="mx-auto max-w-[1440px] px-5 pt-10 pb-20 sm:px-6 md:px-10 xl:px-16">
 		<nav aria-label="Breadcrumb" class="mb-6 text-sm text-[#5d5f5f]">
 			<ol class="flex flex-wrap items-center gap-2">
@@ -54,10 +56,10 @@ const breadcrumbSchema = {
 			<div class="max-w-[780px]">
 				<p class="framer-eyebrow">Software &amp; Engineering</p>
 				<h1 class="framer-h1 mt-3 text-[34px] sm:text-[44px] text-[#1a1c1c]">
-					All My Projects — ผลงานและโปรเจกต์ซอฟต์แวร์
+					All My Projects — <span lang="th">ผลงานและโปรเจกต์ซอฟต์แวร์</span>
 				</h1>
-				<p class="mt-3 text-[16px] leading-[1.7] text-[#454747] font-thai">
-					{description}
+				<p lang="th" class="mt-3 text-[16px] leading-[1.7] text-[#454747] font-thai">
+					{thaiIntro}
 				</p>
 			</div>
 			<div class="shrink-0">
@@ -67,7 +69,7 @@ const breadcrumbSchema = {
 			</div>
 		</div>
 
-		<h2 class="sr-only">รายการโปรเจกต์ทั้งหมด (All Projects)</h2>
+		<h2 class="sr-only">All Projects</h2>
 		<ProjectList projects={projects} />
 	</div>
 </BaseLayout>

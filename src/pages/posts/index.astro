@@ -13,6 +13,7 @@ import {
 	getReadingTimeMinutes,
 	selectBeatShowcases,
 } from "../../utils/blog";
+import { isOwnArticle } from "../../newsRule";
 
 type BlogPost = CollectionEntry<"blog">;
 const title = "บทความเทคโนโลยี AI และ Software Engineering ทั้งหมด (All Posts) | Warongkon Blog";
@@ -33,6 +34,8 @@ const leadReadingMinutes = leadPost ? getReadingTimeMinutes(leadPost.body) : 1;
 const topRailPosts = allPosts.slice(1, 5);
 const heroSlugSet = new Set(allPosts.slice(0, 5).map((p) => p.slug));
 const beatShowcases = selectBeatShowcases(allPosts, heroSlugSet, 3);
+
+const ownPosts = allPosts.filter((post: BlogPost) => isOwnArticle(post.id));
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/posts/`;
@@ -374,6 +377,44 @@ const breadcrumbSchema = {
 					</section>
 				)
 			}
+
+			<!-- Articles from my own work, apart from the daily news -->
+			<section aria-label="Articles from my work" class="border-b border-[#c6c6c6] px-5 py-10 sm:px-8 lg:px-12 xl:px-16">
+				<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+					<div>
+						<h2 class="font-serif text-[22px] font-medium tracking-[-0.015em] text-[#1a1c1c] sm:text-[25px]">
+							บทความจากงานจริง
+						</h2>
+						<p class="mt-1.5 font-thai text-[14.5px] leading-[1.7] text-[#454747]">
+							UX Research, Design System, CRO และการใช้ AI ในงานออกแบบ
+						</p>
+					</div>
+					<a
+						href="/works/"
+						class="inline-flex items-center gap-1 font-thai text-[14px] font-semibold text-[#9d4400] no-underline"
+					>
+						ดูผลงานออกแบบ
+						<ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
+					</a>
+				</div>
+				<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+					{ownPosts.slice(0, 3).map((post) => <EditorialPostCard post={post} headingLevel="h3" />)}
+				</div>
+				<ul class="mt-6 grid gap-x-8 md:grid-cols-2">
+					{
+						ownPosts.slice(3).map((post) => (
+							<li class="border-b border-[#e2e2e2]">
+								<a
+									href={`/${post.slug}/`}
+									class="flex min-h-[48px] items-center py-2.5 font-thai text-[15px] font-semibold leading-[1.5] text-[#1a1c1c] no-underline transition-colors hover:text-[#9d4400]"
+								>
+									{post.data.title}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 
 			<!-- Section 2: NewsFlash 4-Beat Editorial Desk Showcase -->
 			<section aria-label="Stories by editorial desk" class="border-b border-[#c6c6c6] bg-[#f4f3ee]/50">

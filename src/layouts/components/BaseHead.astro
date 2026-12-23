@@ -18,6 +18,8 @@ export interface Props {
 	robots?: string;
 	prevUrl?: string;
 	nextUrl?: string;
+	/** Main language of the page. Articles are Thai; portfolio pages are English. */
+	lang?: 'th' | 'en';
 	schema?: Record<string, any> | Record<string, any>[];
 }
 
@@ -27,6 +29,10 @@ const normalizedPathname =
 		? Astro.url.pathname
 		: `${Astro.url.pathname}/`;
 const canonicalURL = new URL(normalizedPathname, siteUrl);
+const LOCALES = {
+	th: { hreflang: 'th-TH', og: 'th_TH' },
+	en: { hreflang: 'en', og: 'en_US' }
+} as const;
 
 const {
 	title,
@@ -42,6 +48,7 @@ const {
 	robots,
 	prevUrl,
 	nextUrl,
+	lang = 'th',
 	schema
 } = Astro.props;
 
@@ -64,7 +71,7 @@ const websiteEntity = {
 	name: SITE_TITLE,
 	alternateName: ['warongkon', 'Warongkon Fukthongyoo Blog', 'Warongkon Tech Blog', 'วรงค์กร บล็อก'],
 	description: SITE_DESCRIPTION,
-	inLanguage: 'th-TH',
+	inLanguage: ['th-TH', 'en'],
 	publisher: {
 		'@id': 'https://warongkon.dev/#organization'
 	},
@@ -163,7 +170,7 @@ const jsonLdGraph = {
 
 <!-- Canonical & Pagination URLs -->
 {shouldEmitCanonical && <link rel='canonical' href={canonicalURL} />}
-<link rel='alternate' hreflang='th-TH' href={canonicalURL} />
+<link rel='alternate' hreflang={LOCALES[lang].hreflang} href={canonicalURL} />
 <link rel='alternate' hreflang='x-default' href={canonicalURL} />
 {prevUrl && <link rel='prev' href={new URL(prevUrl, siteUrl)} />}
 {nextUrl && <link rel='next' href={new URL(nextUrl, siteUrl)} />}
@@ -180,8 +187,7 @@ const jsonLdGraph = {
 <!-- Open Graph / Facebook -->
 <meta property='og:type' content={type} />
 <meta property='og:site_name' content={SITE_TITLE} />
-<meta property='og:locale' content='th_TH' />
-<meta property='og:locale:alternate' content='en_US' />
+<meta property='og:locale' content={LOCALES[lang].og} />
 <meta property='og:url' content={canonicalURL} />
 <meta property='og:title' content={title} />
 <meta property='og:description' content={description} />

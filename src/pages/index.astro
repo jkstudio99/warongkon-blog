@@ -13,14 +13,19 @@ import LatestArticlesSection from "../components/portfolio/LatestArticlesSection
 import FaqAccordion from "../components/islands/FaqAccordion.tsx";
 import ContactSection from "../components/portfolio/ContactSection.astro";
 import { BENTO_DATA, FAQ_DATA, PORTFOLIO_ASSETS } from "../data/portfolio";
-import { HOME_SELECTED_WORKS } from "../data/works";
+import { CASE_STUDIES, HOME_SELECTED_WORKS } from "../data/works";
+import { isOwnArticle } from "../newsRule";
 
 type BlogPost = CollectionEntry<"blog">;
 
 const allPosts = (await getCollection("blog")).sort(
 	(a: BlogPost, b: BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const recentPosts = allPosts.slice(0, 8);
+// Home shows articles I wrote. Daily news stays on /posts/.
+const ownPosts = allPosts.filter((post: BlogPost) => isOwnArticle(post.id));
+const recentPosts = ownPosts.slice(0, 8);
+
+const moreCaseStudies = CASE_STUDIES.filter((item) => !HOME_SELECTED_WORKS.includes(item));
 
 const selectedWorksCards = await Promise.all(
 	HOME_SELECTED_WORKS.map(async (item) => {
@@ -82,7 +87,7 @@ const homeCollectionSchema = {
 	description: SITE_DESCRIPTION,
 	isPartOf: { "@id": "https://warongkon.dev/#website" },
 	about: { "@id": "https://warongkon.dev/#person" },
-	inLanguage: "th-TH",
+	inLanguage: "en",
 	mainEntity: {
 		"@type": "ItemList",
 		itemListElement: recentPosts.map((post: BlogPost, idx: number) => ({
@@ -114,7 +119,7 @@ const homeFaqSchema = {
 	"@id": `${siteOrigin}/#faq`,
 	url: `${siteOrigin}/`,
 	isPartOf: { "@id": "https://warongkon.dev/#website" },
-	inLanguage: "th-TH",
+	inLanguage: "en",
 	mainEntity: FAQ_DATA.items.map((item) => ({
 		"@type": "Question",
 		name: item.question,
@@ -129,6 +134,7 @@ const homeFaqSchema = {
 <BaseLayout
 	title={homeTitle}
 	description={HOME_DESCRIPTION}
+	lang="en"
 	schema={[homeCollectionSchema, homeFaqSchema, homeBreadcrumbSchema]}
 >
 	<link
@@ -149,6 +155,23 @@ const homeFaqSchema = {
 	<ServicesSection />
 	<section aria-label="Selected Works" class="cv-auto w-full bg-[#faf9f5]">
 		<SelectedWorksShowcase items={selectedWorksCards} />
+		<nav aria-label="More case studies" class="mx-auto max-w-[1440px] border-x border-t border-[#c6c6c6] px-5 py-8 sm:px-8 lg:px-12 xl:px-16">
+			<ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+				{
+					moreCaseStudies.map((item) => (
+						<li class="border-b border-[#e2e2e2]">
+							<a
+								href={`/works/${item.slug}/`}
+								class="group flex min-h-[48px] items-center justify-between gap-3 py-2 text-[15px] font-medium text-[#1a1c1c] no-underline transition-colors hover:text-[#9d4400]"
+							>
+								<span>{item.shortTitle}</span>
+								<span class="shrink-0 font-mono text-[12px] font-normal text-[#5d5f5f]">{item.category}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
 	</section>
 	<ExpertiseSection />
 	<BentoInteractive
@@ -158,7 +181,7 @@ const homeFaqSchema = {
 		countryFlags={resolvedFlags}
 		designProcessSteps={BENTO_DATA.designProcessSteps}
 	/>
-	<LatestArticlesSection posts={recentPosts} totalCount={allPosts.length} />
+	<LatestArticlesSection posts={recentPosts} totalCount={ownPosts.length} />
 	<FaqAccordion
 		client:visible
 		headingLine1={FAQ_DATA.headingLine1}

@@ -12,6 +12,8 @@ import ShareArticle from "../components/blog/ShareArticle.astro";
 import profilePortrait from "../assets/portfolio/profile2.png";
 import { slugify } from "../utils";
 import { getPostBeat, getReadingTimeMinutes } from "../utils/blog";
+import { isNewsPost, isOwnArticle } from "../newsRule";
+import { getRelatedWorks } from "../utils/relatedWorks";
 import { SITE_TITLE, SITE_AUTHOR } from "../consts";
 import { loadEnv } from "vite";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -29,12 +31,19 @@ export async function getStaticPaths() {
 		(a: BlogPost, b: BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 
-	return posts.map((post: BlogPost, index: number) => {
-		const prevPost = index < posts.length - 1 ? posts[index + 1] : null;
-		const nextPost = index > 0 ? posts[index - 1] : null;
+	// News links to news, articles link to articles.
+	const newsPosts = posts.filter((post: BlogPost) => isNewsPost(post.id));
+	const articlePosts = posts.filter((post: BlogPost) => !isNewsPost(post.id));
+	const ownPosts = posts.filter((post: BlogPost) => isOwnArticle(post.id));
+
+	return posts.map((post: BlogPost) => {
+		const siblings = isNewsPost(post.id) ? newsPosts : articlePosts;
+		const index = siblings.indexOf(post);
+		const prevPost = index < siblings.length - 1 ? siblings[index + 1] : null;
+		const nextPost = index > 0 ? siblings[index - 1] : null;
 
 		const currentTags = new Set((post.data.tags || []).map((t: string) => slugify(t)));
-		const scoredRelated = posts
+		const scoredRelated = siblings
 			.filter((candidate: BlogPost) => candidate.slug !== post.slug)
 			.map((candidate: BlogPost) => {
 				let sharedCount = 0;
@@ -54,8 +63,9 @@ export async function getStaticPaths() {
 			.slice(0, 4)
 			.map((item) => item.candidate);
 
-		const recentDispatches = posts
-			.filter((candidate: BlogPost) => candidate.slug !== post.slug)
+		const relatedSlugs = new Set(scoredRelated.map((item) => item.slug));
+		const ownArticles = ownPosts
+			.filter((candidate: BlogPost) => candidate.slug !== post.slug && !relatedSlugs.has(candidate.slug))
 			.slice(0, 3);
 
 		return {
@@ -65,7 +75,7 @@ export async function getStaticPaths() {
 				prevPost,
 				nextPost,
 				relatedPosts: scoredRelated,
-				recentDispatches,
+				ownArticles,
 			},
 		};
 	});
@@ -76,14 +86,16 @@ interface Props {
 	prevPost: BlogPost | null;
 	nextPost: BlogPost | null;
 	relatedPosts: BlogPost[];
-	recentDispatches: BlogPost[];
+	ownArticles: BlogPost[];
 }
 
-const { post, prevPost, nextPost, relatedPosts, recentDispatches } = Astro.props;
+const { post, prevPost, nextPost, relatedPosts, ownArticles } = Astro.props;
 const {
-	data: { title, seoTitle, description, coverImage, pubDate, updatedDate, tags },
+	data: { title, seoTitle, description, coverImage, pubDate, updatedDate, tags, answer },
 } = post;
 const { Content, headings } = await post.render();
+const isNews = isNewsPost(post.id);
+const relatedWorks = getRelatedWorks(tags);
 
 let ogImageUrl = "/og-default.png";
 let storyCoverUrl = "/og-default.png";
@@ -167,13 +179,14 @@ const blogPostingSchema = {
 	inLanguage: "th-TH",
 	isPartOf: { "@id": "https://warongkon.dev/#website" },
 	isAccessibleForFree: true,
+	...(answer ? { abstract: answer.text } : {}),
 	about: (tags || []).map((tag) => ({ "@type": "Thing", name: tag })),
 	mentions: (tags || []).map((tag) => ({ "@type": "Thing", name: tag })),
 	// Tells voice assistants and AI answer engines which blocks answer
 	// "what is this article about" without re-reading the whole page.
 	speakable: {
 		"@type": "SpeakableSpecification",
-		cssSelector: ["h1", ".article-summary"],
+		cssSelector: ["h1", ".article-summary", ...(answer ? [".article-answer"] : [])],
 	},
 };
 
@@ -197,6 +210,7 @@ const breadcrumbSchema = {
 	pubDate={pubDate}
 	updatedDate={updatedDate || pubDate}
 	tags={tags}
+	noindex={isNews}
 	schema={[blogPostingSchema, breadcrumbSchema]}
 >
 	<!-- Reading progress bar directly below 60px fixed header -->
@@ -260,7 +274,7 @@ const breadcrumbSchema = {
 							</span>
 							{
 								hasDistinctUpdatedDate && updatedDate && (
-									<span class="font-mono text-[12px] text-[#7c7c79]">
+									<span class="font-mono text-[12px] text-[#5d5f5f]">
 										(อัปเดต <FormattedDate date={updatedDate} />)
 									</span>
 								)
@@ -390,6 +404,21 @@ const breadcrumbSchema = {
 						}
 
 						<div class="mx-auto max-w-[74ch]">
+							{
+								answer && (
+									<section class="article-answer mb-10 border border-[#c6c6c6] border-l-[3px] border-l-[#ea6c11] bg-[#f4f3ee] p-5 sm:p-6">
+										<p class="font-thai text-[14px] font-bold text-[#9d4400]">
+											ตอบสั้น ๆ
+										</p>
+										<h2 class="mt-2 font-thai text-[1.2rem] font-bold leading-[1.45] text-[#1a1c1c] sm:text-[1.3rem]">
+											{answer.question}
+										</h2>
+										<p class="mt-2.5 font-thai text-[1.02rem] leading-[1.8] text-[#333535]">
+											{answer.text}
+										</p>
+									</section>
+								)
+							}
 							<Prose>
 								<Content />
 							</Prose>
@@ -469,6 +498,44 @@ const breadcrumbSchema = {
 							</nav>
 						)
 					}
+
+					<!-- Case studies that match this article's topics -->
+					<section aria-label="Related case studies" class="border-t border-[#c6c6c6] bg-[#f4f3ee]/60 px-5 py-10 sm:px-8 lg:px-12">
+						<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+							<h2 class="font-serif text-2xl font-medium text-[#1a1c1c]">ผลงานที่เกี่ยวข้อง</h2>
+							<a
+								href="/works/"
+								class="inline-flex items-center gap-1 font-thai text-[14px] font-semibold text-[#454747] no-underline transition-colors hover:text-[#9d4400]"
+							>
+								ดูผลงานทั้งหมด
+								<ArrowUpRight size={12} strokeWidth={1.75} aria-hidden="true" />
+							</a>
+						</div>
+						<ul class="grid gap-5 sm:grid-cols-3" lang="en">
+							{relatedWorks.map((work) => (
+								<li class="group border border-[#c6c6c6] bg-[#faf9f5] transition-colors hover:border-[#1a1c1c]">
+									<a href={`/works/${work.slug}/`} class="block h-full text-inherit no-underline">
+										<Image
+											src={work.thumbnail}
+											alt=""
+											widths={[320, 480, 720]}
+											sizes="(max-width: 639px) calc(100vw - 42px), 280px"
+											format="webp"
+											quality={82}
+											loading="lazy"
+											class="aspect-[1.63] w-full border-b border-[#c6c6c6] object-cover object-top"
+										/>
+										<div class="p-4">
+											<p class="font-mono text-[11px] text-[#5d5f5f]">{work.category}</p>
+											<h3 class="mt-1.5 text-[1rem] font-semibold leading-snug text-[#1a1c1c] transition-colors group-hover:text-[#9d4400]">
+												{work.title}
+											</h3>
+										</div>
+									</a>
+								</li>
+							))}
+						</ul>
+					</section>
 
 					<!-- Related Articles 2x2 Visual Grid -->
 					{
@@ -577,15 +644,15 @@ const breadcrumbSchema = {
 				}
 
 				{
-					recentDispatches && recentDispatches.length > 0 && (
+					ownArticles && ownArticles.length > 0 && (
 						<section
 							class="border-t border-[#c6c6c6] p-5 xl:p-6"
-							aria-label="Recent dispatches"
+							aria-label="Latest articles"
 						>
 							<div class="mb-3.5 flex items-center justify-between">
-								<h2 class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
-									Recent Dispatches
-								</h2>
+								<p class="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#9d4400]">
+									Latest Articles
+								</p>
 								<a
 									href="/posts/"
 									class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#5d5f5f] no-underline transition-colors hover:text-[#ea6c11]"
@@ -595,7 +662,7 @@ const breadcrumbSchema = {
 								</a>
 							</div>
 							<div class="divide-y divide-[#e2e2e2]">
-								{recentDispatches.map((item: BlogPost) => {
+								{ownArticles.map((item: BlogPost) => {
 									const itemBeat = getPostBeat(item);
 									return (
 										<a
@@ -711,8 +778,10 @@ const breadcrumbSchema = {
 		window.addEventListener("hashchange", remeasure);
 		window.addEventListener("load", remeasure);
 		if (articleRoot && "ResizeObserver" in window) {
+			// Reports once right after layout, so nothing is measured during page load.
 			new ResizeObserver(remeasure).observe(articleRoot);
+		} else {
+			remeasure();
 		}
-		remeasure();
 	})();
 </script>

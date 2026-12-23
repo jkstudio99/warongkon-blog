@@ -1,14 +1,14 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { SITE_TITLE } from '../consts';
+import { isOwnArticle } from '../newsRule';
 
 // Articles only. News and older dated posts live in folders that start with a
 // date (2026-12-19-global-ai-...); articles do not. /rss.xml still has everything.
 // The webring (webring.wonderful.software) reads this feed, so keep the URL stable.
-const DATED_FOLDER = /^\d{4}-\d{2}-\d{2}-/;
 
 export async function GET(context) {
-	const posts = (await getCollection('blog', ({ id }) => !DATED_FOLDER.test(id))).sort(
+	const posts = (await getCollection('blog', ({ id }) => isOwnArticle(id))).sort(
 		(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 	);
 	return rss({
