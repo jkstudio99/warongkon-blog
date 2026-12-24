@@ -12,13 +12,13 @@ export const researchFirst: CaseStudyItem = {
   slug: 'research-first-cro',
   shortTitle: 'Research-first CRO',
   title: 'Research-first CRO: should we move the booking button?',
-  summary: 'A branch booking page that asks one question at a time and folds each answer into a line you can change. The version is chosen and being built. Customers have not tested it yet.',
+  summary: 'A branch booking page that asks one question at a time and folds each answer into a line you can change. The new flow is live on the mobile storefront. Customer testing and conversion impact are still unverified.',
   category: 'CRO & UX Research',
   categories: ['UX/UI & Mobile', 'E-commerce', 'AI & Automation'],
   featured: true,
   year: '2026',
   role: 'Senior Digital Designer',
-  context: 'CRO-001 · version chosen 23 December 2026 · in development',
+  context: 'CRO-001 · mobile storefront live 23 December 2026 · follow-up QA',
   tools: 'Funnel analysis, journey mapping, Figma, interactive prototypes',
   tags: ['CRO', 'UX research', 'Experiment design'],
   team: 'Design, marketing and engineering',
@@ -29,7 +29,7 @@ export const researchFirst: CaseStudyItem = {
   coverAlt: 'Large word fold on a dark green glow above three phones: choosing a branch, choosing a time under two folded answers, and a ticket to check before sending',
   sections: [
     section('overview', [
-      { type: 'callout', label: 'Where it stands, 23 December 2026', text: 'The team has chosen a version and it is being built. It is not live, and no customer has tried it yet.' },
+      { type: 'callout', label: 'Where it stands, 24 December 2026', text: 'The new booking flow went live on the mobile storefront on 23 December. I completed a booking from start to finish in an internal QA check. Updating the individual branch pages and follow-up QA are still in progress. Customer testing and conversion impact are not yet verified.' },
       { type: 'p', text: 'A request to move a button sounds straightforward. But a broken confirmation event, a campaign promising instant access and a calendar buried below a form can all produce the same chart. Each calls for a different response.' },
       { type: 'callout', label: 'The brief I designed for', text: 'Can someone on a phone find an available Saturday appointment before sharing a phone number?' },
       { type: 'p', text: 'So I wrote a playbook with eight stages, then used it on a real branch booking page. That first round is CRO-001. The playbook also sits behind Loop, the larger system I designed to connect each round to the next.' },
@@ -110,7 +110,7 @@ export const researchFirst: CaseStudyItem = {
       { type: 'list', items: [
         'Where people give up. The booking records only include people who finished.',
         'Whether the new page is faster. We have counted taps but have not timed anyone.',
-        'Which times each branch can really accept. The stores need to confirm this before launch.',
+        'Which times each branch can really accept. This needs to be verified with the stores.',
       ] },
       { type: 'callout', label: 'Proposed task for five participants', text: 'You have Saturday afternoon free. Book a visit to a branch that suits you.' },
       { type: 'p', text: 'I would watch where people start, what they expect a tap to do and when they decide to leave, and time them in the same sessions. Five sessions can expose misunderstandings. A conversion estimate needs the measurement plan below.' },
@@ -134,7 +134,7 @@ export const researchFirst: CaseStudyItem = {
       { type: 'note', text: 'AI can gather, compare and draft at any stage. People set the brief, make the decision and answer for the result.' },
     ]),
     { ...section('outcome', [
-      { type: 'p', text: 'So far there is a playbook, a plan, a chosen prototype with its states drawn, and a record of why it looks this way. The page is not live, so there is no result to claim.' },
+      { type: 'p', text: 'So far there is a playbook, a plan, a chosen design with its states drawn, and a record of why it looks this way. The new flow is live on the mobile storefront, and I completed a booking in an internal QA check. That confirms the test booking worked, not that customers find it easier or that conversion has improved. Those results still need to be measured.' },
       { type: 'p', text: 'To measure a round, I install the events first, collect 14 days of baseline, change the page, then read the same query over the next 14 days with matching weekdays. Alongside the completion rate I would watch page speed, dead taps and the final submit step. A gain that slows the page or breaks the form does not count as a win.' },
       { type: 'note', text: 'If a promotion starts on launch day, a before-and-after comparison cannot isolate the effect of the redesign.' },
       { type: 'h3', text: 'Four questions that close a round' },
