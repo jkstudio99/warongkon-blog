@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
-import { SITE_AUTHOR } from '@src/consts';
+import { CASE_STUDIES } from './works';
+import { DESIGNER_BIO, SITE_AUTHOR } from '@src/consts';
 
 import heroPortrait from '@src/assets/portfolio/profile2.png';
 import pyramidShape from '@src/assets/portfolio/8ULWmjUE8faDWYiI9IfXDP56B7A.webp';
@@ -66,7 +67,7 @@ export const PORTFOLIO_ASSETS = {
 };
 
 export const HERO_DATA = {
-  roleLabel: 'Senior Digital Designer',
+  roleLabel: SITE_AUTHOR.jobTitle,
   headlinePrefix: 'I design',
   headlineSecondLine: 'things that',
   typingWords: [
@@ -74,14 +75,14 @@ export const HERO_DATA = {
     { text: 'Work', wordColor: '#1E6FFF', cursorColor: '#93B4FF' },
     { text: 'Scale', wordColor: '#22A722', cursorColor: '#7FD97F' },
   ],
-  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
-  ctaLabel: 'Download Resume',
-  ctaHref: 'https://drive.google.com/file/d/1fI4MnVKv4TBxysHl3JlPcgFuUWw4Ri4y/view?usp=sharing',
+  bio: DESIGNER_BIO,
+  ctaLabel: 'View Resume (PDF)',
+  ctaHref: 'https://drive.google.com/file/d/1fI4MnVKv4TBxysHl3JlPcgFuUWw4Ri4y/view?usp=drive_link',
   ctaTarget: '_blank',
   metrics: [
     { value: '5', suffix: '+', label: 'YEARS' },
     { value: '6', suffix: '', label: 'COMPANIES' },
-    { value: '9', suffix: '', label: 'CASE STUDIES' },
+    { value: String(CASE_STUDIES.length), suffix: '', label: 'CASE STUDIES' },
   ],
 };
 
@@ -187,12 +188,12 @@ export const BENTO_DATA = {
   craftsmanshipBy: 'Warongkon',
   experienceEyebrow: 'EXPERIENCE',
   experienceYears: '5',
-  experienceTitle: 'E-Commerce & Digital Design',
+  experienceTitle: 'E-commerce & UX/UI Design',
   experienceBody: '5+ years crafting UX/UI, responsive e-commerce websites, and AI-powered visual content.',
   collaborationEyebrow: 'COLLABORATION',
   collaborationTitle: 'Cross-functional Workflow',
   collaborationBody: 'Aligning marketing, design, and web development teams across Bangkok and regional markets.',
-  projectsCount: '9',
+  projectsCount: String(CASE_STUDIES.length),
   projectsTitle: 'Case Studies',
   projectsBody: 'Across e-commerce, design systems, health and business software.',
   languagesEyebrow: 'LANGUAGES',
@@ -331,8 +332,8 @@ export interface ExperienceItem {
 export const ABOUT_DATA = {
   greeting: 'Hello!',
   headline: 'This is Warongkon Fukthongyoo.',
-  role: 'Senior Digital Designer',
-  bio: 'Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development, and AI-powered visual content. Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions that bridge creativity, technology, and business goals.',
+  role: SITE_AUTHOR.jobTitle,
+  bio: DESIGNER_BIO,
   phone: SITE_AUTHOR.phone,
   location: SITE_AUTHOR.location,
   keySkills: ['#UXUIDesign', '#VisualDesign', '#ProjectManagement', '#DesignThinking'],
@@ -348,7 +349,7 @@ export const ABOUT_DATA = {
   fullTimeExperience: [
     {
       company: 'Horizon Group (Thailand) co. ltd',
-      role: 'Senior Digital Designer',
+      role: SITE_AUTHOR.jobTitle,
       period: 'Mar 2026 – Present',
       location: 'Bangkok, Thailand',
       logo: logoHorizon,

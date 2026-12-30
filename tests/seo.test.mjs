@@ -1178,6 +1178,20 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		}
 	});
 
+	test('Current profile, resume and article byline agree on the designer role', () => {
+		const title = 'Senior UX/UI Designer';
+		const home = readDistFile('index.html');
+		assert.ok(home.includes('href="https://drive.google.com/file/d/1fI4MnVKv4TBxysHl3JlPcgFuUWw4Ri4y/view?usp=drive_link"'));
+		for (const file of ['index.html', 'about/index.html', 'works/index.html', 'works/baan-sairung/index.html', 'loan-status-ux/index.html']) {
+			assert.ok(readDistFile(file).includes('"jobTitle":"' + title + '"'), file);
+		}
+		for (const file of ['llms.txt', 'llms-full.txt', 'loan-status-ux/index.html', 'index.html']) {
+			const text = readDistFile(file);
+			assert.ok(text.includes(title), file);
+			assert.ok(!text.includes('Senior Digital Designer'), file);
+		}
+	});
+
 	test('Baan Sairung connects the selected card, article, prototype and local media', () => {
 		const home = readDistFile('index.html');
 		const study = readDistFile('works/baan-sairung/index.html');

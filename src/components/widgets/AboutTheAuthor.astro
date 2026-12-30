@@ -1,4 +1,5 @@
 ---
+import { DESIGNER_BIO } from "@src/consts";
 import Author from "../Author.astro";
 import { ArrowUpRight } from "lucide-react";
 
@@ -31,12 +32,7 @@ const compact = variant === "compact";
 			compact ? "mt-3 text-[0.82rem] leading-[1.55]" : "mt-4 text-[0.9rem] leading-[1.65]",
 		]}
 	>
-		<p class="mb-2.5">
-			Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development, and AI-powered visual content.
-		</p>
-		<p>
-			Skilled in creating intuitive digital experiences, high-impact visuals, and scalable design solutions using Figma, Next.js, WordPress, Shopify, and modern AI workflows.
-		</p>
+		<p>{DESIGNER_BIO}</p>
 	</div>
 	<div
 		class:list={[

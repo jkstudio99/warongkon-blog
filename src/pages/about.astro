@@ -1,5 +1,6 @@
 ---
 import { getImage, Image } from "astro:assets";
+import { SITE_AUTHOR } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AvaImage from "../assets/portfolio/profile2.png";
 import { ABOUT_DATA } from "../data/portfolio";
@@ -21,9 +22,9 @@ const portraitVariants = await Promise.all(
 const portraitSrcSet = portraitVariants.map((image, index) => `${image.src} ${portraitWidths[index]}w`).join(", ");
 const portraitSrc = portraitVariants[portraitVariants.length - 1].src;
 
-const title = "Warongkon Fukthongyoo — Senior Digital Designer | Resume & About";
+const title = `${SITE_AUTHOR.name} — ${SITE_AUTHOR.jobTitle} | Resume & About`;
 const description =
-	"Resume of Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่), Senior Digital Designer in Bangkok working in UX/UI, full-stack web development and AI visual content.";
+	`Resume of ${SITE_AUTHOR.name} (${SITE_AUTHOR.alternateName}), ${SITE_AUTHOR.jobTitle} in Bangkok working in e-commerce, frontend development and AI visual content.`;
 
 const siteOrigin = (Astro.site ? Astro.site.toString() : "https://warongkon.dev").replace(/\/+$/, "");
 const canonicalUrl = `${siteOrigin}/about/`;

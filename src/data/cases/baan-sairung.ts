@@ -1,3 +1,4 @@
+import { DESIGNER_ROLE } from '@src/consts';
 import { section, type CaseStudyItem } from '../case-study-types';
 import phones from '@src/assets/portfolio/baan-sairung/phones.webp';
 import mark from '@src/assets/portfolio/baan-sairung/hero.webp';
@@ -18,7 +19,7 @@ export const baanSairung: CaseStudyItem = {
   categories: ['Software Product', 'UX/UI & Mobile', 'AI & Automation', 'Design System'],
   featured: true,
   year: '2026',
-  role: 'Digital Product Designer',
+  role: DESIGNER_ROLE,
   context: 'Fictional Thai cooperative · interactive prototype',
   tools: 'HTML, CSS, JavaScript, Storybook, Gemini, Blender',
   tags: ['Fintech', 'AI assistant', 'Staff dashboard'],

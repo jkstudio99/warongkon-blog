@@ -1,11 +1,9 @@
 ---
-import { existsSync } from "node:fs";
+import { SITE_AUTHOR } from "@src/consts";
 import { HERO_DATA } from "@src/data/portfolio";
 import HeroTypingWord from "@src/components/islands/HeroTypingWord.tsx";
 import HeroPixelReveal from "@src/components/islands/HeroPixelReveal.tsx";
 import FramerButton from "./FramerButton.astro";
-
-const resumeHref = existsSync(new URL("../../../public/resume.pdf", import.meta.url)) ? "/resume.pdf" : HERO_DATA.ctaHref;
 
 export interface Props {
   portraitSrc: string;
@@ -24,7 +22,7 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
           </h1>
         </div>
         <p class="hero-bio"><span aria-hidden="true">{HERO_DATA.bio.split(' ').map((word, index) => <><span class="hero-bio-word" style={`--word-index:${index}`}>{word}</span>{' '}</>)}</span><span class="sr-only">{HERO_DATA.bio}</span></p>
-        <div data-gsap-hero-text><FramerButton href={resumeHref} target="_blank" rel="noopener noreferrer">{HERO_DATA.ctaLabel}</FramerButton></div>
+        <div data-gsap-hero-text><FramerButton href={HERO_DATA.ctaHref} target={HERO_DATA.ctaTarget} rel="noopener noreferrer">{HERO_DATA.ctaLabel}</FramerButton></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -34,7 +32,7 @@ const { portraitSrc, portraitSrcSet: srcSet } = Astro.props;
           src={portraitSrc}
           srcSet={srcSet}
           sizes="(max-width: 809px) 336px, (max-width: 1199px) 540px, max(480px, 90vh)"
-          alt="Warongkon Fukthongyoo (วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer"
+          alt={`${SITE_AUTHOR.name} (${SITE_AUTHOR.alternateName}) — ${SITE_AUTHOR.jobTitle}`}
           width={1024}
           height={1024}
         />

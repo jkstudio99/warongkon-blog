@@ -13,17 +13,19 @@ export const GTM_CONTAINER_ID = 'GTM-MXH6LZZS';
 export const GA_MEASUREMENT_ID = 'G-RF6ELFYLFX';
 
 export const SITE_TITLE = 'Warongkon';
+export const DESIGNER_ROLE = 'Senior UX/UI Designer';
+export const DESIGNER_BIO = 'I have 5+ years of experience in e-commerce. I research how people shop, design interfaces and build storefronts for the Taiwan market. I also create design systems and use AI to produce product visuals and automate design handoffs.';
 export const SITE_TAGLINE =
-	'Senior Digital Designer — UX/UI Design, Full-Stack Development, AI Visual Content & Tech Blog';
+	`${DESIGNER_ROLE} — E-commerce, Design Systems, Full-Stack Development, AI Visual Content & Tech Blog`;
 export const SITE_DESCRIPTION =
-	'Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — Senior Digital Designer with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development (Next.js, WordPress, Shopify, Laravel, Express, .NET), AI-powered visual content, and Thai tech & AI articles.';
+	`Warongkon Fukthongyoo (warongkon / วรงค์กรณ์ ฟักทองอยู่) — ${DESIGNER_ROLE} with 5+ years of experience in e-commerce, specializing in UX/UI design, full-stack web development (Next.js, WordPress, Shopify, Laravel, Express, .NET), AI-powered visual content, and Thai tech & AI articles.`;
 
 // Search-result sized variants: keep the <title> under ~65 chars and the
 // meta description under ~160 chars so Google and AI answer engines show
 // the full snippet instead of truncating it.
-export const HOME_TITLE = 'Warongkon Fukthongyoo — Senior Digital Designer & Tech Blog';
+export const HOME_TITLE = `Warongkon Fukthongyoo — ${DESIGNER_ROLE} & Tech Blog`;
 export const HOME_DESCRIPTION =
-	'Senior Digital Designer in Bangkok — 5+ years in e-commerce UX/UI, design systems, full-stack development and AI visual content, plus Thai tech & AI articles.';
+	`${DESIGNER_ROLE} in Bangkok — 5+ years in e-commerce UX/UI, design systems, full-stack development and AI visual content, plus Thai tech & AI articles.`;
 
 export const SITE_KEYWORDS: string[] = [
 	'warongkon',
@@ -35,7 +37,7 @@ export const SITE_KEYWORDS: string[] = [
 	'วรงค์กร ฟักทองอยู่',
 	'วรงค์กร',
 	'warongkon.dev',
-	'Senior Digital Designer',
+	DESIGNER_ROLE,
 	'UX/UI Design',
 	'Visual Design',
 	'Design System',
@@ -66,7 +68,7 @@ export const SITE_AUTHOR = {
 	alternateName: 'วรงค์กรณ์ ฟักทองอยู่',
 	alternateNames: ['warongkon', 'Warongkon', 'วรงค์กรณ์ ฟักทองอยู่', 'วรงค์กรณ์', 'วรงค์กร ฟักทองอยู่', 'วรงค์กร', 'jkstudio99'],
 	additionalName: 'warongkon',
-	jobTitle: 'Senior Digital Designer',
+	jobTitle: DESIGNER_ROLE,
 	email: 'warongkon.gen@gmail.com',
 	phone: '(+66) 99 383 1496',
 	location: 'Bangkok, Thailand',

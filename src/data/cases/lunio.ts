@@ -1,3 +1,4 @@
+import { DESIGNER_ROLE } from '@src/consts';
 import type { CaseStudyItem } from '../case-study-types';
 import { section } from '../case-study-types';
 import homeOffer from '@src/assets/portfolio/cases/lunio-home-offer.jpg';
@@ -28,7 +29,7 @@ export const lunioTaiwan: CaseStudyItem = {
   categories: ['E-commerce', 'UX/UI & Mobile'],
   featured: true,
   year: '2026 – Present',
-  role: 'UX/UI Designer & Front-end Developer',
+  role: `${DESIGNER_ROLE} & Front-end Developer`,
   context: 'Horizon Group, Taiwan market',
   tools: 'Figma, Next.js, WordPress, GA4, Google Search Console, Microsoft Clarity, Claude, MiroFish',
   tags: ['Figma', 'Next.js', 'CRO', 'zh-TW'],
@@ -174,7 +175,7 @@ export const lunioLife: CaseStudyItem = {
   categories: ['E-commerce', 'Graphic & Creative'],
   featured: true,
   year: '2026 – Present',
-  role: 'UX/UI Designer, Front-end & Visual Content',
+  role: `${DESIGNER_ROLE}, Front-end & Visual Content`,
   context: 'Horizon Group, Taiwan market',
   tools: 'Figma, Next.js, WordPress, AI-assisted 3D visuals',
   tags: ['Figma', 'Next.js', '3D visuals'],

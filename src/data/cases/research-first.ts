@@ -1,3 +1,4 @@
+import { DESIGNER_ROLE } from '@src/consts';
 import { section, type CaseStudyItem } from '../case-study-types';
 import loop from '@src/assets/portfolio/cases/research-loop.png';
 import stepBranch from '@src/assets/portfolio/cases/research-step-branch.webp';
@@ -17,7 +18,7 @@ export const researchFirst: CaseStudyItem = {
   categories: ['UX/UI & Mobile', 'E-commerce', 'AI & Automation'],
   featured: true,
   year: '2026',
-  role: 'Senior Digital Designer',
+  role: DESIGNER_ROLE,
   context: 'CRO-001 · mobile storefront live 23 December 2026 · follow-up QA',
   tools: 'Funnel analysis, journey mapping, Figma, interactive prototypes',
   tags: ['CRO', 'UX research', 'Experiment design'],
