@@ -77,10 +77,12 @@ function CreativeCard({ item }: { item: WorksGridCardItem }) {
 function WorkShowcaseCard({
   item,
   index,
+  column = "",
   lead = false,
 }: {
   item: WorksGridCardItem;
   index: number;
+  column?: string;
   lead?: boolean;
 }) {
   const prefersReduced = useReducedMotion();
@@ -98,7 +100,7 @@ function WorkShowcaseCard({
         duration: 0.65,
         delay: prefersReduced ? 0 : (index % 2) * 0.08,
       }}
-      className={`group relative flex min-w-0 flex-col border border-[#c6c6c6] bg-[#f4f3ee] p-[23px] transition-colors duration-300 hover:border-[#ea6c11] max-md:p-[16px] ${lead ? "xl:col-span-2" : ""}`}
+      className={`group relative flex min-w-0 flex-col border border-[#c6c6c6] bg-[#f4f3ee] p-[23px] transition-colors duration-300 hover:border-[#ea6c11] max-md:p-[16px] ${lead ? "xl:col-span-2" : column}`}
     >
       <a
         href={`/works/${item.slug}/`}
@@ -201,14 +203,25 @@ const CATEGORY_ORDER = [
 ];
 
 function WorkGroup({ heading, items, className = "", lead = false }: { heading: string; items: WorksGridCardItem[]; className?: string; lead?: boolean }) {
+  // Keep the two case studies vertically adjacent in two-column grids.
+  // The first featured card spans both columns and does not affect the parity.
+  const loopio = items.findIndex(item => item.slug === "loopio-design-system");
+  const offset = loopio - (lead ? 1 : 0);
+  const pairedColumn = offset % 2 === 0 ? "xl:col-start-1" : "xl:col-start-2";
   return (
     <div className={className}>
       <h2 className="mb-[28px] font-serif text-[36px] font-medium leading-[1.2] tracking-[-0.035em] text-[#1a1c1c] max-md:mb-[20px] max-md:text-[28px]">
         {heading}
       </h2>
-      <div className="grid grid-cols-2 gap-[24px] max-xl:grid-cols-1 max-xl:gap-[28px]">
+      <div className="grid grid-cols-2 gap-[24px] xl:grid-flow-row-dense max-xl:grid-cols-1 max-xl:gap-[28px]">
         {items.map((item, idx) => (
-          <WorkShowcaseCard key={item.slug} item={item} index={idx} lead={lead && idx === 0} />
+          <WorkShowcaseCard
+            key={item.slug}
+            item={item}
+            index={idx}
+            lead={lead && idx === 0}
+            column={offset >= 0 && idx === loopio + 1 && item.slug === "baan-sairung" ? pairedColumn : ""}
+          />
         ))}
       </div>
     </div>

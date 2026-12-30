@@ -1,13 +1,13 @@
 import { DESIGNER_ROLE } from '@src/consts';
 import { section, type CaseStudyItem } from '../case-study-types';
-import phones from '@src/assets/portfolio/baan-sairung/phones.webp';
+import cover from '@src/assets/portfolio/covers/baan-sairung.webp';
 import mark from '@src/assets/portfolio/baan-sairung/hero.webp';
 import handoff from '@src/assets/portfolio/baan-sairung/pose-handoff.webp';
 import review from '@src/assets/portfolio/baan-sairung/review.webp';
 import limit from '@src/assets/portfolio/baan-sairung/limit.webp';
 import confirm from '@src/assets/portfolio/baan-sairung/confirm.webp';
 
-const coverAlt = 'Two phones showing the Thai cooperative’s AI checklist and member dashboard on a green background';
+const coverAlt = 'Baan Sairung lending prototype with the loan officer dashboard and mobile member app beneath a large white sairung wordmark';
 
 export const baanSairung: CaseStudyItem = {
   kind: 'case-study',
@@ -26,10 +26,10 @@ export const baanSairung: CaseStudyItem = {
   team: 'Individual design exercise',
   liveUrl: 'https://bsr-loan-prototype.vercel.app/',
   liveLabel: 'Try the prototype',
-  cardBg: '#185634',
-  thumbnail: phones,
+  cardBg: '#031913',
+  thumbnail: cover,
   thumbnailAlt: coverAlt,
-  coverImage: phones,
+  coverImage: cover,
   coverAlt,
   sections: [
     section('overview', [

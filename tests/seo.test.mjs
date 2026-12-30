@@ -1197,6 +1197,14 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 		const study = readDistFile('works/baan-sairung/index.html');
 		const article = readDistFile('loan-status-ux/index.html');
 		assert.ok(home.includes('id="selected-work-baan-sairung"'));
+		for (const page of [home, readDistFile('works/index.html')]) {
+			const cards = findTags(page, 'a').map(a => a.attrs.href).filter(href => /^\/works\/[^/]+\/$/.test(href));
+			const loopio = cards.indexOf('/works/loopio-design-system/');
+			assert.ok(loopio >= 0);
+			assert.equal(cards[loopio + 1], '/works/baan-sairung/');
+			assert.ok(findTags(page, 'img').some(img => img.attrs.src?.includes('/baan-sairung.')));
+		}
+		assert.ok(findTags(study, 'img').some(img => img.attrs.src?.includes('/baan-sairung.')));
 		for (const page of [home, readDistFile('posts/index.html')]) {
 			assert.ok(page.includes('href="/loan-status-ux/"'));
 		}
