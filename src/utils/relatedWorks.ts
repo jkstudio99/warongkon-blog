@@ -3,6 +3,7 @@ import { slugify } from "@src/utils";
 
 // Which case studies to show under an article, by article tag. First match ranks highest.
 const WORKS_BY_TAG: Record<string, string[]> = {
+	fintech: ["baan-sairung"],
 	"design-system": ["loopio-design-system", "lunio-design-system"],
 	figma: ["loopio-design-system", "lunio-design-system", "agentic-design-delivery"],
 	cro: ["research-first-cro", "loop"],

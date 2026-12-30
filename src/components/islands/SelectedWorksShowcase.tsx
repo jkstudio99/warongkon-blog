@@ -8,6 +8,7 @@ export interface SelectedWorkCard {
   category: string;
   year: string;
   liveUrl?: string;
+  liveLabel?: string;
   cardBg: string;
   thumbnailSrc: string;
   thumbnailSrcSet?: string;
@@ -197,7 +198,7 @@ export default function SelectedWorksShowcase({ items }: SelectedWorksShowcasePr
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#9d4400] no-underline hover:text-[#ea6c11] hover:underline underline-offset-4"
                       >
-                        <span>Visit live site</span>
+                        <span>{item.liveLabel ?? "Visit live site"}</span>
                         <FramerArrowUpRight size={15} strokeWidth={1.8} />
                       </a>
                     </div>

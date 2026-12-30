@@ -1133,6 +1133,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 
 	test('V2-1b: case studies are indexable, unique and in the sitemap; creative galleries and the retired concept are not', () => {
 		const caseSlugs = [
+			'baan-sairung',
 			'loop',
 			'work-os',
 			'research-first-cro',
@@ -1175,6 +1176,29 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 			assert.ok((getMetaByName(html, 'robots') || '').toLowerCase().includes('noindex'), `${slug} must be noindex`);
 			assert.ok(!sitemapXml.includes(`/works/${slug}/`), `${slug} must not be in sitemap.xml`);
 		}
+	});
+
+	test('Baan Sairung connects the selected card, article, prototype and local media', () => {
+		const home = readDistFile('index.html');
+		const study = readDistFile('works/baan-sairung/index.html');
+		const article = readDistFile('loan-status-ux/index.html');
+		assert.ok(home.includes('id="selected-work-baan-sairung"'));
+		for (const page of [home, readDistFile('posts/index.html')]) {
+			assert.ok(page.includes('href="/loan-status-ux/"'));
+		}
+		for (const page of [home, readDistFile('works/index.html'), study]) {
+			assert.ok(page.includes('href="https://bsr-loan-prototype.vercel.app/"'));
+			assert.ok(page.includes('Try the prototype'));
+		}
+		assert.ok(article.includes('class="article-answer '));
+		const choices = findTags(study, 'input').filter(({attrs}) => attrs.name === 'loan-screen');
+		assert.equal(choices.length, 6);
+		assert.equal(choices.filter(({attrs}) => 'checked' in attrs).length, 1);
+		assert.ok(study.includes('preload="none"'));
+		const media = [...findTags(study, 'a').map(a => a.attrs.href), ...findTags(study, 'source').map(a => a.attrs.src)]
+			.filter(url => url?.startsWith('/_astro/') || url?.startsWith('/media/'));
+		assert.ok(media.some(url => url.endsWith('/overview.mp4')));
+		for (const url of media) assert.ok(fs.existsSync(path.join(DIST_DIR, url)), url);
 	});
 
 	test('V2-2: dist/index.html links to /works/, featured case studies, /posts/, and /about/, and /blog/ provides redirect fallback', () => {
@@ -1228,6 +1252,7 @@ describe('4. Portfolio & Blog V2 Integration Checks', () => {
 describe('Research and storefront editorial features', () => {
   test('Articles link to their case studies and are listed in search and RSS', () => {
     for (const [slug, project] of [
+      ['loan-status-ux', 'baan-sairung'],
       ['ux-research-before-redesign', 'research-first-cro'],
       ['design-tokens-button-contrast', 'lunio-design-system'],
       ['choose-prototype-with-evidence', 'research-first-cro'],

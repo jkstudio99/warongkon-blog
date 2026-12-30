@@ -45,6 +45,7 @@ const selectedWorksCards = await Promise.all(
 			category: item.category,
 			year: item.year,
 			liveUrl: item.liveUrl,
+			liveLabel: item.liveLabel,
 			cardBg: item.cardBg,
 			thumbnailSrc: thumbnails[thumbnails.length - 1].src,
 			thumbnailSrcSet: thumbnails.map((image, index) => `${image.src} ${widths[index]}w`).join(", "),

@@ -1,4 +1,5 @@
 import type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types';
+import { baanSairung } from './cases/baan-sairung';
 import { loop } from './cases/loop';
 import { researchFirst } from './cases/research-first';
 import { workOs } from './cases/work-os';
@@ -16,6 +17,7 @@ export type { CaseStudyItem, ShowcaseItem, WorkEntry } from './case-study-types'
 /** The first featured case leads the work grid. */
 export const CASE_STUDIES: CaseStudyItem[] = [
   lunioTaiwan,
+  baanSairung,
   loop,
   lunioLife,
   loopioDesignSystem,
@@ -34,7 +36,7 @@ export const MULTIDISCIPLINARY_SHOWCASE: ShowcaseItem[] = creativeWork;
 
 export const CONCEPT_REBUILDS: ShowcaseItem[] = conceptWork;
 
-export const HOME_SELECTED_WORKS: CaseStudyItem[] = [lunioTaiwan, loop, loopioDesignSystem, researchFirst];
+export const HOME_SELECTED_WORKS: CaseStudyItem[] = [baanSairung, lunioTaiwan, loop, loopioDesignSystem, researchFirst];
 
 export const ALL_WORKS: WorkEntry[] = [...CASE_STUDIES, ...MULTIDISCIPLINARY_SHOWCASE, ...CONCEPT_REBUILDS];
 

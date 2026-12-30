@@ -15,6 +15,7 @@ export interface CaseImage {
   src: ImageMetadata;
   alt: string;
   caption?: string;
+  fullSize?: boolean;
 }
 
 export interface AgentDiagramData {
@@ -29,6 +30,8 @@ export interface AgentDiagramData {
 }
 
 export type CaseBlock =
+  | { type: 'loan-states' }
+  | { type: 'loan-film' }
   | { type: 'theme-demo' }
   | { type: 'article'; href: string; label: string; lang?: string }
   | { type: 'p'; text: string }

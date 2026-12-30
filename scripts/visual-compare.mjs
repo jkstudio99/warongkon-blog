@@ -14,6 +14,8 @@ const VIEWPORTS = [1440, 1280, 768, 390, 375];
 const ROUTES = [
   { name: 'home', path: '/' },
   { name: 'works', path: '/works/' },
+  { name: 'case-baan-sairung', path: '/works/baan-sairung/' },
+  { name: 'loan-status', path: '/loan-status-ux/' },
   { name: 'case-gofit', path: '/works/gofit-app/' },
   { name: 'about', path: '/about/' },
   { name: 'posts', path: '/posts/' },
@@ -114,6 +116,16 @@ async function run() {
           failures.push(`[${width}px] Broken images on ${route.path}: ${JSON.stringify(metrics.brokenImgs)}`);
         }
 
+        if (route.name === 'case-baan-sairung') {
+          for (const label of ['Ask', 'Retake', 'Waiting', 'Ready', 'Sent', 'Returned']) {
+            await page.getByText(label, { exact: true }).and(page.locator('.journey label')).click();
+            const visible = page.locator('.journey figure:visible');
+            if (await visible.count() !== 1 || await visible.locator('strong').innerText() !== label) {
+              failures.push(`[${width}px] Incorrect member screen for ${label}`);
+            }
+          }
+        }
+
         const shotPath = path.join(OUT_DIR, `${route.name}-${width}.png`);
         await page.screenshot({ path: shotPath, fullPage: true });
       }
@@ -131,17 +143,19 @@ async function run() {
       const page = await ctx.newPage();
       await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
 
-      // Selected Works (CSS sticky stack — all 7 cards rendered statically without hydration tabs)
-      const selectedWorksSection = page.locator('[aria-label="Selected Works"]');
-      const workCardCount = await selectedWorksSection.locator('article').count();
-      if (workCardCount < 4) {
-        failures.push(`Interactive check failed: Expected 4 Selected Works cards, found ${workCardCount}`);
+      // Selected Works cards and the compact list below them.
+      const selected = page.locator('[aria-label="Selected Works"]');
+      if (await selected.locator('article').count() < 5) {
+        failures.push('Selected Works should retain the original four cards alongside Baan Sairung');
       }
-      const dropStockCard = page.locator('#selected-work-dropstock');
-      await dropStockCard.scrollIntoViewIfNeeded();
-      const dropStockText = await dropStockCard.innerText();
-      if (!dropStockText.includes('DropStock – Full-Stack Inventory Management Platform')) {
-        failures.push('Interactive check failed: Selected Works DropStock card missing expected title');
+      for (const slug of ['baan-sairung', 'dropstock']) {
+        if (!await selected.locator(`a[href="/works/${slug}/"]`).count()) {
+          failures.push(`Selected Works is missing the link to ${slug}`);
+        }
+      }
+      const loanCard = selected.locator('#selected-work-baan-sairung');
+      if (!(await loanCard.innerText()).includes('Try the prototype')) {
+        failures.push('Baan Sairung must label the prototype link');
       }
 
       // Bento Design Process stepper (client:visible — wait for hydration after scrolling into view)
@@ -225,7 +239,7 @@ async function run() {
       for (const f of failures) console.error(' -', f);
       process.exitCode = 1;
     } else {
-      console.log('ALL 5 VIEWPORTS & INTERACTIVE CHECKS PASSED CLEANLY (35 screenshots captured in .audit/v2-capture/)');
+      console.log(`All ${VIEWPORTS.length} viewports and interactive checks passed. Screenshots in .audit/v2-capture/`);
     }
   } finally {
     if (browser) await browser.close();

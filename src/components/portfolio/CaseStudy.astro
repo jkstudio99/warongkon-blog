@@ -4,6 +4,8 @@
  * write a CaseStudyItem, add it to CASE_STUDIES and this template renders it.
  */
 import { Image } from 'astro:assets';
+import LoanStates from './LoanStates.astro';
+import LoanFilm from './LoanFilm.astro';
 import ThemeDemo from './ThemeDemo.astro';
 import AgentDiagram from '@src/components/portfolio/AgentDiagram.astro';
 import ContactSection from '@src/components/portfolio/ContactSection.astro';
@@ -33,6 +35,8 @@ const meta = [
           <h2>{s.title}</h2>
           {s.blocks.map((b) => {
             switch (b.type) {
+              case 'loan-states': return <LoanStates />;
+              case 'loan-film': return <LoanFilm />;
               case 'theme-demo': return <ThemeDemo />;
               case 'article': return <p class="note"><a href={b.href} hreflang={b.lang ?? 'th'}>{b.label}</a></p>;
               case 'p': return <p>{b.text}</p>;
@@ -64,7 +68,12 @@ const meta = [
                   {b.items.map((i) => (
                     <figure>
                       <Image src={i.src} alt={i.alt} widths={[480, 800, 1200, 1800].filter((w) => w <= i.src.width)} sizes={b.cols === 2 ? '(max-width: 809px) 100vw, 500px' : '(max-width: 809px) 100vw, 1012px'} quality={82} loading="lazy" />
-                      {i.caption && <figcaption>{i.caption}</figcaption>}
+                      {(i.caption || i.fullSize) && (
+                        <figcaption>
+                          {i.caption}
+                          {i.fullSize && <a class="full-screen" href={i.src.src} target="_blank" rel="noopener">Open full image<span class="sr-only"> in a new tab · {i.alt}</span></a>}
+                        </figcaption>
+                      )}
                     </figure>
                   ))}
                 </div>
@@ -132,6 +141,9 @@ figcaption{font-size:15px;line-height:1.5;margin-top:10px;color:#5d5f5f}
 caption{text-align:left;font-size:15px;color:#5d5f5f;padding-bottom:12px}th,td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid #d9d8d2}
 th{font-weight:600;border-bottom-color:#1a1c1c}td{color:#454747}td:first-child{color:#1a1c1c}
 .images{display:grid;gap:32px;margin:30px 0}.images.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.full-screen{display:inline-flex;align-items:center;min-height:44px;color:#9d4400;text-decoration:underline;text-underline-offset:4px}
+.full-screen:focus-visible{outline:2px solid #9d4400}
+.images figcaption:has(.full-screen){display:flex;flex-direction:column;align-items:flex-start}
 .images figure{margin:0}.images img{display:block;width:100%;height:auto;border:1px solid #e2e0d9}
 .recent{border-top:1px solid #c6c6c6;padding:64px}
 .recent>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}

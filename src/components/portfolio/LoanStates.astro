@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import chat from '@src/assets/portfolio/baan-sairung/chat.webp';
+import blur from '@src/assets/portfolio/baan-sairung/blur.webp';
+import waiting from '@src/assets/portfolio/baan-sairung/waiting.webp';
+import ready from '@src/assets/portfolio/baan-sairung/ready.webp';
+import submitted from '@src/assets/portfolio/baan-sairung/submitted.webp';
+import returned from '@src/assets/portfolio/baan-sairung/returned.webp';
+
+const states = [
+  [chat, 'Ask', 'The assistant cites a rule and offers a staff handoff', '“How much can I borrow?” opens a checklist. The member can read the rule or ask a person before starting.'],
+  [blur, 'Retake', 'A blurred payslip with a retake button and examples of unreadable photos', 'The member can retake the photo here. Three examples show what to fix before trying again.'],
+  [waiting, 'Waiting', 'Review shows zero of two guarantors have replied and Send is locked', 'Invitations went out, but neither guarantor has replied. The disabled button names both missing replies.'],
+  [ready, 'Ready', 'Two of two replies received and an orange button to send for review', 'Both guarantors replied. The member can still change the request. Only a tap sends it to an officer.'],
+  [submitted, 'Sent', 'Receipt LN-0419 with completed submission and pending officer review', 'The receipt records when the member sent the request. A separate timeline shows who acts next.'],
+  [returned, 'Returned', 'Returned application with a payslip flagged for replacement', 'In a separate example, the officer asks for a clearer slip. The member can see what passed and reopen the request to fix it.'],
+] as const;
+---
+<fieldset class="journey">
+  <legend class="sr-only">Explore six sample member screens</legend>
+  <div class="switcher">
+    {states.map(([src, label, alt, description], index) => (
+      <>
+        <input class="sr-only" type="radio" id={`loan-${index}`} name="loan-screen" checked={index === 2} aria-describedby={`explain-${index}`} />
+        <label for={`loan-${index}`}>{label}</label>
+        <figure>
+          <figcaption id={`explain-${index}`}>
+            <span>Member app &nbsp; / &nbsp; 0{index + 1}</span>
+            <strong>{label}</strong>
+            {description}
+          </figcaption>
+          <a href={src.src} target="_blank" rel="noopener" aria-label={`View full screenshot in a new tab. ${alt}`}>
+            <Image src={src} alt={alt} widths={[320, 520, 780]} sizes="260px" quality={90} loading="lazy" />
+          </a>
+        </figure>
+      </>
+    ))}
+  </div>
+</fieldset>
+<style>
+  .journey{margin:28px 0;min-inline-size:0;border:1px solid #b6c9bb;background:#eaf1e9}
+  .switcher{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+  label{display:grid;place-items:center;cursor:pointer;background:white;color:#17462f;min-height:48px;font-size:15px;font-weight:600;border-bottom:1px solid #b6c9bb}
+  label:hover{background:#fff0dc}
+  input:checked + label{background:#17462f;color:white}
+  input:focus-visible + label,a:focus-visible{outline:3px solid #c45600;outline-offset:-4px}
+  figure{display:none;grid-column:1/-1;order:1;align-items:center;gap:24px;padding:32px 6%;grid-template-columns:1fr 1fr}
+  input:checked + label + figure{display:grid}
+  figcaption{font-size:18px;line-height:1.55;color:#183f30;max-width:320px}
+  span,strong{display:block}
+  span{font:13px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+  strong{font:clamp(28px,3vw,44px)/1.2 Merriweather,serif;margin:14px 0}
+  a{display:block;justify-self:center;cursor:zoom-in}
+  img{display:block;height:auto;width:auto;max-width:100%;max-height:560px;border-radius:18px;box-shadow:0 12px 32px #143c2826}
+  @media(max-width:700px){
+    .switcher{grid-template-columns:repeat(3,minmax(0,1fr))}
+    figure{grid-template-columns:1fr;gap:18px;padding:24px 18px}
+    figcaption{font-size:16px;max-width:none}
+    strong{margin:8px 0}
+  }
+</style>
